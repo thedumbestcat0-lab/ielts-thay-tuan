@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học IELTS cùng với thầy Tuấn — Pro V3.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM & TOKENS — HỌC IELTS CÙNG VỚI THẦY TUẤN V3.0
+    ============================================================ */
+    :root {
+      --bg-0: #060913;
+      --bg-1: #0c1222;
+      --bg-2: #121a2f;
+      --bg-3: #192440;
+      --card: rgba(17, 25, 45, 0.88);
+      --card-solid: #11192d;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(139, 92, 246, 0.42);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --violet: #8b5cf6;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(6, 182, 212, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.09), transparent 40%),
+        var(--bg-0);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.55); }
+
+    /* Utilities */
+    .hidden { display: none !important; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 14px 16px 64px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 12px; }
+    .mb-3 { margin-bottom: 18px; }
+    .w-full { width: 100%; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .text-muted { color: var(--muted); }
+    .font-bold { font-weight: 700; }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .inset-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .pill-violet { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.35); }
+    .pill-cyan { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .pill-emerald { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pill-rose { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 9px 14px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      color: #fff; text-decoration: none; user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { font-size: 12px; padding: 6px 11px; border-radius: 9px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #0891b2);
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.32);
+    }
+    .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 8px 24px rgba(6, 182, 212, 0.36); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:hover { filter: brightness(1.08); }
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d; border-color: rgba(245, 158, 11, 0.42);
+    }
+    .btn-amber:hover { background: rgba(245, 158, 11, 0.26); }
+    .btn-rose {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.28);
+    }
+    .btn-rose:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text-soft); border-color: var(--border);
+    }
+    .btn-ghost:hover { background: rgba(51, 65, 85, 0.85); color: #fff; border-color: rgba(148, 163, 184, 0.38); }
+
+    /* Form Controls */
+    .inp, .sel, .txt {
+      font-family: inherit; font-size: 13.5px; color: var(--text);
+      background: rgba(7, 11, 22, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px; padding: 9px 12px; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .inp:focus, .sel:focus, .txt:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    }
+    .txt { width: 100%; resize: vertical; line-height: 1.65; }
+    .sel option { background: #0f172a; color: #f8fafc; }
+
+    /* Sticky Top HUD */
+    .hud {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(6, 9, 19, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .hud-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      display: grid; place-items: center; font-size: 20px;
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: #67e8f9; font-weight: 600; }
+
+    .stat-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 11px;
+      background: rgba(17, 25, 45, 0.9); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 700;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 6px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1; min-width: 155px;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 14px; border-radius: 13px;
+      background: rgba(17, 25, 45, 0.72);
+      border: 1px solid var(--border);
+      color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .tab-btn:hover { color: #fff; border-color: rgba(139, 92, 246, 0.4); background: rgba(25, 36, 64, 0.85); }
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(8, 145, 178, 0.9));
+      border-color: rgba(103, 232, 249, 0.45);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.34);
+    }
+
+    /* Progress Bars */
+    .bar-track {
+      width: 100%; height: 10px; border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9); overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+      transition: width 0.45s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* Heatmap 30 Days */
+    .heatmap-grid {
+      display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px;
+    }
+    .hm-cell {
+      aspect-ratio: 1; border-radius: 5px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: transform 0.15s;
+    }
+    .hm-cell:hover { transform: scale(1.18); }
+    .hm-l1 { background: rgba(16, 185, 129, 0.28); border-color: rgba(16, 185, 129, 0.4); }
+    .hm-l2 { background: rgba(16, 185, 129, 0.56); border-color: rgba(16, 185, 129, 0.65); }
+    .hm-l3 { background: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+
+    /* Badges Cabinet */
+    .badge-item {
+      padding: 10px; border-radius: 12px; text-align: center;
+      background: rgba(9, 14, 28, 0.72); border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .badge-item.unlocked {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.18), rgba(6, 182, 212, 0.12));
+      border-color: rgba(103, 232, 249, 0.42);
+    }
+    .badge-item.locked { opacity: 0.45; filter: grayscale(0.8); }
+
+    /* Reading Split Screen */
+    .split-wrap {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 14px;
+      align-items: start;
+    }
+    .passage-box {
+      max-height: 540px; overflow-y: auto;
+      background: rgba(7, 11, 22, 0.85);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; font-size: 15px; line-height: 1.85; color: #e2e8f0;
+    }
+    .passage-box p { margin-bottom: 14px; }
+    .click-word {
+      cursor: pointer; border-radius: 4px; padding: 0 1px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .click-word:hover { background: rgba(6, 182, 212, 0.28); color: #fff; }
+    .hl-yellow { background: rgba(250, 204, 21, 0.36); color: #fef08a; border-radius: 4px; padding: 1px 2px; }
+    .hl-cyan { background: rgba(34, 211, 238, 0.32); color: #a5f3fc; border-radius: 4px; padding: 1px 2px; }
+
+    /* Quiz Options */
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 13px 16px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.82); color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
+      transition: all 0.18s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(6, 182, 212, 0.12); transform: translateX(3px); }
+    .quiz-opt.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
+    .quiz-opt.wrong { border-color: #f43f5e; background: rgba(244, 63, 94, 0.22); color: #fecdd3; }
+    .opt-key {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 12px; font-weight: 800;
+      background: rgba(148, 163, 184, 0.16); color: #cbd5e1;
+    }
+
+    /* Collocation Bingo */
+    .bingo-chip {
+      padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      background: rgba(15, 23, 42, 0.82); border: 1px dashed rgba(148, 163, 184, 0.32);
+      color: var(--text-soft); cursor: pointer; transition: all 0.22s;
+    }
+    .bingo-chip:hover { border-color: var(--cyan); color: #fff; }
+    .bingo-chip.hit {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(6, 182, 212, 0.22));
+      border: 1px solid #10b981; color: #6ee7b7;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+    }
+
+    /* 3D Flashcards (Grid-based — NEVER squishes or overlaps!) */
+    .fc-scene {
+      width: 100%; max-width: 680px; margin: 0 auto;
+      perspective: 1200px; cursor: pointer;
+    }
+    .fc-inner {
+      display: grid; width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(.22, 1, .36, 1);
+    }
+    .fc-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      grid-area: 1 / 1; width: 100%; min-height: 270px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 20px; padding: 26px 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      background: linear-gradient(150deg, #131c35, #0b1122);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.46);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: rgba(16, 185, 129, 0.48);
+      background: linear-gradient(150deg, #0d2226, #0b1122);
+    }
+
+    /* Dropzone */
+    .drop-zone {
+      border: 2px dashed rgba(6, 182, 212, 0.45);
+      border-radius: 16px; padding: 22px; text-align: center;
+      background: rgba(6, 182, 212, 0.06);
+      transition: all 0.2s; cursor: pointer;
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: #22d3ee; background: rgba(6, 182, 212, 0.14);
+      transform: scale(1.01);
+    }
+    .global-drop-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(6, 9, 19, 0.88); backdrop-filter: blur(8px);
+      display: grid; place-items: center; pointer-events: none;
+    }
+    .global-drop-box {
+      border: 3px dashed #22d3ee; border-radius: 24px;
+      padding: 40px 56px; text-align: center;
+      background: rgba(17, 25, 45, 0.95);
+      box-shadow: 0 0 50px rgba(6, 182, 212, 0.35);
+    }
+
+    /* Modals & Toasts */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto;
+      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .toast-wrap {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      display: flex; flex-direction: column; gap: 8px; max-width: 360px;
+    }
+    .toast {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      color: #f8fafc; padding: 11px 16px; border-radius: 13px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex; align-items: center; gap: 9px;
+      animation: toastIn 0.24s ease;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .split-wrap { grid-template-columns: 1fr; }
+      .heatmap-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .hud-inner { flex-direction: column; align-items: stretch; }
+      .brand-title { font-size: 14.5px; }
+      .fc-face { padding: 20px; min-height: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- GLOBAL DRAG & DROP OVERLAY -->
+  <div id="global-drop-overlay" class="global-drop-overlay hidden">
+    <div class="global-drop-box">
+      <div style="font-size:48px;">📥</div>
+      <h2 style="font-size:22px; margin-top:8px;">Thả tài liệu vào đây để Tự Cập Nhật!</h2>
+      <p class="text-sm text-muted mt-1">Hỗ trợ .PDF, .DOCX, .TXT, .CSV, .JSON, .MP3, .WAV</p>
+    </div>
+  </div>
+
+  <!-- STICKY TOP HUD -->
+  <header class="hud">
+    <div class="hud-inner">
+      <div class="brand">
+        <div class="brand-logo">🎓</div>
+        <div>
+          <div class="brand-title">Học IELTS cùng với thầy Tuấn</div>
+          <div class="brand-sub">PRO V3.0 · Cá Nhân Hóa Từng Học Sinh</div>
+        </div>
+      </div>
+
+      <div class="row" style="gap:8px;">
+        <!-- Student Profile Quick Switcher -->
+        <select id="hud-student-sel" class="sel" style="padding:7px 10px; font-weight:700; max-width:210px;" title="Chuyển nhanh hồ sơ học sinh"></select>
+        <button id="btn-manage-students" class="btn btn-amber btn-sm">👥 Quản lý HS</button>
+
+        <!-- Dictionary Modal Trigger -->
+        <button id="btn-open-dict" class="btn btn-primary btn-sm">📖 Từ Điển</button>
+
+        <!-- Focus Sprint Timer -->
+        <div class="stat-chip">
+          <span id="pomo-display" style="color:#67e8f9; font-variant-numeric:tabular-nums;">25:00</span>
+          <button id="btn-pomo-toggle" class="btn btn-ghost btn-sm" style="padding:3px 8px;" onclick="togglePomo()" title="Bắt đầu / Tạm dừng Focus Timer">▶</button>
+          <button class="btn btn-ghost btn-sm" style="padding:3px 7px;" onclick="resetPomo()" title="Đặt lại">↺</button>
+        </div>
+
+        <!-- XP / Streak / Band -->
+        <div class="stat-chip">⚡ <span id="hud-xp">0</span> XP</div>
+        <div class="stat-chip">🔥 <span id="hud-streak">1</span> ngày</div>
+        <div class="stat-chip" style="border-color:rgba(16,185,129,0.45); color:#6ee7b7;">🎯 Aim <span id="hud-aim">7.0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 6-TAB NAVIGATION -->
+    <nav class="nav-tabs" id="main-tabs">
+      <button class="tab-btn active" data-tab="dashboard">📊 1. Aim &amp; Lộ Trình</button>
+      <button class="tab-btn" data-tab="exam">📖 2. Phòng Thi &amp; Bẫy</button>
+      <button class="tab-btn" data-tab="arena">⚡ 3. Quiz &amp; Sổ Lỗi</button>
+      <button class="tab-btn" data-tab="speaking">🎙️ 4. Speaking V3</button>
+      <button class="tab-btn" data-tab="writing">✍️ 5. Writing &amp; Soi Bài</button>
+      <button class="tab-btn" data-tab="vault">🃏 6. Flashcard &amp; File</button>
+    </nav>
+
+    <!-- ============================================================
+         TAB 1: DASHBOARD, ĐẶT AIM, LỘ TRÌNH CÁ NHÂN & THỐNG KÊ
+    ============================================================ -->
+    <section id="tp-dashboard" class="tab-panel mt-2">
+      <!-- Top Row: Aim Builder + Teacher Note -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="between mb-3">
+            <div>
+              <span class="pill pill-violet">🎯 THIẾT KẾ MỤC TIÊU CÁ NHÂN</span>
+              <div class="row mt-1" style="gap:8px;">
+                <h2 style="font-size:20px;">Đặt Aim &amp; Lộ Trình Cho <span id="dash-student-name" style="color:#67e8f9;">Học sinh</span></h2>
+                <button id="btn-quick-rename" class="btn btn-ghost btn-sm" title="Đổi tên học sinh đang chọn">✏️ Đổi tên</button>
+              </div>
+              <div id="quick-rename-bar" class="row mt-2 hidden" style="gap:6px;">
+                <input id="quick-rename-inp" class="inp" style="max-width:210px; padding:6px 10px;" placeholder="Nhập tên mới..." />
+                <input id="quick-group-inp" class="inp" style="max-width:165px; padding:6px 10px;" placeholder="Lớp / Nhóm (VD: 6.5 Tối)" />
+                <button id="btn-quick-rename-save" class="btn btn-emerald btn-sm">💾 Lưu tên</button>
+                <button id="btn-quick-rename-cancel" class="btn btn-ghost btn-sm">Hủy</button>
+              </div>
+            </div>
+            <span id="dash-gap-pill" class="pill pill-emerald">+1.5 Band</span>
+          </div>
+
+          <div class="grid-3 mb-2">
+            <div>
+              <label class="text-xs text-muted font-bold">Band đầu vào</label>
+              <select id="aim-start-sel" class="sel w-full mt-1"></select>
+            </div>
+            <div>
+              <label class="text-xs text-muted font-bold">Band mục tiêu (Aim)</label>
+              <select id="aim-target-sel" class="sel w-full mt-1"></select>
+            </div>
+            <div>
+              <label class="text-xs text-muted font-bold">Thời gian ôn (Tuần)</label>
+              <select id="aim-weeks-sel" class="sel w-full mt-1">
+                <option value="4">4 tuần (Cấp tốc)</option>
+                <option value="8">8 tuần (Tăng tốc)</option>
+                <option value="12" selected>12 tuần (Chuẩn)</option>
+                <option value="16">16 tuần (Vững chắc)</option>
+                <option value="24">24 tuần (Xây nền sâu)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4 Skills Current Selector -->
+          <div class="inset-box mb-2">
+            <div class="between mb-2">
+              <span class="text-xs font-bold" style="color:#fcd34d;">🎛️ Điểm 4 kỹ năng hiện tại của học sinh</span>
+              <span class="pill pill-cyan">Overall: <strong id="dash-overall-band">5.5</strong></span>
+            </div>
+            <div class="grid-4" style="gap:8px;">
+              <div>
+                <label class="text-xs text-muted">🎧 Listening</label>
+                <select id="sk-L" class="sel w-full mt-1"></select>
+              </div>
+              <div>
+                <label class="text-xs text-muted">📖 Reading</label>
+                <select id="sk-R" class="sel w-full mt-1"></select>
+              </div>
+              <div>
+                <label class="text-xs text-muted">✍️ Writing</label>
+                <select id="sk-W" class="sel w-full mt-1"></select>
+              </div>
+              <div>
+                <label class="text-xs text-muted">🎙️ Speaking</label>
+                <select id="sk-S" class="sel w-full mt-1"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Study Metrics -->
+          <div id="roadmap-summary-box" class="inset-box" style="border-color:rgba(6,182,212,0.35);"></div>
+        </div>
+
+        <!-- Teacher's Personal Note & Daily Quests -->
+        <div class="col">
+          <div class="card">
+            <div class="between mb-2">
+              <span class="pill pill-amber">👨‍🏫 LỜI DẶN RIÊNG CỦA THẦY TUẤN</span>
+              <button id="btn-save-note" class="btn btn-emerald btn-sm">💾 Lưu lời dặn</button>
+            </div>
+            <textarea id="teacher-note-inp" class="txt" rows="3" placeholder="Thầy Tuấn ghi chú điểm mạnh, lỗi hay gặp và bài tập giao riêng cho từng học sinh ở đây..."></textarea>
+          </div>
+
+          <div class="card" style="flex:1;">
+            <div class="between mb-2">
+              <div>
+                <span class="pill pill-emerald">🔥 DAILY QUESTS</span>
+                <h3 style="font-size:16px; margin-top:4px;">Nhiệm Vụ Hôm Nay</h3>
+              </div>
+              <button id="btn-add-quest" class="btn btn-ghost btn-sm">➕ Thêm nhiệm vụ</button>
+            </div>
+            <div id="quests-list" class="col" style="gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Phase Dynamic Personalized Roadmap -->
+      <div class="card mt-3">
+        <div class="between mb-2">
+          <div>
+            <span class="pill pill-cyan">🗺️ LỘ TRÌNH 4 GIAI ĐOẠN CÁ NHÂN HÓA</span>
+            <h3 style="font-size:17px; margin-top:4px;">Tự động tối ưu theo Band đầu vào, Band Aim &amp; Kỹ năng yếu nhất</h3>
+          </div>
+          <span id="weakest-skill-pill" class="pill pill-rose">⚠️ Ưu tiên kéo: Writing</span>
+        </div>
+        <div id="roadmap-phases" class="grid-4 mt-2"></div>
+      </div>
+
+      <!-- Analytics: 4-Skill Chart + 30-Day Heatmap + 10 Badges -->
+      <div class="grid-2 mt-3">
+        <div class="card">
+          <span class="pill pill-violet">📊 BIỂU ĐỒ 4 KỸ NĂNG SO VỚI AIM</span>
+          <h3 style="font-size:16px; margin-top:6px;" class="mb-2">Khoảng cách tới mục tiêu</h3>
+          <div id="skills-chart" class="col" style="gap:12px;"></div>
+
+          <div class="mt-3 pt-2">
+            <div class="between mb-2">
+              <span class="text-xs font-bold" style="color:#6ee7b7;">🟩 HEATMAP CHĂM CHỈ 30 NGÀY QUA</span>
+              <span class="text-xs text-muted">Đậm hơn = nhiều XP hơn</span>
+            </div>
+            <div id="heatmap-30" class="heatmap-grid"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="between mb-2">
+            <div>
+              <span class="pill pill-amber">🏆 TỦ 10 HUY HIỆU DANH DỰ</span>
+              <h3 style="font-size:16px; margin-top:4px;">Mở khóa khi luyện tập đều đặn</h3>
+            </div>
+            <span id="badge-count-pill" class="pill pill-emerald">0 / 10</span>
+          </div>
+          <div id="badges-grid" class="grid-2" style="gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: PHÒNG THI MÁY (READING SPLIT-SCREEN, LISTENING & TRAPS)
+    ============================================================ -->
+    <section id="tp-exam" class="tab-panel mt-2 hidden">
+      <div class="card mb-3">
+        <div class="between">
+          <div class="row">
+            <button class="btn btn-primary btn-sm exam-mode-btn" data-mode="reading">📖 Reading Split-Screen</button>
+            <button class="btn btn-ghost btn-sm exam-mode-btn" data-mode="listening">🎧 Listening Lab</button>
+            <button class="btn btn-amber btn-sm exam-mode-btn" data-mode="traps">⚠️ 12 Bẫy IELTS Kinh Điển</button>
+          </div>
+          <div class="row">
+            <span class="stat-chip">⏱️ <span id="exam-timer-display">60:00</span></span>
+            <button id="btn-exam-timer-toggle" class="btn btn-emerald btn-sm">▶ Bắt đầu thi</button>
+            <button id="btn-exam-timer-reset" class="btn btn-ghost btn-sm">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE A: READING SPLIT-SCREEN -->
+      <div id="exam-mode-reading" class="split-wrap">
+        <div class="card">
+          <div class="between mb-2">
+            <select id="reading-passage-sel" class="sel" style="flex:1; min-width:220px;"></select>
+            <div class="row" style="gap:6px;">
+              <button id="btn-hl-yellow" class="btn btn-amber btn-sm" title="Bôi đen đoạn văn rồi bấm để Highlight vàng">🖍️ Vàng</button>
+              <button id="btn-hl-cyan" class="btn btn-primary btn-sm" title="Bôi đen đoạn văn rồi bấm để Highlight xanh">🖍️ Xanh</button>
+              <button id="btn-hl-clear" class="btn btn-ghost btn-sm" title="Xóa toàn bộ highlight">🧹 Xóa màu</button>
+            </div>
+          </div>
+          <div class="text-xs text-muted mb-2">💡 Mẹo thi máy: <strong>Click vào bất kỳ từ tiếng Anh nào</strong> để mở Từ Điển IELTS + lưu Flashcard 1-click. Bôi đen câu quan trọng rồi bấm nút 🖍️ để Highlight!</div>
+          <div id="reading-passage-content" class="passage-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="between mb-2">
+            <div>
+              <span class="pill pill-cyan">📝 PHIẾU TRẢ LỜI READING</span>
+              <h3 id="reading-qs-title" style="font-size:15px; margin-top:4px;">Câu hỏi kiểm tra hiểu bài</h3>
+            </div>
+            <button id="btn-grade-reading" class="btn btn-emerald btn-sm">✅ Chấm điểm</button>
+          </div>
+          <div id="reading-questions-list" class="col" style="max-height:460px; overflow-y:auto; gap:10px;"></div>
+          <div id="reading-score-box" class="inset-box mt-2 hidden"></div>
+        </div>
+      </div>
+
+      <!-- MODE B: LISTENING LAB -->
+      <div id="exam-mode-listening" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill pill-violet">🎧 TRÌNH PHÁT AUDIO CHUẨN THI MÁY</span>
+            <h3 style="font-size:17px; margin-top:6px;">Tải file MP3/WAV (Cam 18–21) hoặc luyện nghe nhanh</h3>
+            <div class="mt-2">
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                📂 Chọn file Audio (.mp3 / .wav)
+                <input id="listening-audio-inp" type="file" accept="audio/*" class="hidden" />
+              </label>
+              <span id="audio-file-name" class="text-xs text-muted" style="margin-left:8px;">Chưa nạp file audio (hoặc kéo thả vào màn hình)</span>
+            </div>
+            <audio id="listening-player" controls class="w-full mt-2" style="border-radius:10px;"></audio>
+            <div class="row mt-2">
+              <span class="text-xs text-muted">Tốc độ:</span>
+              <button class="btn btn-ghost btn-sm speed-btn" data-spd="0.8">0.8x</button>
+              <button class="btn btn-primary btn-sm speed-btn" data-spd="1">1.0x</button>
+              <button class="btn btn-ghost btn-sm speed-btn" data-spd="1.15">1.15x</button>
+              <button class="btn btn-ghost btn-sm speed-btn" data-spd="1.3">1.3x</button>
+              <button id="btn-audio-back5" class="btn btn-amber btn-sm">⏪ -5s</button>
+              <button id="btn-audio-fwd5" class="btn btn-amber btn-sm">⏩ +5s</button>
+            </div>
+
+            <div class="inset-box mt-3">
+              <div class="between mb-1">
+                <strong class="text-sm" style="color:#67e8f9;">🔊 Luyện Nghe Chép Bẫy Nhanh (Offline TTS UK)</strong>
+                <button id="btn-play-trap-audio" class="btn btn-emerald btn-sm">▶ Nghe đoạn mẫu Part 1</button>
+              </div>
+              <p class="text-xs text-muted">Nghe thử đoạn hội thoại chứa bẫy tự sửa thông tin (Self-correction) &amp; điền vào ô 1–3 bên phải!</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="between mb-2">
+              <div>
+                <span class="pill pill-emerald">📋 PHIẾU 40 CÂU LISTENING</span>
+                <div class="text-xs text-muted mt-1">Ghi đáp án Listening Part 1–4 &amp; tự quy đổi Band Score</div>
+              </div>
+              <button id="btn-clear-list-sheet" class="btn btn-ghost btn-sm">🧹 Xóa trắng</button>
+            </div>
+            <div id="listening-40-grid" class="grid-2" style="max-height:360px; overflow-y:auto; gap:8px;"></div>
+            <div class="inset-box mt-2 between">
+              <div class="row">
+                <span class="text-xs text-muted">Số câu đúng (0–40):</span>
+                <input id="list-correct-inp" type="number" min="0" max="40" value="30" class="inp" style="width:76px; padding:5px 8px;" />
+                <button id="btn-calc-list-band" class="btn btn-primary btn-sm">Tính Band</button>
+              </div>
+              <span id="list-band-out" class="pill pill-emerald">Band 7.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE C: 12 IELTS TRAPS HANDBOOK -->
+      <div id="exam-mode-traps" class="hidden">
+        <div class="card">
+          <div class="between mb-3">
+            <div>
+              <span class="pill pill-rose">⚠️ CẨM NANG NÉ BẪY GIÁM KHẢO</span>
+              <h2 style="font-size:19px; margin-top:4px;">12 Bẫy Kinh Điển &amp; Lưu Ý Vàng (4 Kỹ Năng)</h2>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-primary btn-sm trap-filter-btn" data-sk="ALL">Tất cả (12)</button>
+              <button class="btn btn-ghost btn-sm trap-filter-btn" data-sk="L">🎧 Listening</button>
+              <button class="btn btn-ghost btn-sm trap-filter-btn" data-sk="R">📖 Reading</button>
+              <button class="btn btn-ghost btn-sm trap-filter-btn" data-sk="W">✍️ Writing</button>
+              <button class="btn btn-ghost btn-sm trap-filter-btn" data-sk="S">🎙️ Speaking</button>
+            </div>
+          </div>
+          <div id="traps-grid" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: ĐẤU TRƯỜNG QUIZ & SỔ TAY LỖI SAI (PHỤC THÙ x2 XP)
+    ============================================================ -->
+    <section id="tp-arena" class="tab-panel mt-2 hidden">
+      <div class="grid-2">
+        <!-- Left: Quiz Generator & Live Stage -->
+        <div class="card">
+          <div class="between mb-2">
+            <div>
+              <span class="pill pill-violet">⚡ ĐẤU TRƯỜNG QUIZ DOPAMINE</span>
+              <h2 style="font-size:18px; margin-top:4px;">Sinh Đề Trắc Nghiệm Tự Động</h2>
+            </div>
+            <span class="pill pill-amber">⌨️ Phím 1–4 chọn nhanh</span>
+          </div>
+
+          <!-- Quiz Controls -->
+          <div class="inset-box mb-3">
+            <div class="grid-3" style="gap:8px;">
+              <div>
+                <label class="text-xs text-muted">Chọn bộ từ vựng</label>
+                <select id="quiz-deck-sel" class="sel w-full mt-1"></select>
+              </div>
+              <div>
+                <label class="text-xs text-muted">Số câu</label>
+                <select id="quiz-count-sel" class="sel w-full mt-1">
+                  <option value="5">5 câu (Nhanh)</option>
+                  <option value="10" selected>10 câu (Chuẩn)</option>
+                  <option value="15">15 câu (Cày sâu)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-muted">Chiều hỏi</label>
+                <select id="quiz-dir-sel" class="sel w-full mt-1">
+                  <option value="mix">Hỗn hợp (Anh ↔ Việt)</option>
+                  <option value="en2vi">Anh → Việt</option>
+                  <option value="vi2en">Việt → Anh</option>
+                </select>
+              </div>
+            </div>
+            <div class="row mt-2">
+              <button id="btn-start-quiz" class="btn btn-primary" style="flex:1;">🚀 Bắt đầu Đấu Trường Quiz</button>
+              <button id="btn-toggle-add-quiz" class="btn btn-ghost btn-sm">➕ Tự tạo câu</button>
+            </div>
+
+            <!-- Inline Add Custom Question -->
+            <div id="add-quiz-form" class="hidden mt-2" style="border-top:1px solid var(--border); padding-top:10px;">
+              <div class="grid-2" style="gap:8px;">
+                <input id="cq-term" class="inp" placeholder="Từ / Cụm tiếng Anh *" />
+                <input id="cq-meaning" class="inp" placeholder="Nghĩa tiếng Việt *" />
+              </div>
+              <input id="cq-example" class="inp w-full mt-2" placeholder="Ví dụ IELTS (tùy chọn)" />
+              <button id="btn-save-cq" class="btn btn-emerald btn-sm mt-2">💾 Lưu vào kho Quiz &amp; Flashcard</button>
+            </div>
+          </div>
+
+          <!-- Active Quiz Stage -->
+          <div id="ar-stage" class="inset-box">
+            <div style="text-align:center; padding:26px 10px;">
+              <div style="font-size:38px;">🎯</div>
+              <h3 class="mt-1">Sẵn sàng cày XP?</h3>
+              <p class="text-sm text-muted mt-1">Bấm <strong>"🚀 Bắt đầu Đấu Trường Quiz"</strong> hoặc chọn <strong>"🔥 Phục thù lỗi sai (x2 XP)"</strong> bên phải!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Mistake Bank (Phục Thù x2 XP) -->
+        <div class="card">
+          <div class="between mb-2">
+            <div>
+              <span class="pill pill-rose">🧠 SỔ TAY LỖI SAI — MISTAKE BANK</span>
+              <h2 style="font-size:18px; margin-top:4px;">Phục Thù Câu Sai Nhận x2 XP</h2>
+            </div>
+            <span id="mistake-count-pill" class="pill pill-rose">0 lỗi</span>
+          </div>
+          <p class="text-xs text-muted mb-2">Mọi câu làm sai trong Quiz hoặc Phòng Thi Máy sẽ tự động ghi vào sổ này. Làm đúng lại trong chế độ Phục Thù sẽ xóa lỗi và nhận <strong>x2 XP</strong>!</p>
+
+          <div class="row mb-3">
+            <button id="btn-revenge-quiz" class="btn btn-rose" style="flex:1;">🔥 Cày Phục Thù Ngay (x2 XP)</button>
+            <button id="btn-clear-mistakes" class="btn btn-ghost btn-sm">🧹 Dọn sổ</button>
+          </div>
+
+          <div id="mistakes-list" class="col" style="max-height:400px; overflow-y:auto; gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: SPEAKING DOJO V3.0 (GHI ÂM + SPEECH-TO-TEXT + WPM + BINGO)
+    ============================================================ -->
+    <section id="tp-speaking" class="tab-panel mt-2 hidden">
+      <div class="grid-2">
+        <!-- Prompt & Recorder -->
+        <div class="card">
+          <div class="between mb-2">
+            <span class="pill pill-violet">🎙️ SPEAKING DOJO V3.0</span>
+            <select id="spk-topic-sel" class="sel" style="max-width:260px;"></select>
+          </div>
+
+          <div id="spk-prompt-box" class="inset-box mb-3"></div>
+
+          <!-- Timer & Recording Controls -->
+          <div class="inset-box mb-3">
+            <div class="between mb-2">
+              <div class="row">
+                <span class="stat-chip">⏱️ <span id="spk-timer">02:00</span></span>
+                <button class="btn btn-ghost btn-sm" onclick="setSpkTimer(60)">1m (Prep)</button>
+                <button class="btn btn-ghost btn-sm" onclick="setSpkTimer(120)">2m (Part 2)</button>
+              </div>
+              <span id="spk-status-pill" class="pill pill-cyan">Sẵn sàng</span>
+            </div>
+
+            <div class="row mt-2">
+              <button id="btn-spk-record" class="btn btn-rose" style="flex:1;">🔴 Ghi âm + Speech-to-Text</button>
+              <button id="btn-spk-stop" class="btn btn-ghost hidden" style="flex:1;">⏹️ Dừng &amp; Chấm tốc độ</button>
+            </div>
+            <audio id="spk-playback" controls class="w-full mt-2 hidden"></audio>
+          </div>
+
+          <!-- Live Transcript & WPM Analytics -->
+          <div class="inset-box">
+            <div class="between mb-1">
+              <strong class="text-sm" style="color:#67e8f9;">📝 Bản gỡ băng giọng nói trực tiếp</strong>
+              <div class="row" style="gap:6px;">
+                <span class="pill pill-emerald">WPM: <strong id="spk-wpm">0</strong></span>
+                <span class="pill pill-amber">Từ: <strong id="spk-words">0</strong></span>
+                <span class="pill pill-rose">Filler: <strong id="spk-fillers">0</strong></span>
+              </div>
+            </div>
+            <textarea id="spk-transcript" class="txt mt-1" rows="5" placeholder="Nhấn nút đỏ để nói bằng tiếng Anh (hỗ trợ tốt nhất trên Chrome/Edge), hoặc tự gõ câu trả lời vào đây để chấm Collocation Bingo &amp; WPM..."></textarea>
+            <div class="between mt-2">
+              <span class="text-xs text-muted">Chuẩn trôi chảy Band 7.5+: 130–160 WPM, ít từ đệm (um, uh, like).</span>
+              <button id="btn-spk-claim" class="btn btn-emerald btn-sm">✅ Hoàn thành lượt nói (+25 XP)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collocation Bingo & Band 8.0 Checklist -->
+        <div class="card">
+          <div class="between mb-2">
+            <div>
+              <span class="pill pill-emerald">🎯 COLLOCATION BINGO BAND 8.0</span>
+              <h3 style="font-size:17px; margin-top:4px;">Tự động sáng đèn khi nói trúng cụm!</h3>
+            </div>
+            <span id="bingo-score-pill" class="pill pill-cyan">0 / 6 cụm</span>
+          </div>
+          <p class="text-xs text-muted mb-2">Nói (hoặc bấm trực tiếp để đánh dấu) các cụm ăn điểm bên dưới để nâng Lexical Resource lên Band 7.5–8.5:</p>
+          <div id="spk-bingo-grid" class="grid-2" style="gap:8px;"></div>
+
+          <div class="inset-box mt-3">
+            <strong class="text-sm" style="color:#fcd34d;">💡 Gợi ý cấu trúc trả lời mượt (Band 8.0 Formula)</strong>
+            <ul class="text-xs text-muted mt-2" style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+              <li><strong>Mở đầu tự nhiên (Paraphrase):</strong> Đừng lặp lại y nguyên đề bài, dùng <em>"To be completely honest..."</em> hoặc <em>"One standout experience that springs to mind is..."</em></li>
+              <li><strong>Kéo dài ý (PPF - Past / Present / Future):</strong> So sánh quá khứ với hiện tại rồi mở rộng hướng tương lai.</li>
+              <li><strong>Tránh học tủ:</strong> Giám khảo chấm rất nặng ngữ điệu tự nhiên — bấm nghe lại file ghi âm để soi chỗ bị ngập ngừng!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 5: WRITING STUDIO & MÁY SOI BÀI CHUẨN GIÁM KHẢO
+    ============================================================ -->
+    <section id="tp-writing" class="tab-panel mt-2 hidden">
+      <div class="grid-2">
+        <!-- Essay Editor -->
+        <div class="card">
+          <div class="between mb-2">
+            <span class="pill pill-violet">✍️ WRITING STUDIO</span>
+            <select id="wrt-prompt-sel" class="sel" style="max-width:290px;"></select>
+          </div>
+          <div id="wrt-prompt-box" class="inset-box mb-2 text-sm"></div>
+
+          <div class="between mb-2">
+            <div class="row" style="gap:6px;">
+              <span class="pill pill-cyan">📝 <strong id="wrt-word-count">0</strong> từ</span>
+              <span id="wrt-target-pill" class="pill pill-amber">Mục tiêu: ≥ 250 từ</span>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button id="btn-wrt-sample" class="btn btn-ghost btn-sm">✨ Chèn đoạn mẫu test</button>
+              <button id="btn-wrt-save" class="btn btn-ghost btn-sm">💾 Lưu nháp</button>
+            </div>
+          </div>
+
+          <textarea id="wrt-editor" class="txt" rows="12" placeholder="Viết bài IELTS Task 1 / Task 2 của học sinh vào đây... Sau đó bấm '🔍 Soi bài chuẩn giám khảo' để chấm tự động!"></textarea>
+
+          <div class="row mt-2">
+            <button id="btn-wrt-analyze" class="btn btn-primary" style="flex:1;">🔍 Soi Bài Chuẩn Giám Khảo (Offline AI)</button>
+            <button id="btn-wrt-clear" class="btn btn-ghost btn-sm">🧹 Xóa</button>
+          </div>
+        </div>
+
+        <!-- Analyzer Results -->
+        <div class="card">
+          <div class="between mb-2">
+            <div>
+              <span class="pill pill-emerald">🔬 BÁO CÁO SOI BÀI TỰ ĐỘNG</span>
+              <h3 style="font-size:17px; margin-top:4px;">Bắt lỗi Informal, Từ nối máy móc &amp; Độ đa dạng từ</h3>
+            </div>
+          </div>
+          <div id="wrt-report" class="col" style="gap:10px;">
+            <div class="inset-box text-sm text-muted" style="text-align:center; padding:34px 14px;">
+              Nhập bài viết bên trái (hoặc bấm <strong>"✨ Chèn đoạn mẫu test"</strong>) rồi bấm <strong>"🔍 Soi Bài Chuẩn Giám Khảo"</strong> để xem phân tích chi tiết!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 6: FLASHCARDS 3D & TRUNG TÂM AUTO-UPDATE TÀI LIỆU
+    ============================================================ -->
+    <section id="tp-vault" class="tab-panel mt-2 hidden">
+      <div class="grid-2" style="grid-template-columns: 1.15fr 0.85fr;">
+        <!-- 3D Flashcards Arena -->
+        <div class="card">
+          <div class="between mb-2">
+            <div>
+              <span class="pill pill-violet">🃏 FLASHCARDS 3D THÔNG MINH</span>
+              <span class="text-xs text-muted" style="margin-left:8px;">⌨️ Space lật · ←/→ chuyển · Enter thuộc</span>
+            </div>
+            <select id="fc-deck-sel" class="sel" style="max-width:210px;"></select>
+          </div>
+
+          <!-- 3D Card Scene -->
+          <div class="fc-scene mt-2" id="fc-scene">
+            <div class="fc-inner" id="fc-inner">
+              <!-- Front -->
+              <div class="fc-face fc-front">
+                <div class="between">
+                  <span id="fc-topic-pill" class="pill pill-violet">Academic Core</span>
+                  <button id="btn-fc-speak" class="btn btn-ghost btn-sm" type="button">🔊 UK</button>
+                </div>
+                <div style="text-align:center; padding:18px 6px;">
+                  <div id="fc-term" style="font-size:28px; font-weight:900; color:#fff; word-break:break-word;">mitigate the adverse impact</div>
+                  <div id="fc-ipa" class="text-sm mt-1" style="color:#67e8f9;">/ˈmɪt.ɪ.ɡeɪt ði ˈæd.vɜːs ˈɪm.pækt/</div>
+                  <div class="mt-2"><span id="fc-band-pill" class="pill pill-amber">Band 8.0</span></div>
+                </div>
+                <div class="between text-xs text-muted">
+                  <span id="fc-counter">Thẻ 1 / 10</span>
+                  <span>👆 Chạm vào thẻ (hoặc Space) để lật xem nghĩa</span>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="fc-face fc-back">
+                <div class="between">
+                  <span class="pill pill-emerald">🇻🇳 NGHĨA &amp; NGỮ CẢNH IELTS</span>
+                  <button id="btn-fc-dict" class="btn btn-ghost btn-sm" type="button">📖 Tra sâu</button>
+                </div>
+                <div style="padding:12px 4px;">
+                  <div id="fc-meaning" style="font-size:21px; font-weight:800; color:#6ee7b7;">giảm thiểu tác động tiêu cực</div>
+                  <div id="fc-example" class="inset-box mt-2 text-sm" style="color:#e2e8f0; font-style:italic;"></div>
+                </div>
+                <div class="between text-xs text-muted">
+                  <span>Bấm Enter nếu đã thuộc lòng!</span>
+                  <span>👆 Chạm để lật lại mặt trước</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="row mt-3" style="justify-content:center;">
+            <button id="btn-fc-prev" class="btn btn-ghost">← Trước</button>
+            <button id="btn-fc-review" class="btn btn-amber">🔄 Ôn lại</button>
+            <button id="btn-fc-master" class="btn btn-emerald">✅ Đã thuộc (+10 XP)</button>
+            <button id="btn-fc-next" class="btn btn-ghost">Tiếp →</button>
+          </div>
+        </div>
+
+        <!-- Auto-Update Dropzone & Document Reader -->
+        <div class="col">
+          <div class="card">
+            <span class="pill pill-cyan">📥 KÉO THẢ FILE TỰ ĐỘNG CẬP NHẬT</span>
+            <h3 style="font-size:16px; margin-top:5px;" class="mb-2">Nạp PDF, Word (.docx), TXT, CSV, JSON hoặc MP3</h3>
+
+            <label id="vault-dropzone" class="drop-zone block" style="display:block;">
+              <div style="font-size:32px;">📂</div>
+              <div class="font-bold text-sm mt-1">Kéo thả file vào đây (hoặc bất kỳ đâu trên web)</div>
+              <div class="text-xs text-muted mt-1">Tự tách từ vựng → Flashcard 3D · Tự sinh Quiz · Tự lưu vào Reading Lab</div>
+              <input id="vault-file-inp" type="file" accept=".pdf,.docx,.txt,.csv,.json,.mp3,.wav" class="hidden" />
+            </label>
+            <div id="ingest-status" class="text-xs mt-2" style="color:#67e8f9;"></div>
+
+            <!-- Manual Quick Add Vocab -->
+            <div class="inset-box mt-2">
+              <div class="text-xs font-bold mb-2" style="color:#fcd34d;">⚡ Dán nhanh danh sách từ vựng (mỗi dòng: <code>Cụm từ: Nghĩa</code>)</div>
+              <textarea id="bulk-vocab-inp" class="txt" rows="3" placeholder="curb carbon emissions: cắt giảm khí thải carbon&#10;foster social cohesion: thúc đẩy sự gắn kết xã hội"></textarea>
+              <button id="btn-bulk-vocab-add" class="btn btn-emerald btn-sm w-full mt-2">➕ Nạp vào Flashcard &amp; Quiz ngay</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="between mb-2">
+              <span class="pill pill-amber">📚 KHO TÀI LIỆU ĐÃ NẠP</span>
+              <span id="doc-count-pill" class="pill pill-cyan">0 tài liệu</span>
+            </div>
+            <div id="docs-list" class="col" style="max-height:220px; overflow-y:auto; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       MODAL 1: QUICK IELTS DICTIONARY
+  ============================================================ -->
+  <div id="modal-dict" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="between mb-3">
+        <div>
+          <span class="pill pill-cyan">📖 TỪ ĐIỂN IELTS THÔNG MINH</span>
+          <h3 style="font-size:18px; margin-top:4px;">Tra nhanh Anh–Anh / Anh–Việt &amp; Lưu 1-Click</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-dict')">✕ Đóng</button>
+      </div>
+
+      <div class="row mb-3">
+        <input id="dict-search-inp" class="inp" style="flex:1;" placeholder="Nhập từ tiếng Anh (VD: mitigate, ubiquitous, exacerbate)..." />
+        <button id="btn-dict-go" class="btn btn-primary">🔍 Tra từ</button>
+      </div>
+
+      <div id="dict-result-box" class="inset-box">
+        <div class="text-sm text-muted">Nhập từ tiếng Anh hoặc click trực tiếp vào bất kỳ từ nào trong bài đọc Reading để tra ngay!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: STUDENT PROFILE MANAGER (FOR THẦY TUẤN)
+  ============================================================ -->
+  <div id="modal-students" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:760px;">
+      <div class="between mb-3">
+        <div>
+          <span class="pill pill-violet">👨‍🏫 QUẢN LÝ LỚP HỌC THẦY TUẤN</span>
+          <div class="row mt-1" style="gap:8px;">
+            <h3 style="font-size:18px;">Hồ Sơ Cá Nhân Từng Học Sinh</h3>
+            <span id="stu-total-pill" class="pill pill-cyan">0 học sinh</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-students')">✕ Đóng</button>
+      </div>
+
+      <!-- Create New Student (Single or Bulk) -->
+      <div class="inset-box mb-3">
+        <div class="between mb-2">
+          <span class="text-xs font-bold" style="color:#67e8f9;">➕ Tạo hồ sơ học sinh mới</span>
+          <button id="btn-toggle-bulk-stu" class="btn btn-amber btn-sm">📋 Thêm nhanh nhiều học sinh</button>
+        </div>
+
+        <div id="single-stu-form">
+          <div class="grid-4" style="gap:8px;">
+            <input id="new-stu-name" class="inp" placeholder="Tên học sinh *" />
+            <input id="new-stu-group" class="inp" placeholder="Lớp / Nhóm (tùy chọn)" />
+            <select id="new-stu-start" class="sel"></select>
+            <select id="new-stu-aim" class="sel"></select>
+          </div>
+          <button id="btn-create-student" class="btn btn-emerald w-full mt-2">✨ Tạo hồ sơ riêng &amp; Chuyển sang học sinh này</button>
+        </div>
+
+        <div id="bulk-stu-form" class="hidden">
+          <div class="text-xs text-muted mb-1">Dán danh sách mỗi học sinh 1 dòng (định dạng: <code>Tên học sinh</code> hoặc <code>Tên | Lớp | Band đầu | Aim</code>):</div>
+          <textarea id="bulk-stu-txt" class="txt" rows="4" placeholder="Nguyễn Bảo Ngọc | Lớp 6.5 Tối 2-4-6 | 5.0 | 6.5&#10;Trần Minh Khôi | Lớp 7.5 Kèm 1-1 | 6.0 | 7.5&#10;Lê Thảo Vy"></textarea>
+          <div class="row mt-2">
+            <button id="btn-bulk-create-stu" class="btn btn-emerald" style="flex:1;">🚀 Tạo hàng loạt hồ sơ học sinh</button>
+            <button id="btn-bulk-cancel-stu" class="btn btn-ghost btn-sm">Quay lại</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Group Filter for Many Students -->
+      <div class="row mb-2" style="gap:8px;">
+        <input id="stu-search-inp" class="inp" style="flex:1;" placeholder="🔍 Tìm nhanh theo tên học sinh hoặc tên lớp..." />
+        <select id="stu-group-filter" class="sel" style="min-width:170px;">
+          <option value="ALL">📚 Tất cả lớp / nhóm</option>
+        </select>
+      </div>
+
+      <!-- Student List -->
+      <div id="students-manager-list" class="col" style="gap:8px; max-height:290px; overflow-y:auto;"></div>
+
+      <!-- Export / Import Backup -->
+      <div class="inset-box mt-3">
+        <div class="text-xs font-bold mb-2" style="color:#fcd34d;">💾 Xuất / Nhập file hồ sơ (Gửi riêng cho học sinh hoặc sao lưu)</div>
+        <div class="row">
+          <button id="btn-export-current" class="btn btn-primary btn-sm">⬇️ Xuất hồ sơ học sinh đang chọn (.json)</button>
+          <button id="btn-export-all" class="btn btn-ghost btn-sm">📦 Xuất cả lớp (.json)</button>
+          <label class="btn btn-amber btn-sm" style="cursor:pointer;">
+            ⬆️ Nhập file .json
+            <input id="import-json-input" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 3: CUSTOM CONFIRM DIALOG (NO alert()/confirm())
+  ============================================================ -->
+  <div id="modal-confirm" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:440px;">
+      <h3 id="confirm-title" style="font-size:17px;">Xác nhận</h3>
+      <p id="confirm-msg" class="text-sm text-muted mt-2"></p>
+      <div class="row mt-3" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-confirm')">Hủy</button>
+        <button id="btn-confirm-ok" class="btn btn-rose btn-sm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    /* ============================================================
+       HỌC IELTS CÙNG VỚI THẦY TUẤN — PRO V3.0 CORE ENGINE
+    ============================================================ */
+    const STORAGE_KEY = 'ielts_thaytuan_v3_state';
+
+    // ---------- 1. BUILT-IN CURRICULUM DATA ----------
+    const BASE_FLASHCARDS = [
+      { id: 'fc1', term: 'mitigate the adverse impact', ipa: '/ˈmɪt.ɪ.ɡeɪt ði ˈæd.vɜːs ˈɪm.pækt/', meaning: 'giảm thiểu tác động tiêu cực', topic: 'Environment', band: '8.0', example: 'Governments must enact strict policies to mitigate the adverse impact of climate change.' },
+      { id: 'fc2', term: 'ubiquitous presence', ipa: '/juːˈbɪk.wɪ.təs ˈprez.əns/', meaning: 'sự hiện diện ở khắp mọi nơi', topic: 'Technology', band: '8.0', example: 'The ubiquitous presence of smartphones has reshaped how teenagers socialize.' },
+      { id: 'fc3', term: 'exacerbate social inequality', ipa: '/ɪɡˈzæs.ə.beɪt ˈsəʊ.ʃəl ˌɪn.ɪˈkwɒl.ə.ti/', meaning: 'làm trầm trọng thêm bất bình đẳng xã hội', topic: 'Society', band: '8.5', example: 'Unequal access to high-speed internet can exacerbate social inequality in rural areas.' },
+      { id: 'fc4', term: 'foster critical thinking', ipa: '/ˈfɒs.tər ˈkrɪt.ɪ.kəl ˈθɪŋ.kɪŋ/', meaning: 'nuôi dưỡng tư duy phản biện', topic: 'Education', band: '7.5', example: 'Project-based curricula tend to foster critical thinking far more effectively than rote memorization.' },
+      { id: 'fc5', term: 'sedentary lifestyle', ipa: '/ˈsed.ən.tər.i ˈlaɪf.staɪl/', meaning: 'lối sống ít vận động', topic: 'Health', band: '7.5', example: 'A predominantly sedentary lifestyle is closely linked to cardiovascular diseases.' },
+      { id: 'fc6', term: 'curb carbon emissions', ipa: '/kɜːb ˈkɑː.bən ɪˈmɪʃ.ənz/', meaning: 'kiềm chế / cắt giảm khí thải carbon', topic: 'Environment', band: '8.0', example: 'Investing in public transit is one of the most viable ways to curb carbon emissions.' },
+      { id: 'fc7', term: 'indispensable tool', ipa: '/ˌɪn.dɪˈspen.sə.bəl tuːl/', meaning: 'công cụ không thể thiếu', topic: 'Technology', band: '7.5', example: 'Artificial intelligence has rapidly become an indispensable tool in medical diagnostics.' },
+      { id: 'fc8', term: 'alleviate traffic congestion', ipa: '/əˈliː.vi.eɪt ˈtræf.ɪk kənˈdʒes.tʃən/', meaning: 'giảm bớt ùn tắc giao thông', topic: 'Urbanization', band: '8.0', example: 'Expanding metro networks can significantly alleviate traffic congestion during peak hours.' },
+      { id: 'fc9', term: 'allocate substantial funding', ipa: '/ˈæl.ə.keɪt səbˈstæn.ʃəl ˈfʌn.dɪŋ/', meaning: 'phân bổ nguồn ngân sách đáng kể', topic: 'Government', band: '8.0', example: 'Authorities should allocate substantial funding to preventive healthcare programs.' },
+      { id: 'fc10', term: 'strike a delicate balance', ipa: '/straɪk ə ˈdel.ɪ.kət ˈbæl.əns/', meaning: 'đạt được sự cân bằng tinh tế', topic: 'Academic Core', band: '8.5', example: 'Policymakers must strike a delicate balance between economic expansion and environmental preservation.' },
+      { id: 'fc11', term: 'detrimental repercussions', ipa: '/ˌdet.rɪˈmen.təl ˌriː.pəˈkʌʃ.ənz/', meaning: 'những hệ lụy có hại', topic: 'Academic Core', band: '8.5', example: 'Chronic sleep deprivation can have detrimental repercussions on academic performance.' },
+      { id: 'fc12', term: 'bridge the generational divide', ipa: '/brɪdʒ ðə ˌdʒen.əˈreɪ.ʃən.əl dɪˈvaɪd/', meaning: 'thu hẹp khoảng cách thế hệ', topic: 'Society', band: '8.0', example: 'Community workshops can help bridge the generational divide in digital literacy.' },
+      { id: 'fc13', term: 'supreme portability', ipa: '/suːˈpriːm ˌpɔː.təˈbɪl.ə.ti/', meaning: 'tính di động vượt trội', topic: 'Technology', band: '8.0', example: 'Modern mirrorless cameras offer supreme portability without sacrificing image clarity.' },
+      { id: 'fc14', term: 'viable long-term alternative', ipa: '/ˈvaɪ.ə.bəl lɒŋ tɜːm ɒlˈtɜː.nə.tɪv/', meaning: 'giải pháp thay thế khả thi lâu dài', topic: 'Environment', band: '8.0', example: 'Solar microgrids are emerging as a viable long-term alternative to fossil fuels.' }
+    ];
+
+    const OFFLINE_DICT = {
+      mitigate: { ipa: '/ˈmɪt.ɪ.ɡeɪt/', vi: 'giảm nhẹ, làm dịu bớt (tác hại/rủi ro)', def: 'To make something less harmful, unpleasant, or bad.', ex: 'Planting urban trees helps mitigate extreme summer heat.', syn: ['alleviate', 'reduce', 'lessen'] },
+      ubiquitous: { ipa: '/juːˈbɪk.wɪ.təs/', vi: 'có mặt ở khắp mọi nơi, phổ biến tràn lan', def: 'Seeming to be everywhere at the same time.', ex: 'Contactless payments have become ubiquitous across major cities.', syn: ['omnipresent', 'pervasive', 'widespread'] },
+      exacerbate: { ipa: '/ɪɡˈzæs.ə.beɪt/', vi: 'làm trầm trọng thêm (vấn đề xấu)', def: 'To make a problem, bad situation, or negative feeling worse.', ex: 'Rising housing costs have exacerbated urban homelessness.', syn: ['aggravate', 'worsen', 'intensify'] },
+      alleviate: { ipa: '/əˈliː.vi.eɪt/', vi: 'làm giảm bớt, xoa dịu', def: 'To make pain, suffering, or a problem less severe.', ex: 'Targeted subsidies can alleviate financial strain on young families.', syn: ['mitigate', 'ease', 'relieve'] },
+      detrimental: { ipa: '/ˌdet.rɪˈmen.təl/', vi: 'có hại, gây tổn hại', def: 'Tending to cause harm or damage.', ex: 'Excessive screen time is detrimental to children’s attention spans.', syn: ['harmful', 'adverse', 'damaging'] },
+      viable: { ipa: '/ˈvaɪ.ə.bəl/', vi: 'khả thi, có thể thực hiện thành công', def: 'Capable of working successfully; feasible.', ex: 'Remote learning proved to be a viable option during disruptions.', syn: ['feasible', 'practical', 'workable'] },
+      foster: { ipa: '/ˈfɒs.tər/', vi: 'thúc đẩy, nuôi dưỡng phát triển', def: 'To encourage the development or growth of ideas or feelings.', ex: 'Collaborative classrooms foster creativity and empathy.', syn: ['promote', 'cultivate', 'encourage'] },
+      sedentary: { ipa: '/ˈsed.ən.tər.i/', vi: 'ít vận động, ngồi nhiều', def: 'Involving little physical exercise and a lot of sitting.', ex: 'Desk jobs often encourage a sedentary routine.', syn: ['inactive', 'stationary'] },
+      curb: { ipa: '/kɜːb/', vi: 'kiềm chế, hạn chế (điều tiêu cực)', def: 'To control or limit something that is not wanted.', ex: 'Congestion charges were introduced to curb inner-city pollution.', syn: ['restrain', 'check', 'limit'] },
+      indispensable: { ipa: '/ˌɪn.dɪˈspen.sə.bəl/', vi: 'không thể thiếu được', def: 'Absolutely necessary; essential.', ex: 'Clean water is indispensable for public health.', syn: ['essential', 'vital', 'crucial'] },
+      allocate: { ipa: '/ˈæl.ə.keɪt/', vi: 'phân bổ (ngân sách, nguồn lực)', def: 'To give something to someone as their share of a total amount.', ex: 'The ministry will allocate extra resources to rural schools.', syn: ['distribute', 'assign', 'allot'] },
+      repercussion: { ipa: '/ˌriː.pəˈkʌʃ.ən/', vi: 'hệ lụy, hậu quả gián tiếp', def: 'An unintended consequence occurring some time after an event.', ex: 'Deforestation carries severe ecological repercussions.', syn: ['consequence', 'ramification', 'aftermath'] }
+    };
+
+    const BUILTIN_PASSAGES = [
+      {
+        id: 'p_urban_forests',
+        title: 'Cam Practice 1 — Urban Micro-Forests & City Cooling',
+        paragraphs: [
+          'As global metropolitan areas continue to expand, concrete and asphalt absorb vast quantities of solar radiation, creating what climatologists term the urban heat island effect. In densely built districts, nighttime temperatures can remain up to four degrees Celsius higher than in surrounding rural farmland, placing severe strain on energy grids and public health.',
+          'Over the past decade, urban planners in Europe and Asia have experimented with the Miyawaki method, a technique developed by Japanese botanist Akira Miyawaki. Rather than planting uniform rows of ornamental trees, this approach densely clusters native saplings in carefully prepared soil, mimicking the layered structure of ancient woodlands.',
+          'Supporters claim that these miniature forests grow up to ten times faster than conventional parks and harbor far greater biodiversity. However, critics caution that the upfront cost of soil excavation and intensive watering during the first two years can be prohibitive for cash-strapped municipalities. Despite these budgetary hurdles, recent thermal imaging surveys confirm that even a pocket forest the size of a tennis court can noticeably cool adjacent streets.'
+        ],
+        questions: [
+          { q: '1. Urban heat islands occur mainly because rural farmland reflects less sunlight. (TRUE / FALSE / NOT GIVEN)', ans: 'FALSE', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], exp: 'Đoạn 1 nói concrete và asphalt ở đô thị hấp thụ nhiều bức xạ mặt trời khiến nhiệt độ cao hơn vùng nông thôn.' },
+          { q: '2. The Miyawaki method uses native young trees planted closely together. (TRUE / FALSE / NOT GIVEN)', ans: 'TRUE', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], exp: 'Đoạn 2: "densely clusters native saplings in carefully prepared soil".' },
+          { q: '3. Every European city has already replaced traditional parks with Miyawaki forests. (TRUE / FALSE / NOT GIVEN)', ans: 'NOT GIVEN', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], exp: 'Bài chỉ nhắc các nhà quy hoạch ở châu Âu và châu Á đã thử nghiệm (experimented), không nói mọi thành phố đều thay thế hết.' },
+          { q: '4. What is the main drawback mentioned by critics in paragraph 3?', ans: 'High initial preparation and early watering costs', opts: ['Lack of native tree species', 'High initial preparation and early watering costs', 'Slow tree growth rate', 'Damage to underground pipes'], exp: 'Đoạn 3: "upfront cost of soil excavation and intensive watering during the first two years can be prohibitive".' }
+        ]
+      },
+      {
+        id: 'p_deep_reading',
+        title: 'Cam Practice 2 — Digital Skimming vs. Deep Reading',
+        paragraphs: [
+          'Neuroscientists studying literacy warn that the rapid transition from printed books to screen-based media is subtly rewiring the human reading circuit. Because digital environments bombard users with notifications, hyperlinks, and endless feeds, readers unconsciously adopt a habit known as F-pattern skimming—scanning headlines and key terms while bypassing nuanced arguments.',
+          'While skimming is undeniably efficient for locating factual information quickly, cognitive researcher Maryanne Wolf argues that it undermines "deep reading": the slow, immersive process required to analyze complex reasoning, infer subtle irony, and experience empathy for unfamiliar perspectives.',
+          'Encouragingly, the brain retains remarkable neuroplasticity throughout life. Educators suggest cultivating a "bi-literate brain" capable of switching deliberately between rapid digital browsing for routine tasks and distraction-free, long-form reading on paper when tackling dense academic texts.'
+        ],
+        questions: [
+          { q: '1. F-pattern skimming helps readers deeply analyze complex irony. (TRUE / FALSE / NOT GIVEN)', ans: 'FALSE', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], exp: 'Đoạn 2 nêu rõ skimming làm suy yếu (undermines) quá trình deep reading vốn cần để hiểu subtle irony.' },
+          { q: '2. Maryanne Wolf believes reading on paper should be legally mandated in schools. (TRUE / FALSE / NOT GIVEN)', ans: 'NOT GIVEN', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], exp: 'Bài không hề đề cập đến quy định pháp lý (legally mandated) trong trường học.' },
+          { q: '3. What does a "bi-literate brain" refer to in the final paragraph?', ans: 'Adapting reading style depending on the medium and task', opts: ['Speaking two foreign languages fluently', 'Avoiding all digital devices permanently', 'Adapting reading style depending on the medium and task', 'Memorizing academic vocabulary faster'], exp: 'Đoạn 3: chuyển đổi có chủ đích giữa đọc lướt số hóa và đọc sâu trên giấy tùy nhiệm vụ.' }
+        ]
+      }
+    ];
+
+    const IELTS_TRAPS = [
+      { sk: 'L', title: 'Bẫy tự sửa thông tin (Self-Correction)', detail: 'Người nói đọc một số/ngày rồi đổi ý ngay sau đó ("Let’s book for Tuesday... oh wait, I have a dentist appointment, make it Thursday").', fix: 'Luôn nghe hết cả câu sau từ chuyển hướng: actually, wait, sorry, instead, rather than.' },
+      { sk: 'L', title: 'Bẫy Số nhiều (-s/-es) & Chính tả', detail: 'Viết thiếu "s" ở danh từ số nhiều hoặc sai chính tả tên đường, ngày tháng làm mất điểm oan dù nghe đúng ý.', fix: 'Kiểm tra ngữ pháp chỗ trống trước khi nghe (a/an -> số ít; many/some -> số nhiều) và dành 30s cuối soi lại -s.' },
+      { sk: 'L', title: 'Bẫy Distractor trong Trắc nghiệm (Part 2 & 3)', detail: 'Cả 3 đáp án A, B, C đều được nhắc tới trong audio nhưng 2 đáp án bị phủ định khéo léo hoặc chỉ đúng trong quá khứ.', fix: 'Chú ý thì động từ (used to vs currently) và thái độ đồng tình/phản đối của người nói.' },
+      { sk: 'R', title: 'Bẫy FALSE vs. NOT GIVEN kinh điển', detail: 'Thí sinh hay suy diễn bằng kiến thức ngoài đời rồi chọn FALSE dù bài đọc không hề nhắc tới sự đối lập.', fix: 'FALSE = bài nói ngược lại rõ ràng. NOT GIVEN = không có bằng chứng khẳng định hay phủ định trong đoạn văn.' },
+      { sk: 'R', title: 'Bẫy Từ cực đoan (Extreme Qualifiers)', detail: 'Câu hỏi dùng always, only, all, impossible trong khi bài đọc dùng often, some, mainly, rarely.', fix: 'Gạch chân ngay các từ định lượng/mức độ (most, solely, entirely) khi đọc câu hỏi.' },
+      { sk: 'R', title: 'Bẫy Giới hạn từ (NO MORE THAN TWO WORDS)', detail: 'Tìm đúng ý nhưng chép thừa mạo từ "a/the" hoặc tính từ thành 3 từ → mất 100% điểm câu đó.', fix: 'Đọc in đậm giới hạn từ ở đầu mỗi nhóm câu hỏi trước khi điền.' },
+      { sk: 'W', title: 'Bẫy Lạm dụng từ nối máy móc đầu câu', detail: 'Nhồi Firstly, Secondly, Moreover, Furthermore đầu mọi câu bị giám khảo chấm Cohesion chỉ 5.5–6.0.', fix: 'Dùng liên kết ngầm bằng đại từ tham chiếu (This trend, Such measures) và mệnh đề quan hệ.' },
+      { sk: 'W', title: 'Bẫy Ngôn ngữ Informal & Viết tắt', detail: 'Dùng kids, a lot of, big, good, bad, don’t, can’t kéo tụt điểm Lexical Resource trong Academic Writing.', fix: 'Bấm nút "🔍 Soi Bài" ở Tab 5 để lọc sạch từ bình dân và nâng cấp sang cụm Band 8.0.' },
+      { sk: 'W', title: 'Bẫy Thiếu Overview trong Task 1', detail: 'Lao vào liệt kê số liệu chi tiết mà không có đoạn Overview tóm tắt xu hướng chính → Task Achievement bị khóa trần 5.0!', fix: 'Luôn viết 2 câu Overview ngay sau mở bài nêu xu hướng chung và điểm nổi bật nhất (không nhét số liệu vụn).' },
+      { sk: 'S', title: 'Bẫy Học thuộc lòng (Memorized Script)', detail: 'Trả lời như máy đọc văn mẫu, ngữ điệu đều đều hoặc trả lời lệch trọng tâm câu hỏi phụ của giám khảo.', fix: 'Dùng công thức ý chính + ví dụ thật của bản thân, luyện ghi âm ở Tab 4 để chỉnh ngữ điệu.' },
+      { sk: 'S', title: 'Bẫy Nhồi Idiom sai ngữ cảnh', detail: 'Cố chèn "raining cats and dogs" hay "once in a blue moon" vào mọi chủ đề nghe cực kỳ gượng ép.', fix: 'Ưu tiên Collocations học thuật tự nhiên (trong Collocation Bingo) thay vì Idiom sáo rỗng.' },
+      { sk: 'S', title: 'Bẫy Trả lời quá ngắn ở Part 1 & 3', detail: 'Chỉ đáp 1 câu ngắn "Yes, I like it because it’s fun" không đủ dữ liệu để giám khảo chấm Grammar & Fluency.', fix: 'Part 1 nói 2–3 câu (Ý chính + Lý do/Ví dụ); Part 3 nói 4–5 câu (Quan điểm + Giải thích + Góc nhìn đối lập).' }
+    ];
+
+    const SPEAKING_TOPICS = [
+      {
+        id: 'spk_tech',
+        part: 'Part 2 — Cue Card',
+        title: 'Describe a useful piece of technology you rely on daily',
+        prompt: 'You should say: what it is · when you started using it · how it helps your study or work · and explain why it would be difficult to live without it.',
+        bingo: ['indispensable tool', 'streamline my workflow', 'ubiquitous presence', 'at my fingertips', 'double-edged sword', 'boost productivity']
+      },
+      {
+        id: 'spk_env',
+        part: 'Part 3 — Discussion',
+        title: 'Environmental Responsibility & Urban Living',
+        prompt: 'Do you think individuals or governments bear greater responsibility for tackling climate change? What practical steps can cities take to become greener?',
+        bingo: ['mitigate the adverse impact', 'curb carbon emissions', 'viable alternative', 'public awareness', 'collective effort', 'sustainable future']
+      },
+      {
+        id: 'spk_edu',
+        part: 'Part 2 — Cue Card',
+        title: 'Describe a teacher or mentor who inspired you',
+        prompt: 'You should say: who this person is · how you met them · what made their teaching style special · and explain how they influenced your learning journey.',
+        bingo: ['foster critical thinking', 'lasting impression', 'go the extra mile', 'constructive feedback', 'spark my curiosity', 'nurture potential']
+      }
+    ];
+
+    const WRITING_PROMPTS = [
+      {
+        id: 'wrt_t2_tech',
+        type: 'Task 2 (≥ 250 từ)',
+        minWords: 250,
+        title: 'Task 2 — AI & Automation in Education',
+        prompt: 'Some people believe that artificial intelligence will eventually replace human teachers in classrooms. To what extent do you agree or disagree?',
+        sample: 'In recent years, the ubiquitous presence of artificial intelligence has transformed numerous industries, prompting debate over whether automated systems could replace human educators. While AI serves as an indispensable tool for personalized practice, I strongly disagree with the notion that it can supersede teachers entirely.\n\nOn the one hand, intelligent tutoring platforms can streamline administrative tasks and provide instant feedback tailored to each learner’s pace. This capability helps alleviate the heavy workload on schools and allows students in remote regions to access quality materials.\n\nNevertheless, education extends far beyond information delivery. Human mentors foster critical thinking, emotional resilience, and ethical judgment through genuine interpersonal interaction. A supportive teacher can recognize subtle signs of anxiety and inspire motivation in ways that algorithms simply cannot replicate. Therefore, policymakers should strike a delicate balance by integrating AI as an assistant rather than a substitute.'
+      },
+      {
+        id: 'wrt_t2_env',
+        type: 'Task 2 (≥ 250 từ)',
+        minWords: 250,
+        title: 'Task 2 — Public Transport vs. Private Cars',
+        prompt: 'The most effective way to solve traffic congestion and air pollution is to increase the price of fuel. Do you agree or disagree?',
+        sample: 'Although raising fuel taxes can discourage unnecessary car journeys in the short term, I believe that relying solely on higher prices is insufficient to alleviate traffic congestion and curb carbon emissions. Without viable long-term alternatives such as reliable metro networks and safe cycling lanes, steeper fuel costs may simply exacerbate social inequality by burdening low-income commuters.'
+      },
+      {
+        id: 'wrt_t1_chart',
+        type: 'Task 1 (≥ 150 từ)',
+        minWords: 150,
+        title: 'Task 1 — Renewable Energy Share (2000–2025)',
+        prompt: 'The line graph illustrates the proportion of electricity generated from solar, wind, and hydroelectric sources in three European countries between 2000 and 2025. Summarize the main features and make comparisons where relevant.',
+        sample: 'The line graph compares the percentage of electricity produced by solar, wind, and hydro power across three European nations over a 25-year period starting in 2000. Overall, while hydroelectric output remained relatively stable, both wind and solar power witnessed dramatic upward trajectories, particularly after 2015.'
+      }
+    ];
+
+    const BADGE_DEFS = [
+      { id: 'b_start', icon: '🌱', title: 'Khởi Hành', desc: 'Tạo lộ trình & hoàn thành 1 nhiệm vụ', check: s => s.xp >= 15 },
+      { id: 'b_xp100', icon: '⚡', title: 'Tia Chớp 100 XP', desc: 'Đạt mốc 100 XP tích lũy', check: s => s.xp >= 100 },
+      { id: 'b_xp500', icon: '🚀', title: 'Chiến Thần 500 XP', desc: 'Đạt mốc 500 XP tích lũy', check: s => s.xp >= 500 },
+      { id: 'b_streak3', icon: '🔥', title: 'Lửa 3 Ngày', desc: 'Duy trì chuỗi học 3 ngày liên tiếp', check: s => s.streak >= 3 },
+      { id: 'b_streak7', icon: '👑', title: 'Kỷ Luật 7 Ngày', desc: 'Duy trì chuỗi học 7 ngày liên tiếp', check: s => s.streak >= 7 },
+      { id: 'b_vocab10', icon: '🃏', title: 'Thợ Săn Từ Vựng', desc: 'Thuộc từ 10 thẻ Flashcard trở lên', check: s => (s.masteredIds || []).length >= 10 },
+      { id: 'b_revenge', icon: '⚔️', title: 'Kẻ Phục Thù', desc: 'Sửa đúng ít nhất 1 lỗi trong Mistake Bank', check: s => (s.stats?.revenged || 0) >= 1 },
+      { id: 'b_spk', icon: '🎙️', title: 'Giọng Nói Tự Tin', desc: 'Hoàn thành 1 phiên luyện Speaking V3', check: s => (s.stats?.speakingSessions || 0) >= 1 },
+      { id: 'b_wrt', icon: '✍️', title: 'Ngòi Bút Sắc Bén', desc: 'Soi bài Writing chuẩn giám khảo', check: s => (s.stats?.writingChecks || 0) >= 1 },
+      { id: 'b_exam', icon: '📖', title: 'Chinh Phục Phòng Thi', desc: 'Hoàn thành chấm 1 bài Reading Lab', check: s => (s.stats?.readingDone || 0) >= 1 }
+    ];
+
+    // ---------- 2. STATE & STUDENT PROFILE ENGINE ----------
+    function todayKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function createStudentProfile(name, startBand = 5.5, aimBand = 7.0, note = '', group = '') {
+      const sb = Math.min(8.5, Math.max(4.0, Number(startBand) || 5.5));
+      const ab = Math.min(9.0, Math.max(sb + 0.5, Number(aimBand) || 7.0));
+      return {
+        id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+        name: (name || '').trim() || 'Học sinh mới',
+        group: (group || '').trim(),
+        startBand: sb,
+        aimBand: ab,
+        weeks: 12,
+        skills: { L: sb, R: sb, W: Math.max(4.0, +(sb - 0.5).toFixed(1)), S: sb },
+        teacherNote: note || 'Tập trung hoàn thành Daily Quests, ôn Flashcards 3D và phục thù lỗi sai mỗi ngày nhé!',
+        xp: 40,
+        streak: 1,
+        lastActiveDay: todayKey(),
+        dailyXP: { [todayKey()]: 40 },
+        masteredIds: [],
+        customCards: [],
+        mistakes: [],
+        docs: [],
+        writingDraft: '',
+        stats: { revenged: 0, speakingSessions: 0, writingChecks: 0, readingDone: 0 },
+        quests: [
+          { id: 'q1', text: 'Lật & thuộc 5 thẻ Flashcards 3D (Tab 6)', xp: 25, done: false },
+          { id: 'q2', text: 'Làm 1 vòng Đấu Trường Quiz 10 câu (Tab 3)', xp: 35, done: false },
+          { id: 'q3', text: 'Đọc 1 bài Reading Split-Screen & tra 3 từ mới (Tab 2)', xp: 30, done: false },
+          { id: 'q4', text: 'Ghi âm 1 bài Speaking 2 phút & săn Collocation Bingo (Tab 4)', xp: 35, done: false }
+        ]
+      };
+    }
+
+    let appState = null;
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+            appState = parsed;
+            if (!appState.students.some(x => x.id === appState.activeStudentId)) {
+              appState.activeStudentId = appState.students[0].id;
+            }
+            return;
+          }
+        }
+      } catch (e) { console.warn('Storage load fallback:', e); }
+
+      const s1 = createStudentProfile('Minh Anh', 6.0, 7.5, 'Minh Anh đọc tốt rồi nhưng hay mất điểm Writing do dùng từ nối máy móc và câu informal. Dùng Máy Soi Bài mỗi ngày nhé!', 'Lớp 7.5+');
+      s1.skills = { L: 6.5, R: 6.5, W: 5.5, S: 6.0 };
+      const s2 = createStudentProfile('Gia Huy', 4.5, 6.5, 'Gia Huy tập trung xây nền từ vựng cốt lõi ở Flashcards 3D, làm Quiz phản xạ 10 câu/ngày và luyện bẫy Listening Part 1 nhé!', 'Lớp 6.5');
+      s2.skills = { L: 5.0, R: 4.5, W: 4.5, S: 4.5 };
+
+      appState = { activeStudentId: s1.id, students: [s1, s2] };
+      saveAppState();
+    }
+
+    function saveAppState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+      catch (e) { console.warn('Storage save error:', e); }
+    }
+
+    function getStu() {
+      return appState.students.find(s => s.id === appState.activeStudentId) || appState.students[0];
+    }
+
+    function getAllCards() {
+      const s = getStu();
+      return [...BASE_FLASHCARDS, ...(s.customCards || [])];
+    }
+
+    function addXP(amount, reason = '') {
+      const s = getStu();
+      const today = todayKey();
+      if (s.lastActiveDay !== today) {
+        const yesterday = todayKey(-1);
+        s.streak = (s.lastActiveDay === yesterday) ? (s.streak + 1) : 1;
+        s.lastActiveDay = today;
+      }
+      s.xp = (s.xp || 0) + amount;
+      s.dailyXP = s.dailyXP || {};
+      s.dailyXP[today] = (s.dailyXP[today] || 0) + amount;
+      saveAppState();
+      renderHUD();
+      renderDashboardAnalytics();
+      if (reason) showToast(`${reason} (+${amount} XP)`, '⚡');
+    }
+
+    // ---------- 3. HELPERS & UI FEEDBACK ----------
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function calcOverall(skills) {
+      const avg = ((+skills.L || 5) + (+skills.R || 5) + (+skills.W || 5) + (+skills.S || 5)) / 4;
+      return (Math.round(avg * 2) / 2).toFixed(1);
+    }
+
+    function populateBandSelect(el, selectedVal, min = 4.0, max = 9.0) {
+      let html = '';
+      for (let b = min; b <= max + 0.001; b += 0.5) {
+        const val = b.toFixed(1);
+        html += `<option value="${val}" ${Number(selectedVal).toFixed(1) === val ? 'selected' : ''}>Band ${val}</option>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function showToast(msg, icon = '✨') {
+      const wrap = document.getElementById('toast-wrap');
+      const div = document.createElement('div');
+      div.className = 'toast';
+      div.innerHTML = `<span>${icon}</span><span>${escapeHtml(msg)}</span>`;
+      wrap.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0'; div.style.transform = 'translateY(8px)'; div.style.transition = '0.25s';
+        setTimeout(() => div.remove(), 260);
+      }, 3200);
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+    window.closeModal = closeModal;
+
+    let confirmCb = null;
+    function openConfirmModal(title, msg, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      confirmCb = onOk;
+      openModal('modal-confirm');
+    }
+    document.getElementById('btn-confirm-ok').onclick = () => {
+      closeModal('modal-confirm');
+      if (typeof confirmCb === 'function') confirmCb();
+      confirmCb = null;
+    };
+
+    function speakText(text, lang = 'en-GB') {
+      try {
+        if (!('speechSynthesis' in window)) { showToast('Trình duyệt không hỗ trợ đọc giọng nói.', '⚠️'); return; }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang; u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (e) { console.warn(e); }
+    }
+
+    function downloadJson(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ---------- 4. FOCUS SPRINT TIMER (POMODORO) ----------
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomo-display').textContent = `${m}:${s}`;
+    }
+    function togglePomo() {
+      const btn = document.getElementById('btn-pomo-toggle');
+      if (pomoInterval) {
+        clearInterval(pomoInterval); pomoInterval = null;
+        btn.textContent = '▶';
+      } else {
+        btn.textContent = '⏸';
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) { pomoSeconds--; updatePomoUI(); }
+          else {
+            clearInterval(pomoInterval); pomoInterval = null; btn.textContent = '▶';
+            addXP(40, 'Hoàn thành phiên tập trung 25 phút!');
+            pomoSeconds = 25 * 60; updatePomoUI();
+          }
+        }, 1000);
+      }
+    }
+    function resetPomo() {
+      if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
+      pomoSeconds = 25 * 60;
+      document.getElementById('btn-pomo-toggle').textContent = '▶';
+      updatePomoUI();
+    }
+    window.togglePomo = togglePomo;
+    window.resetPomo = resetPomo;
+
+    // ---------- 5. TAB SWITCHING ----------
+    let currentTab = 'dashboard';
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById(`tp-${tabName}`);
+      const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      if (panel) panel.classList.remove('hidden');
+      if (btn) btn.classList.add('active');
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    // ---------- 6. HUD & DASHBOARD (AIM + ROADMAP + ANALYTICS) ----------
+    function renderHUD() {
+      const s = getStu();
+      const sel = document.getElementById('hud-student-sel');
+      sel.innerHTML = appState.students.map(st => {
+        const label = st.group ? `${st.name} [${st.group}]` : st.name;
+        return `<option value="${st.id}" ${st.id === s.id ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+      }).join('');
+      document.getElementById('hud-xp').textContent = s.xp || 0;
+      document.getElementById('hud-streak').textContent = s.streak || 1;
+      document.getElementById('hud-aim').textContent = Number(s.aimBand).toFixed(1);
+    }
+
+    function buildRoadmapPhases(startBand, aimBand, weeks, weakestName) {
+      const gap = Math.max(0.5, +(aimBand - startBand).toFixed(1));
+      const p1w = Math.max(1, Math.round(weeks * 0.25));
+      const p2w = Math.max(1, Math.round(weeks * 0.30));
+      const p3w = Math.max(1, Math.round(weeks * 0.25));
+      const p4w = Math.max(1, weeks - p1w - p2w - p3w);
+
+      const isFoundation = startBand <= 5.0;
+      const isHighAim = aimBand >= 7.5;
+
+      return [
+        {
+          tag: `Tuần 1–${p1w}`, color: 'pill-cyan',
+          title: isFoundation ? 'Giai đoạn 1: Xây Nền & Sửa Lỗi Gốc' : 'Giai đoạn 1: Chuẩn Hóa Tư Duy Đề',
+          desc: isFoundation
+            ? `Củng cố ngữ pháp cốt lõi, thuộc 150 từ vựng cơ bản ở Flashcards 3D và khắc phục ngay điểm yếu ${weakestName}.`
+            : `Rà soát toàn bộ 12 Bẫy IELTS (Tab 2), nâng chuẩn Collocations học thuật và gỡ nút thắt kỹ năng ${weakestName}.`
+        },
+        {
+          tag: `Tuần ${p1w + 1}–${p1w + p2w}`, color: 'pill-violet',
+          title: 'Giai đoạn 2: Đẩy Sâu Kỹ Năng Yếu',
+          desc: `Dành 45% thời lượng cho ${weakestName}. Cày Reading Split-Screen có Highlight, soi bài Writing hằng tuần và nạp Mistake Bank.`
+        },
+        {
+          tag: `Tuần ${p1w + p2w + 1}–${p1w + p2w + p3w}`, color: 'pill-amber',
+          title: isHighAim ? 'Giai đoạn 3: Bứt Phá Band 7.5–8.5+' : 'Giai đoạn 3: Tăng Tốc Phản Xạ',
+          desc: isHighAim
+            ? `Tối ưu độ đa dạng từ vựng (TTR > 55%), tốc độ Speaking 135–155 WPM trúng Collocation Bingo và loại bỏ hoàn toàn từ nối máy móc.`
+            : `Luyện đề theo thời gian thật (60p Reading, 40p Writing), phục thù 100% câu sai trong Sổ Lỗi để giữ Band ổn định.`
+        },
+        {
+          tag: `Tuần ${weeks - p4w + 1}–${weeks}`, color: 'pill-emerald',
+          title: `Giai đoạn 4: Thi Thử & Chốt Band ${aimBand.toFixed(1)}`,
+          desc: `Thi thử full 4 kỹ năng bấm giờ nghiêm túc, ôn lại tủ Flashcard + 12 Bẫy vàng và giữ phong độ tâm lý nhẹ nhàng trước ngày thi.`
+        }
+      ];
+    }
+
+    function renderDashboard() {
+      const s = getStu();
+      document.getElementById('dash-student-name').textContent = s.group ? `${s.name} (${s.group})` : s.name;
+      document.getElementById('quick-rename-bar')?.classList.add('hidden');
+
+      populateBandSelect(document.getElementById('aim-start-sel'), s.startBand, 4.0, 8.5);
+      populateBandSelect(document.getElementById('aim-target-sel'), s.aimBand, 5.0, 9.0);
+      document.getElementById('aim-weeks-sel').value = String(s.weeks || 12);
+
+      ['L', 'R', 'W', 'S'].forEach(k => {
+        populateBandSelect(document.getElementById(`sk-${k}`), s.skills[k], 4.0, 9.0);
+      });
+
+      const overall = Number(calcOverall(s.skills));
+      document.getElementById('dash-overall-band').textContent = overall.toFixed(1);
+
+      const gap = +(s.aimBand - overall).toFixed(1);
+      const gapPill = document.getElementById('dash-gap-pill');
+      gapPill.textContent = gap > 0 ? `Cần tăng +${gap.toFixed(1)} Band` : '🎉 Đã chạm mức Aim!';
+
+      // Weakest skill
+      const skillNames = { L: 'Listening', R: 'Reading', W: 'Writing', S: 'Speaking' };
+      const sortedSkills = Object.entries(s.skills).sort((a, b) => a[1] - b[1]);
+      const weakestKey = sortedSkills[0][0];
+      const weakestName = `${skillNames[weakestKey]} (${Number(sortedSkills[0][1]).toFixed(1)})`;
+      document.getElementById('weakest-skill-pill').textContent = `⚠️ Ưu tiên kéo: ${weakestName}`;
+
+      // Daily hours calculation
+      const estHoursTotal = Math.max(40, Math.round(Math.max(0.5, gap) * 160));
+      const hrsPerDay = Math.min(4.5, Math.max(1.0, +(estHoursTotal / ((s.weeks || 12) * 6)).toFixed(1)));
+      document.getElementById('roadmap-summary-box').innerHTML = `
+        <div class="between">
+          <div class="text-sm">⏱️ Khuyến nghị: <strong style="color:#67e8f9;">${hrsPerDay} giờ / ngày</strong> (6 buổi/tuần trong ${s.weeks || 12} tuần)</div>
+          <div class="text-xs text-muted">Tổng ước tính ~${estHoursTotal} giờ thực học</div>
+        </div>
+        <div class="text-xs text-muted mt-1">💡 Chiến lược: Kéo kỹ năng thấp nhất (<strong>${weakestName}</strong>) kết hợp tối đa hóa 2 kỹ năng thế mạnh để kéo điểm Overall nhanh nhất.</div>
+      `;
+
+      // Phases
+      const phases = buildRoadmapPhases(overall, s.aimBand, s.weeks || 12, skillNames[weakestKey]);
+      document.getElementById('roadmap-phases').innerHTML = phases.map(p => `
+        <div class="inset-box col" style="gap:6px;">
+          <span class="pill ${p.color}" style="width:fit-content;">${p.tag}</span>
+          <strong class="text-sm">${p.title}</strong>
+          <p class="text-xs text-muted">${p.desc}</p>
+        </div>
+      `).join('');
+
+      // Teacher Note
+      document.getElementById('teacher-note-inp').value = s.teacherNote || '';
+
+      // Quests
+      const qEl = document.getElementById('quests-list');
+      qEl.innerHTML = (s.quests || []).map(q => `
+        <div class="inset-box between" style="padding:10px 12px; ${q.done ? 'border-color:rgba(16,185,129,0.45); opacity:0.8;' : ''}">
+          <label class="row" style="cursor:pointer; flex:1;">
+            <input type="checkbox" ${q.done ? 'checked' : ''} data-qid="${q.id}" style="width:17px; height:17px; accent-color:#10b981;" />
+            <span class="text-sm" style="${q.done ? 'text-decoration:line-through; color:#94a3b8;' : ''}">${escapeHtml(q.text)}</span>
+          </label>
+          <span class="pill ${q.done ? 'pill-emerald' : 'pill-amber'}">+${q.xp} XP</span>
+        </div>
+      `).join('');
+
+      qEl.querySelectorAll('input[data-qid]').forEach(cb => {
+        cb.onchange = () => {
+          const item = s.quests.find(x => x.id === cb.dataset.qid);
+          if (!item) return;
+          item.done = cb.checked;
+          saveAppState();
+          if (item.done) addXP(item.xp, `Hoàn thành: ${item.text}`);
+          renderDashboard();
+        };
+      });
+
+      renderDashboardAnalytics();
+    }
+
+    function renderDashboardAnalytics() {
+      const s = getStu();
+      const map = [
+        { k: 'L', label: '🎧 Listening', color: '#8b5cf6' },
+        { k: 'R', label: '📖 Reading', color: '#06b6d4' },
+        { k: 'W', label: '✍️ Writing', color: '#f59e0b' },
+        { k: 'S', label: '🎙️ Speaking', color: '#10b981' }
+      ];
+      document.getElementById('skills-chart').innerHTML = map.map(m => {
+        const cur = Number(s.skills[m.k]) || 5.0;
+        const pct = Math.min(100, Math.round((cur / 9.0) * 100));
+        const aimPct = Math.min(100, Math.round((s.aimBand / 9.0) * 100));
+        return `
+          <div>
+            <div class="between text-xs mb-1">
+              <strong>${m.label}</strong>
+              <span>Hiện tại: <strong style="color:${m.color};">${cur.toFixed(1)}</strong> / Aim ${Number(s.aimBand).toFixed(1)}</span>
+            </div>
+            <div class="bar-track" style="position:relative;">
+              <div class="bar-fill" style="width:${pct}%; background:${m.color};"></div>
+              <div style="position:absolute; top:0; bottom:0; left:${aimPct}%; width:2px; background:#fff; opacity:0.8;" title="Mục tiêu Aim"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 30-Day Heatmap
+      const hmEl = document.getElementById('heatmap-30');
+      let hmHtml = '';
+      for (let i = -29; i <= 0; i++) {
+        const dk = todayKey(i);
+        const xp = (s.dailyXP && s.dailyXP[dk]) || 0;
+        const cls = xp >= 120 ? 'hm-l3' : xp >= 50 ? 'hm-l2' : xp > 0 ? 'hm-l1' : '';
+        hmHtml += `<div class="hm-cell ${cls}" title="${dk}: ${xp} XP"></div>`;
+      }
+      hmEl.innerHTML = hmHtml;
+
+      // Badges
+      let unlockedCount = 0;
+      document.getElementById('badges-grid').innerHTML = BADGE_DEFS.map(b => {
+        const ok = b.check(s);
+        if (ok) unlockedCount++;
+        return `
+          <div class="badge-item ${ok ? 'unlocked' : 'locked'}">
+            <div style="font-size:22px;">${b.icon}</div>
+            <div class="text-xs font-bold mt-1">${b.title}</div>
+            <div class="text-xs text-muted" style="font-size:11px;">${b.desc}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('badge-count-pill').textContent = `${unlockedCount} / ${BADGE_DEFS.length}`;
+    }
+
+    // Dashboard event bindings
+    ['aim-start-sel', 'aim-target-sel', 'aim-weeks-sel', 'sk-L', 'sk-R', 'sk-W', 'sk-S'].forEach(id => {
+      document.getElementById(id).onchange = () => {
+        const s = getStu();
+        s.startBand = Number(document.getElementById('aim-start-sel').value);
+        s.aimBand = Number(document.getElementById('aim-target-sel').value);
+        s.weeks = Number(document.getElementById('aim-weeks-sel').value);
+        s.skills.L = Number(document.getElementById('sk-L').value);
+        s.skills.R = Number(document.getElementById('sk-R').value);
+        s.skills.W = Number(document.getElementById('sk-W').value);
+        s.skills.S = Number(document.getElementById('sk-S').value);
+        saveAppState();
+        renderHUD();
+        renderDashboard();
+        showToast('Đã cập nhật Aim & lộ trình cá nhân!', '🎯');
+      };
+    });
+
+    document.getElementById('btn-save-note').onclick = () => {
+      const s = getStu();
+      s.teacherNote = document.getElementById('teacher-note-inp').value.trim();
+      saveAppState();
+      showToast(`Đã lưu lời dặn riêng cho ${s.name}!`, '👨‍🏫');
+    };
+
+    document.getElementById('btn-add-quest').onclick = () => {
+      const s = getStu();
+      const idx = (s.quests || []).length + 1;
+      s.quests.push({ id: 'q_' + Date.now(), text: `Ôn tập mục tiêu #${idx} (20 phút tập trung)`, xp: 30, done: false });
+      saveAppState(); renderDashboard();
+      showToast('Đã thêm nhiệm vụ mới hôm nay!', '✅');
+    };
+
+    // Quick inline rename right on Dashboard
+    document.getElementById('btn-quick-rename').onclick = () => {
+      const s = getStu();
+      const bar = document.getElementById('quick-rename-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('quick-rename-inp').value = s.name;
+        document.getElementById('quick-group-inp').value = s.group || '';
+        document.getElementById('quick-rename-inp').focus();
+      }
+    };
+    document.getElementById('btn-quick-rename-cancel').onclick = () => {
+      document.getElementById('quick-rename-bar').classList.add('hidden');
+    };
+    function commitQuickRename() {
+      const s = getStu();
+      const newName = document.getElementById('quick-rename-inp').value.trim();
+      const newGroup = document.getElementById('quick-group-inp').value.trim();
+      if (!newName) { showToast('Tên học sinh không được để trống!', '⚠️'); return; }
+      s.name = newName;
+      s.group = newGroup;
+      saveAppState();
+      document.getElementById('quick-rename-bar').classList.add('hidden');
+      renderHUD();
+      renderDashboard();
+      showToast(`Đã đổi tên thành "${s.name}"!`, '✏️');
+    }
+    document.getElementById('btn-quick-rename-save').onclick = commitQuickRename;
+    document.getElementById('quick-rename-inp').addEventListener('keydown', e => {
+      if (e.key === 'Enter') commitQuickRename();
+    });
+
+    // ---------- 7. TAB 2: READING SPLIT-SCREEN, LISTENING LAB & TRAPS ----------
+    let examSeconds = 60 * 60;
+    let examInterval = null;
+
+    function updateExamTimerUI() {
+      const m = String(Math.floor(examSeconds / 60)).padStart(2, '0');
+      const s = String(examSeconds % 60).padStart(2, '0');
+      document.getElementById('exam-timer-display').textContent = `${m}:${s}`;
+    }
+    document.getElementById('btn-exam-timer-toggle').onclick = () => {
+      const btn = document.getElementById('btn-exam-timer-toggle');
+      if (examInterval) {
+        clearInterval(examInterval); examInterval = null;
+        btn.textContent = '▶ Tiếp tục';
+      } else {
+        btn.textContent = '⏸ Tạm dừng';
+        examInterval = setInterval(() => {
+          if (examSeconds > 0) { examSeconds--; updateExamTimerUI(); }
+          else {
+            clearInterval(examInterval); examInterval = null; btn.textContent = '▶ Hết giờ!';
+            showToast('Hết giờ làm bài thi thử!', '⏰');
+          }
+        }, 1000);
+      }
+    };
+    document.getElementById('btn-exam-timer-reset').onclick = () => {
+      if (examInterval) { clearInterval(examInterval); examInterval = null; }
+      examSeconds = 60 * 60;
+      document.getElementById('btn-exam-timer-toggle').textContent = '▶ Bắt đầu thi';
+      updateExamTimerUI();
+    };
+
+    // Exam mode switching
+    document.querySelectorAll('.exam-mode-btn').forEach(btn => {
+      btn.onclick = () => {
+        const mode = btn.dataset.mode;
+        document.querySelectorAll('.exam-mode-btn').forEach(b => {
+          b.classList.remove('btn-primary');
+          if (b.dataset.mode !== 'traps') b.classList.add('btn-ghost');
+        });
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-primary');
+        ['reading', 'listening', 'traps'].forEach(m => {
+          document.getElementById(`exam-mode-${m}`).classList.toggle('hidden', m !== mode);
+        });
+      };
+    });
+
+    function getAllPassages() {
+      const s = getStu();
+      const docPassages = (s.docs || []).map(d => ({
+        id: d.id,
+        title: `📄 Tài liệu nạp: ${d.name}`,
+        paragraphs: d.text.split(/\n{2,}/).map(p => p.trim()).filter(Boolean).slice(0, 25),
+        questions: []
+      }));
+      return [...BUILTIN_PASSAGES, ...docPassages];
+    }
+
+    function tokenizeToClickableWords(text) {
+      return text.replace(/([A-Za-z][A-Za-z'\u2019-]*)/g, match => {
+        const clean = match.replace(/^['\u2019-]+|['\u2019-]+$/g, '');
+        if (clean.length < 2) return escapeHtml(match);
+        return `<span class="click-word" data-word="${escapeHtml(clean)}">${escapeHtml(match)}</span>`;
+      });
+    }
+
+    let activePassageId = BUILTIN_PASSAGES[0].id;
+
+    function renderReadingLab() {
+      const passages = getAllPassages();
+      const sel = document.getElementById('reading-passage-sel');
+      sel.innerHTML = passages.map(p => `<option value="${p.id}" ${p.id === activePassageId ? 'selected' : ''}>${escapeHtml(p.title)}</option>`).join('');
+      const p = passages.find(x => x.id === activePassageId) || passages[0];
+      activePassageId = p.id;
+
+      const contentEl = document.getElementById('reading-passage-content');
+      contentEl.innerHTML = `<h3 style="font-size:17px; color:#67e8f9; margin-bottom:12px;">${escapeHtml(p.title)}</h3>` +
+        p.paragraphs.map(par => `<p>${tokenizeToClickableWords(par)}</p>`).join('');
+
+      // Safe event delegation for click-to-lookup (handles apostrophes cleanly!)
+      contentEl.onclick = e => {
+        const wSpan = e.target.closest('.click-word');
+        if (!wSpan) return;
+        const selText = window.getSelection()?.toString().trim();
+        if (selText && selText.length > 0) return; // user is highlighting text
+        const word = wSpan.dataset.word;
+        if (word) openDictWithWord(word);
+      };
+
+      const qList = document.getElementById('reading-questions-list');
+      document.getElementById('reading-score-box').classList.add('hidden');
+      if (!p.questions || !p.questions.length) {
+        qList.innerHTML = `<div class="inset-box text-sm text-muted">Tài liệu tự nạp này đang ở chế độ đọc hiểu &amp; Highlight. Click bất kỳ từ tiếng Anh nào bên trái để tra Từ Điển IELTS + lưu Flashcard!</div>`;
+        return;
+      }
+
+      qList.innerHTML = p.questions.map((q, idx) => `
+        <div class="inset-box">
+          <div class="text-sm font-bold mb-2">${escapeHtml(q.q)}</div>
+          <div class="col" style="gap:6px;">
+            ${q.opts.map(opt => `
+              <label class="row text-sm" style="cursor:pointer;">
+                <input type="radio" name="rq_${idx}" value="${escapeHtml(opt)}" style="accent-color:#06b6d4;" />
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="rq-fb-${idx}" class="text-xs mt-2 hidden"></div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('reading-passage-sel').onchange = e => {
+      activePassageId = e.target.value;
+      renderReadingLab();
+    };
+
+    function applyHighlight(clsName) {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) { showToast('Hãy bôi đen đoạn văn bản trong bài đọc trước nhé!', '🖍️'); return; }
+      const container = document.getElementById('reading-passage-content');
+      if (!container.contains(sel.anchorNode)) { showToast('Chỉ hỗ trợ bôi màu trong khung bài đọc Reading.', '⚠️'); return; }
+      try {
+        const range = sel.getRangeAt(0);
+        const mark = document.createElement('mark');
+        mark.className = clsName;
+        mark.appendChild(range.extractContents());
+        range.insertNode(mark);
+        sel.removeAllRanges();
+      } catch (e) { showToast('Hãy bôi đen trong cùng 1 đoạn văn để Highlight mượt nhất!', '💡'); }
+    }
+    document.getElementById('btn-hl-yellow').onclick = () => applyHighlight('hl-yellow');
+    document.getElementById('btn-hl-cyan').onclick = () => applyHighlight('hl-cyan');
+    document.getElementById('btn-hl-clear').onclick = () => { renderReadingLab(); showToast('Đã xóa toàn bộ nét Highlight.', '🧹'); };
+
+    document.getElementById('btn-grade-reading').onclick = () => {
+      const p = getAllPassages().find(x => x.id === activePassageId);
+      if (!p || !p.questions.length) return;
+      let correct = 0;
+      const s = getStu();
+      p.questions.forEach((q, idx) => {
+        const picked = document.querySelector(`input[name="rq_${idx}"]:checked`)?.value || '';
+        const fb = document.getElementById(`rq-fb-${idx}`);
+        fb.classList.remove('hidden');
+        if (picked === q.ans) {
+          correct++;
+          fb.style.color = '#6ee7b7';
+          fb.textContent = `✅ Chính xác! ${q.exp}`;
+        } else {
+          fb.style.color = '#fda4af';
+          fb.textContent = `❌ Đáp án đúng: ${q.ans}. ${q.exp}`;
+          addMistake({ term: q.q, meaning: `Đáp án đúng: ${q.ans}`, example: q.exp, source: 'Reading Lab' });
+        }
+      });
+      const box = document.getElementById('reading-score-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `<strong>🎯 Kết quả: ${correct} / ${p.questions.length} câu đúng!</strong> ${correct < p.questions.length ? 'Các câu sai đã tự động lưu vào Sổ Tay Lỗi Sai (Tab 3).' : 'Xuất sắc tuyệt đối!'}`;
+      s.stats = s.stats || {};
+      s.stats.readingDone = (s.stats.readingDone || 0) + 1;
+      saveAppState();
+      addXP(correct * 10 + 15, `Hoàn thành chấm bài Reading (${correct}/${p.questions.length})`);
+    };
+
+    // Listening 40-question sheet & audio controls
+    function initListeningLab() {
+      const grid = document.getElementById('listening-40-grid');
+      if (!grid.children.length) {
+        let html = '';
+        for (let i = 1; i <= 40; i++) {
+          html += `<div class="row" style="gap:6px;"><span class="text-xs font-bold" style="width:26px; color:#94a3b8;">#${i}</span><input class="inp list-q-inp" style="flex:1; padding:6px 9px;" placeholder="Đáp án câu ${i}" /></div>`;
+        }
+        grid.innerHTML = html;
+      }
+    }
+    function loadAudioFile(file) {
+      const player = document.getElementById('listening-player');
+      player.src = URL.createObjectURL(file);
+      document.getElementById('audio-file-name').textContent = `🎵 Đã nạp: ${file.name}`;
+      showToast(`Đã nạp file nghe "${file.name}" vào Listening Lab!`, '🎧');
+    }
+    document.getElementById('listening-audio-inp').onchange = e => {
+      if (e.target.files?.[0]) loadAudioFile(e.target.files[0]);
+    };
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('listening-player').playbackRate = Number(btn.dataset.spd);
+        document.querySelectorAll('.speed-btn').forEach(b => { b.classList.remove('btn-primary'); b.classList.add('btn-ghost'); });
+        btn.classList.remove('btn-ghost'); btn.classList.add('btn-primary');
+      };
+    });
+    document.getElementById('btn-audio-back5').onclick = () => { const p = document.getElementById('listening-player'); p.currentTime = Math.max(0, p.currentTime - 5); };
+    document.getElementById('btn-audio-fwd5').onclick = () => { const p = document.getElementById('listening-player'); p.currentTime += 5; };
+    document.getElementById('btn-clear-list-sheet').onclick = () => {
+      document.querySelectorAll('.list-q-inp').forEach(i => i.value = '');
+      showToast('Đã xóa trắng phiếu 40 câu.', '🧹');
+    };
+    document.getElementById('btn-play-trap-audio').onclick = () => {
+      speakText('Hello, I would like to book a tennis court for Tuesday afternoon. Oh, sorry, I just checked my calendar — Tuesday is full. Let us make it Thursday at 4:30 instead. My surname is Harrison, spelled H A R R I S O N.', 'en-GB');
+      showToast('Đang phát hội thoại bẫy Self-Correction (Câu 1: Ngày, Câu 2: Giờ, Câu 3: Họ)...', '🔊');
+    };
+    document.getElementById('btn-calc-list-band').onclick = () => {
+      const n = Math.min(40, Math.max(0, Number(document.getElementById('list-correct-inp').value) || 0));
+      const band = n >= 39 ? '9.0' : n >= 37 ? '8.5' : n >= 35 ? '8.0' : n >= 32 ? '7.5' : n >= 30 ? '7.0' : n >= 26 ? '6.5' : n >= 23 ? '6.0' : n >= 18 ? '5.5' : n >= 16 ? '5.0' : '4.5';
+      document.getElementById('list-band-out').textContent = `Band ${band}`;
+      showToast(`Quy đổi ${n}/40 câu đúng = Band ${band}!`, '🎧');
+    };
+
+    // Render 12 Traps
+    function renderTraps(filterSk = 'ALL') {
+      const list = filterSk === 'ALL' ? IELTS_TRAPS : IELTS_TRAPS.filter(t => t.sk === filterSk);
+      const badgeMap = { L: ['pill-violet', '🎧 Listening'], R: ['pill-cyan', '📖 Reading'], W: ['pill-amber', '✍️ Writing'], S: ['pill-emerald', '🎙️ Speaking'] };
+      document.getElementById('traps-grid').innerHTML = list.map(t => `
+        <div class="inset-box col" style="gap:6px;">
+          <div class="between">
+            <span class="pill ${badgeMap[t.sk][0]}">${badgeMap[t.sk][1]}</span>
+            <span class="pill pill-rose">⚠️ Bẫy hay gặp</span>
+          </div>
+          <strong class="text-sm">${escapeHtml(t.title)}</strong>
+          <p class="text-xs text-muted">${escapeHtml(t.detail)}</p>
+          <div class="text-xs" style="color:#6ee7b7; background:rgba(16,185,129,0.1); padding:7px 10px; border-radius:8px;">
+            <strong>✅ Cách né bẫy:</strong> ${escapeHtml(t.fix)}
+          </div>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('.trap-filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.trap-filter-btn').forEach(b => { b.classList.remove('btn-primary'); b.classList.add('btn-ghost'); });
+        btn.classList.remove('btn-ghost'); btn.classList.add('btn-primary');
+        renderTraps(btn.dataset.sk);
+      };
+    });
+
+    // ---------- 8. TAB 3: QUIZ ARENA & MISTAKE BANK (x2 XP) ----------
+    let quizState = null;
+
+    function addMistake(item) {
+      const s = getStu();
+      s.mistakes = s.mistakes || [];
+      if (!s.mistakes.some(m => m.term.toLowerCase() === item.term.toLowerCase())) {
+        s.mistakes.unshift({ id: 'm_' + Date.now() + Math.random(), term: item.term, meaning: item.meaning, example: item.example || '', source: item.source || 'Quiz' });
+        saveAppState();
+        renderMistakeBank();
+      }
+    }
+
+    function renderQuizDeckOptions() {
+      const cards = getAllCards();
+      const topics = Array.from(new Set(cards.map(c => c.topic || 'Custom')));
+      const sel = document.getElementById('quiz-deck-sel');
+      const cur = sel.value || 'ALL';
+      sel.innerHTML = `<option value="ALL">📚 Tất cả bộ thẻ (${cards.length})</option>` +
+        `<option value="CUSTOM">⭐ Chỉ thẻ tự nạp / lưu từ Điển (${(getStu().customCards || []).length})</option>` +
+        topics.map(t => `<option value="${escapeHtml(t)}" ${t === cur ? 'selected' : ''}>🏷️ ${escapeHtml(t)}</option>`).join('');
+    }
+
+    function renderMistakeBank() {
+      const s = getStu();
+      const list = s.mistakes || [];
+      document.getElementById('mistake-count-pill').textContent = `${list.length} lỗi`;
+      const el = document.getElementById('mistakes-list');
+      if (!list.length) {
+        el.innerHTML = `<div class="inset-box text-sm text-muted" style="text-align:center; padding:24px;">🎉 Tuyệt vời! Sổ Lỗi Sai của ${escapeHtml(s.name)} đang trống sạch!</div>`;
+        return;
+      }
+      el.innerHTML = list.map(m => `
+        <div class="inset-box between">
+          <div style="flex:1;">
+            <div class="row" style="gap:6px;">
+              <strong class="text-sm" style="color:#fda4af;">${escapeHtml(m.term)}</strong>
+              <span class="pill pill-amber">${escapeHtml(m.source)}</span>
+            </div>
+            <div class="text-xs text-muted mt-1">${escapeHtml(m.meaning)}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-del-m="${m.id}" title="Đã hiểu, gỡ lỗi này">✓</button>
+        </div>
+      `).join('');
+      el.querySelectorAll('[data-del-m]').forEach(btn => {
+        btn.onclick = () => {
+          s.mistakes = s.mistakes.filter(x => x.id !== btn.dataset.delM);
+          saveAppState(); renderMistakeBank();
+        };
+      });
+    }
+
+    function startQuiz(revengeMode = false) {
+      const s = getStu();
+      const allCards = getAllCards();
+      let pool = [];
+
+      if (revengeMode) {
+        pool = (s.mistakes || []).filter(m => m.term && m.meaning);
+        if (!pool.length) { showToast('Chưa có lỗi sai nào để phục thù!', '🎉'); return; }
+      } else {
+        const deck = document.getElementById('quiz-deck-sel').value;
+        if (deck === 'CUSTOM') pool = [...(s.customCards || [])];
+        else if (deck === 'ALL') pool = [...allCards];
+        else pool = allCards.filter(c => (c.topic || 'Custom') === deck);
+        if (pool.length < 2) { showToast('Bộ thẻ này cần ít nhất 2 thẻ để sinh Quiz!', '⚠️'); return; }
+      }
+
+      const count = revengeMode ? Math.min(10, pool.length) : Math.min(Number(document.getElementById('quiz-count-sel').value) || 10, pool.length);
+      const dir = document.getElementById('quiz-dir-sel').value;
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+
+      const questions = shuffled.map(item => {
+        const askEn = dir === 'en2vi' ? true : dir === 'vi2en' ? false : Math.random() > 0.5;
+        const prompt = askEn ? item.term : item.meaning;
+        const correct = askEn ? item.meaning : item.term;
+        const distractors = allCards
+          .filter(c => c.term !== item.term)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3)
+          .map(c => askEn ? c.meaning : c.term);
+        const opts = [correct, ...distractors].sort(() => Math.random() - 0.5);
+        return { item, askEn, prompt, correct, opts };
+      });
+
+      quizState = { questions, idx: 0, score: 0, combo: 0, revengeMode, answered: false };
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const stage = document.getElementById('ar-stage');
+      if (!quizState) return;
+      if (quizState.idx >= quizState.questions.length) {
+        const xpEarned = quizState.score * (quizState.revengeMode ? 20 : 10);
+        stage.innerHTML = `
+          <div style="text-align:center; padding:22px 10px;">
+            <div style="font-size:42px;">🏆</div>
+            <h3 style="font-size:20px; margin-top:6px;">Hoàn Thành ${quizState.revengeMode ? 'Phục Thù (x2 XP)' : 'Đấu Trường'}!</h3>
+            <p class="text-sm text-muted mt-1">Đúng <strong>${quizState.score} / ${quizState.questions.length}</strong> câu · Tổng thưởng <strong style="color:#6ee7b7;">+${xpEarned} XP</strong></p>
+            <button class="btn btn-primary mt-3" onclick="startQuiz(${quizState.revengeMode})">🔄 Chơi tiếp vòng mới</button>
+          </div>
+        `;
+        quizState = null;
+        return;
+      }
+
+      const q = quizState.questions[quizState.idx];
+      quizState.answered = false;
+      stage.innerHTML = `
+        <div class="between mb-2">
+          <span class="pill ${quizState.revengeMode ? 'pill-rose' : 'pill-cyan'}">${quizState.revengeMode ? '🔥 PHỤC THÙ x2 XP' : '⚡ CÂU HỎI'} ${quizState.idx + 1}/${quizState.questions.length}</span>
+          <span class="pill pill-amber">Combo x${quizState.combo}</span>
+        </div>
+        <div class="text-xs text-muted">${q.askEn ? 'Chọn nghĩa tiếng Việt chuẩn nhất:' : 'Chọn cụm từ tiếng Anh tương ứng:'}</div>
+        <div class="between mt-1 mb-3">
+          <h3 style="font-size:20px; color:#fff;">${escapeHtml(q.prompt)}</h3>
+          ${q.askEn ? `<button class="btn btn-ghost btn-sm" id="btn-q-speak">🔊</button>` : ''}
+        </div>
+        <div class="col" style="gap:8px;" id="quiz-opts-wrap">
+          ${q.opts.map((opt, i) => `
+            <button class="quiz-opt" data-opt-idx="${i}">
+              <span class="opt-key">${i + 1}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-fb" class="text-sm mt-3 hidden"></div>
+      `;
+
+      document.getElementById('btn-q-speak')?.addEventListener('click', () => speakText(q.prompt));
+      stage.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.onclick = () => answerQuiz(Number(btn.dataset.optIdx));
+      });
+    }
+
+    function answerQuiz(optIdx) {
+      if (!quizState || quizState.answered) return;
+      const q = quizState.questions[quizState.idx];
+      if (optIdx < 0 || optIdx >= q.opts.length) return;
+      quizState.answered = true;
+      const picked = q.opts[optIdx];
+      const isRight = picked === q.correct;
+      const s = getStu();
+
+      document.querySelectorAll('#quiz-opts-wrap .quiz-opt').forEach((btn, i) => {
+        btn.disabled = true;
+        if (q.opts[i] === q.correct) btn.classList.add('correct');
+        else if (i === optIdx && !isRight) btn.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('quiz-fb');
+      fb.classList.remove('hidden');
+
+      if (isRight) {
+        quizState.score++;
+        quizState.combo++;
+        const xp = quizState.revengeMode ? 20 : 10;
+        addXP(xp);
+        if (quizState.revengeMode) {
+          s.mistakes = (s.mistakes || []).filter(m => m.term.toLowerCase() !== q.item.term.toLowerCase());
+          s.stats = s.stats || {};
+          s.stats.revenged = (s.stats.revenged || 0) + 1;
+          saveAppState();
+          renderMistakeBank();
+        }
+        fb.innerHTML = `<div class="between" style="color:#6ee7b7;"><span>✅ Chính xác! (+${xp} XP) ${q.item.example ? `<br><span class="text-xs text-muted">${escapeHtml(q.item.example)}</span>` : ''}</span><button class="btn btn-emerald btn-sm" id="btn-q-next">Tiếp → (Enter)</button></div>`;
+      } else {
+        quizState.combo = 0;
+        addMistake({ term: q.item.term, meaning: q.item.meaning, example: q.item.example, source: 'Quiz Arena' });
+        fb.innerHTML = `<div class="between" style="color:#fda4af;"><span>❌ Chưa đúng! Đáp án: <strong>${escapeHtml(q.correct)}</strong> (Đã lưu vào Sổ Lỗi)</span><button class="btn btn-primary btn-sm" id="btn-q-next">Tiếp → (Enter)</button></div>`;
+      }
+      document.getElementById('btn-q-next').onclick = () => { quizState.idx++; renderQuizQuestion(); };
+    }
+
+    document.getElementById('btn-start-quiz').onclick = () => startQuiz(false);
+    document.getElementById('btn-revenge-quiz').onclick = () => startQuiz(true);
+    document.getElementById('btn-clear-mistakes').onclick = () => {
+      openConfirmModal('Dọn sạch Sổ Tay Lỗi Sai?', 'Hành động này sẽ xóa toàn bộ danh sách câu sai của học sinh hiện tại.', () => {
+        getStu().mistakes = [];
+        saveAppState(); renderMistakeBank();
+        showToast('Đã dọn sạch Sổ Lỗi!', '🧹');
+      });
+    };
+    document.getElementById('btn-toggle-add-quiz').onclick = () => {
+      document.getElementById('add-quiz-form').classList.toggle('hidden');
+    };
+    document.getElementById('btn-save-cq').onclick = () => {
+      const term = document.getElementById('cq-term').value.trim();
+      const meaning = document.getElementById('cq-meaning').value.trim();
+      const example = document.getElementById('cq-example').value.trim();
+      if (!term || !meaning) { showToast('Nhập đủ cụm tiếng Anh và nghĩa tiếng Việt nhé!', '⚠️'); return; }
+      const s = getStu();
+      s.customCards = s.customCards || [];
+      s.customCards.unshift({ id: 'cc_' + Date.now(), term, ipa: '', meaning, topic: 'Custom', band: 'Custom', example });
+      saveAppState();
+      document.getElementById('cq-term').value = '';
+      document.getElementById('cq-meaning').value = '';
+      document.getElementById('cq-example').value = '';
+      renderQuizDeckOptions();
+      renderFlashcards();
+      addXP(10, `Đã thêm "${term}" vào kho Quiz & Flashcards`);
+    };
+
+    // ---------- 9. TAB 4: SPEAKING DOJO V3.0 (RECORDER + STT + WPM + BINGO) ----------
+    let spkTimerSec = 120;
+    let spkTimerInt = null;
+    let spkStartTime = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let speechRec = null;
+    let hitBingos = new Set();
+
+    function setSpkTimer(sec) {
+      spkTimerSec = sec;
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      document.getElementById('spk-timer').textContent = `${m}:${s}`;
+    }
+    window.setSpkTimer = setSpkTimer;
+
+    function renderSpeakingTopic() {
+      const sel = document.getElementById('spk-topic-sel');
+      if (!sel.options.length) {
+        sel.innerHTML = SPEAKING_TOPICS.map(t => `<option value="${t.id}">${escapeHtml(t.part)}: ${escapeHtml(t.title)}</option>`).join('');
+      }
+      const topic = SPEAKING_TOPICS.find(t => t.id === sel.value) || SPEAKING_TOPICS[0];
+      document.getElementById('spk-prompt-box').innerHTML = `
+        <span class="pill pill-cyan">${escapeHtml(topic.part)}</span>
+        <h3 style="font-size:16px; margin-top:6px;">${escapeHtml(topic.title)}</h3>
+        <p class="text-sm text-muted mt-1">${escapeHtml(topic.prompt)}</p>
+      `;
+      hitBingos.clear();
+      renderBingoChips(topic);
+      analyzeSpeakingTranscript();
+    }
+
+    function renderBingoChips(topic) {
+      const grid = document.getElementById('spk-bingo-grid');
+      grid.innerHTML = topic.bingo.map(phrase => `
+        <div class="bingo-chip ${hitBingos.has(phrase) ? 'hit' : ''}" data-phrase="${escapeHtml(phrase)}">
+          ${hitBingos.has(phrase) ? '✅ ' : '🎯 '}${escapeHtml(phrase)}
+        </div>
+      `).join('');
+      grid.querySelectorAll('.bingo-chip').forEach(ch => {
+        ch.onclick = () => {
+          const ph = ch.dataset.phrase;
+          if (hitBingos.has(ph)) hitBingos.delete(ph); else hitBingos.add(ph);
+          renderBingoChips(topic);
+        };
+      });
+      document.getElementById('bingo-score-pill').textContent = `${hitBingos.size} / ${topic.bingo.length} cụm`;
+    }
+
+    function analyzeSpeakingTranscript() {
+      const txt = (document.getElementById('spk-transcript').value || '').trim();
+      const words = txt ? txt.split(/\s+/).filter(Boolean) : [];
+      document.getElementById('spk-words').textContent = words.length;
+
+      const fillerMatches = txt.match(/\b(um|uh|er|erm|like|basically|you know)\b/gi) || [];
+      document.getElementById('spk-fillers').textContent = fillerMatches.length;
+
+      const elapsedMin = spkStartTime ? Math.max(0.15, (Date.now() - spkStartTime) / 60000) : Math.max(0.5, words.length / 135);
+      const wpm = words.length ? Math.round(words.length / elapsedMin) : 0;
+      document.getElementById('spk-wpm').textContent = wpm;
+
+      // Auto-light Collocation Bingo!
+      const sel = document.getElementById('spk-topic-sel');
+      const topic = SPEAKING_TOPICS.find(t => t.id === sel.value) || SPEAKING_TOPICS[0];
+      const lower = txt.toLowerCase();
+      let newlyHit = false;
+      topic.bingo.forEach(ph => {
+        if (lower.includes(ph.toLowerCase()) && !hitBingos.has(ph)) {
+          hitBingos.add(ph);
+          newlyHit = true;
+        }
+      });
+      if (newlyHit) {
+        renderBingoChips(topic);
+        showToast('Bingo! Bạn vừa nói trúng cụm Band 8.0!', '🎯');
+      }
+    }
+
+    document.getElementById('spk-topic-sel').onchange = renderSpeakingTopic;
+    document.getElementById('spk-transcript').oninput = analyzeSpeakingTranscript;
+
+    document.getElementById('btn-spk-record').onclick = async () => {
+      spkStartTime = Date.now();
+      document.getElementById('btn-spk-record').classList.add('hidden');
+      document.getElementById('btn-spk-stop').classList.remove('hidden');
+      document.getElementById('spk-status-pill').textContent = '🔴 Đang ghi âm...';
+      document.getElementById('spk-status-pill').className = 'pill pill-rose';
+
+      // Start countdown
+      if (spkTimerInt) clearInterval(spkTimerInt);
+      spkTimerInt = setInterval(() => {
+        if (spkTimerSec > 0) { spkTimerSec--; setSpkTimer(spkTimerSec); }
+      }, 1000);
+
+      // Start real audio recording
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const pb = document.getElementById('spk-playback');
+          pb.src = URL.createObjectURL(blob);
+          pb.classList.remove('hidden');
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+      } catch (err) {
+        showToast('Không truy cập được micro (có thể do quyền trình duyệt). Bạn vẫn có thể gõ transcript để chấm Bingo!', '⚠️');
+      }
+
+      // Start Web Speech API live transcript
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        try {
+          speechRec = new SR();
+          speechRec.lang = 'en-GB';
+          speechRec.continuous = true;
+          speechRec.interimResults = true;
+          const baseText = document.getElementById('spk-transcript').value.trim();
+          speechRec.onresult = e => {
+            let live = '';
+            for (let i = 0; i < e.results.length; i++) live += e.results[i][0].transcript + ' ';
+            document.getElementById('spk-transcript').value = (baseText ? baseText + ' ' : '') + live.trim();
+            analyzeSpeakingTranscript();
+          };
+          speechRec.start();
+        } catch (e) { console.warn(e); }
+      }
+    };
+
+    document.getElementById('btn-spk-stop').onclick = () => {
+      if (spkTimerInt) { clearInterval(spkTimerInt); spkTimerInt = null; }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        try { mediaRecorder.stop(); } catch (e) {}
+      }
+      if (speechRec) {
+        try { speechRec.stop(); } catch (e) {}
+        speechRec = null;
+      }
+      document.getElementById('btn-spk-record').classList.remove('hidden');
+      document.getElementById('btn-spk-stop').classList.add('hidden');
+      document.getElementById('spk-status-pill').textContent = '✅ Đã xong — Nghe lại bên dưới';
+      document.getElementById('spk-status-pill').className = 'pill pill-emerald';
+      analyzeSpeakingTranscript();
+    };
+
+    document.getElementById('btn-spk-claim').onclick = () => {
+      const s = getStu();
+      s.stats = s.stats || {};
+      s.stats.speakingSessions = (s.stats.speakingSessions || 0) + 1;
+      saveAppState();
+      const bonus = hitBingos.size * 5;
+      addXP(25 + bonus, `Hoàn thành Speaking Dojo (+${bonus} XP Bingo)`);
+    };
+
+    // ---------- 10. TAB 5: WRITING STUDIO & OFFLINE ESSAY ANALYZER ----------
+    function renderWritingPrompt() {
+      const sel = document.getElementById('wrt-prompt-sel');
+      if (!sel.options.length) {
+        sel.innerHTML = WRITING_PROMPTS.map(p => `<option value="${p.id}">${escapeHtml(p.title)}</option>`).join('');
+      }
+      const p = WRITING_PROMPTS.find(x => x.id === sel.value) || WRITING_PROMPTS[0];
+      document.getElementById('wrt-prompt-box').innerHTML = `<span class="pill pill-amber mb-1">${escapeHtml(p.type)}</span><div class="mt-1">${escapeHtml(p.prompt)}</div>`;
+      document.getElementById('wrt-target-pill').textContent = `Mục tiêu: ≥ ${p.minWords} từ`;
+      updateWritingWordCount();
+    }
+
+    function updateWritingWordCount() {
+      const txt = (document.getElementById('wrt-editor').value || '').trim();
+      const count = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+      document.getElementById('wrt-word-count').textContent = count;
+    }
+
+    document.getElementById('wrt-prompt-sel').onchange = renderWritingPrompt;
+    document.getElementById('wrt-editor').oninput = updateWritingWordCount;
+    document.getElementById('btn-wrt-sample').onclick = () => {
+      const p = WRITING_PROMPTS.find(x => x.id === document.getElementById('wrt-prompt-sel').value) || WRITING_PROMPTS[0];
+      document.getElementById('wrt-editor').value = p.sample;
+      updateWritingWordCount();
+      showToast('Đã chèn đoạn mẫu để test Máy Soi Bài!', '✨');
+    };
+    document.getElementById('btn-wrt-save').onclick = () => {
+      getStu().writingDraft = document.getElementById('wrt-editor').value;
+      saveAppState();
+      showToast('Đã lưu bài viết vào hồ sơ học sinh!', '💾');
+    };
+    document.getElementById('btn-wrt-clear').onclick = () => {
+      document.getElementById('wrt-editor').value = '';
+      updateWritingWordCount();
+    };
+
+    const INFORMAL_MAP = [
+      { re: /\bgood\b/gi, word: 'good', tip: 'beneficial / advantageous / compelling' },
+      { re: /\bbad\b/gi, word: 'bad', tip: 'detrimental / adverse / counterproductive' },
+      { re: /\bvery\b/gi, word: 'very', tip: 'significantly / remarkably / profoundly' },
+      { re: /\ba lot of\b|\blots of\b/gi, word: 'a lot of / lots of', tip: 'a substantial number of / numerous / myriad' },
+      { re: /\bkids\b/gi, word: 'kids', tip: 'children / juveniles / young learners' },
+      { re: /\bbig\b/gi, word: 'big', tip: 'considerable / monumental / substantial' },
+      { re: /\bget\b/gi, word: 'get', tip: 'obtain / acquire / attain' },
+      { re: /\bstuff\b|\bthings\b/gi, word: 'stuff / things', tip: 'factors / elements / commodities' },
+      { re: /\b(don't|can't|won't|isn't|aren't|doesn't|it's)\b/gi, word: 'viết tắt (don’t/can’t...)', tip: 'Viết đầy đủ: do not, cannot, will not, it is' }
+    ];
+    const ACADEMIC_PHRASES = [
+      'mitigate', 'ubiquitous', 'indispensable', 'alleviate', 'exacerbate', 'detrimental',
+      'foster', 'viable', 'streamline', 'strike a delicate balance', 'nevertheless', 'consequently',
+      'substantial', 'repercussions', 'curb', 'allocate', 'interpersonal', 'resilience', 'trajectories'
+    ];
+
+    document.getElementById('btn-wrt-analyze').onclick = () => {
+      const text = (document.getElementById('wrt-editor').value || '').trim();
+      if (text.length < 20) { showToast('Hãy viết ít nhất vài câu để Máy Soi Bài phân tích nhé!', '⚠️'); return; }
+
+      const words = text.toLowerCase().match(/[a-z']+/g) || [];
+      const uniqueWords = new Set(words);
+      const ttr = words.length ? Math.round((uniqueWords.size / words.length) * 100) : 0;
+      const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+      const avgSentLen = sentences.length ? Math.round(words.length / sentences.length) : 0;
+
+      // Check informal
+      const informalHits = [];
+      INFORMAL_MAP.forEach(item => {
+        const m = text.match(item.re);
+        if (m && m.length) informalHits.push({ word: item.word, count: m.length, tip: item.tip });
+      });
+
+      // Check mechanical linkers at sentence starts
+      const mechRe = /(?:^|[.!?]\s+)(firstly|secondly|thirdly|moreover|furthermore|besides|in addition|in conclusion),/gi;
+      const mechHits = text.match(mechRe) || [];
+
+      // Check academic vocab
+      const lower = text.toLowerCase();
+      const acadHits = ACADEMIC_PHRASES.filter(p => lower.includes(p));
+
+      const p = WRITING_PROMPTS.find(x => x.id === document.getElementById('wrt-prompt-sel').value) || WRITING_PROMPTS[0];
+      const lengthOk = words.length >= p.minWords;
+
+      document.getElementById('wrt-report').innerHTML = `
+        <div class="grid-3" style="gap:8px;">
+          <div class="inset-box" style="text-align:center;">
+            <div class="text-xs text-muted">Độ đa dạng từ (TTR)</div>
+            <div style="font-size:22px; font-weight:900; color:${ttr >= 52 ? '#6ee7b7' : '#fcd34d'};">${ttr}%</div>
+            <div class="text-xs text-muted">Chuẩn 7.5+: ≥ 52%</div>
+          </div>
+          <div class="inset-box" style="text-align:center;">
+            <div class="text-xs text-muted">Độ dài câu TB</div>
+            <div style="font-size:22px; font-weight:900; color:${avgSentLen >= 16 && avgSentLen <= 28 ? '#67e8f9' : '#fcd34d'};">${avgSentLen} từ</div>
+            <div class="text-xs text-muted">Lý tưởng: 16–26 từ</div>
+          </div>
+          <div class="inset-box" style="text-align:center;">
+            <div class="text-xs text-muted">Từ học thuật Band 8</div>
+            <div style="font-size:22px; font-weight:900; color:#c4b5fd;">${acadHits.length}</div>
+            <div class="text-xs text-muted">Cụm ăn điểm</div>
+          </div>
+        </div>
+
+        <div class="inset-box" style="border-color:${lengthOk ? 'rgba(16,185,129,0.4)' : 'rgba(244,63,94,0.45)'};">
+          <strong class="text-sm">${lengthOk ? '✅ Đạt chuẩn độ dài' : '⚠️ Chưa đủ số từ tối thiểu'} (${words.length} / ${p.minWords} từ)</strong>
+        </div>
+
+        <div class="inset-box">
+          <strong class="text-sm" style="color:${informalHits.length ? '#fda4af' : '#6ee7b7'};">
+            ${informalHits.length ? `🚨 Phát hiện ${informalHits.length} nhóm từ Informal / Bình dân:` : '✅ Không phát hiện từ bình dân / viết tắt!'}
+          </strong>
+          ${informalHits.length ? `<ul class="text-xs mt-2" style="padding-left:18px; display:flex; flex-direction:column; gap:5px;">
+            ${informalHits.map(h => `<li><strong style="color:#fda4af;">"${h.word}"</strong> (${h.count} lần) → Nâng cấp Band 8.0: <span style="color:#6ee7b7;">${h.tip}</span></li>`).join('')}
+          </ul>` : ''}
+        </div>
+
+        <div class="inset-box">
+          <strong class="text-sm" style="color:${mechHits.length >= 3 ? '#fcd34d' : '#6ee7b7'};">
+            ${mechHits.length >= 3 ? `⚠️ Cảnh báo lạm dụng từ nối máy móc đầu câu (${mechHits.length} lần)` : `✅ Liên kết câu tự nhiên (${mechHits.length} từ nối cứng đầu câu)`}
+          </strong>
+          <p class="text-xs text-muted mt-1">Giám khảo IELTS thường trừ điểm Cohesion nếu mở đầu quá nhiều câu bằng Firstly, Moreover, Furthermore... Hãy xen kẽ liên kết ý bằng <em>This trend, Such policies, While...</em></p>
+        </div>
+
+        <div class="inset-box">
+          <strong class="text-sm" style="color:#c4b5fd;">💎 Từ vựng học thuật nổi bật đã dùng:</strong>
+          <div class="row mt-2" style="gap:6px;">
+            ${acadHits.length ? acadHits.map(w => `<span class="pill pill-violet">${escapeHtml(w)}</span>`).join('') : '<span class="text-xs text-muted">Chưa thấy cụm Band 8.0 nổi bật — hãy thử lồng 3–4 từ từ kho Flashcards 3D!</span>'}
+          </div>
+        </div>
+      `;
+
+      const s = getStu();
+      s.stats = s.stats || {};
+      s.stats.writingChecks = (s.stats.writingChecks || 0) + 1;
+      saveAppState();
+      addXP(20, 'Đã soi bài Writing chuẩn giám khảo');
+    };
+
+    // ---------- 11. TAB 6: FLASHCARDS 3D & GLOBAL FILE AUTO-INGEST ----------
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function getFilteredFlashcards() {
+      const all = getAllCards();
+      const deck = document.getElementById('fc-deck-sel').value || 'ALL';
+      if (deck === 'ALL') return all;
+      if (deck === 'CUSTOM') return getStu().customCards || [];
+      return all.filter(c => (c.topic || 'Custom') === deck);
+    }
+
+    function renderFlashcards() {
+      const all = getAllCards();
+      const topics = Array.from(new Set(all.map(c => c.topic || 'Custom')));
+      const sel = document.getElementById('fc-deck-sel');
+      const cur = sel.value || 'ALL';
+      sel.innerHTML = `<option value="ALL">📚 Tất cả (${all.length})</option>` +
+        `<option value="CUSTOM" ${cur === 'CUSTOM' ? 'selected' : ''}>⭐ Tự nạp (${(getStu().customCards || []).length})</option>` +
+        topics.map(t => `<option value="${escapeHtml(t)}" ${t === cur ? 'selected' : ''}>🏷️ ${escapeHtml(t)}</option>`).join('');
+
+      const list = getFilteredFlashcards();
+      if (!list.length) {
+        document.getElementById('fc-term').textContent = 'Chưa có thẻ trong mục này';
+        document.getElementById('fc-ipa').textContent = '';
+        document.getElementById('fc-meaning').textContent = 'Hãy thêm từ từ Từ Điển hoặc kéo thả tài liệu!';
+        document.getElementById('fc-example').textContent = '';
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        return;
+      }
+      if (fcIndex >= list.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = list.length - 1;
+      const c = list[fcIndex];
+      const s = getStu();
+      const mastered = (s.masteredIds || []).includes(c.id);
+
+      document.getElementById('fc-topic-pill').textContent = c.topic || 'IELTS Core';
+      document.getElementById('fc-term').textContent = c.term;
+      document.getElementById('fc-ipa').textContent = c.ipa || 'Nhấn 🔊 UK để nghe phát âm';
+      document.getElementById('fc-band-pill').textContent = mastered ? '✅ Đã thuộc lòng' : `Band ${c.band || '7.5+'}`;
+      document.getElementById('fc-meaning').textContent = c.meaning;
+      document.getElementById('fc-example').textContent = c.example || 'Chưa có ví dụ — bấm "📖 Tra sâu" để xem thêm ngữ cảnh.';
+      document.getElementById('fc-counter').textContent = `Thẻ ${fcIndex + 1} / ${list.length}`;
+
+      fcFlipped = false;
+      document.getElementById('fc-inner').classList.remove('flipped');
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-inner').classList.toggle('flipped', fcFlipped);
+    }
+    document.getElementById('fc-scene').onclick = e => {
+      if (e.target.closest('button')) return;
+      flipCard();
+    };
+    document.getElementById('fc-deck-sel').onchange = () => { fcIndex = 0; renderFlashcards(); };
+    document.getElementById('btn-fc-prev').onclick = () => { fcIndex--; renderFlashcards(); };
+    document.getElementById('btn-fc-next').onclick = () => { fcIndex++; renderFlashcards(); };
+    document.getElementById('btn-fc-review').onclick = () => {
+      const list = getFilteredFlashcards();
+      if (list[fcIndex]) {
+        addMistake({ term: list[fcIndex].term, meaning: list[fcIndex].meaning, example: list[fcIndex].example, source: 'Flashcard' });
+        showToast('Đã ghim vào Sổ Lỗi để ôn phục thù!', '🔄');
+      }
+      fcIndex++; renderFlashcards();
+    };
+    document.getElementById('btn-fc-master').onclick = () => {
+      const list = getFilteredFlashcards();
+      const c = list[fcIndex];
+      if (!c) return;
+      const s = getStu();
+      s.masteredIds = s.masteredIds || [];
+      if (!s.masteredIds.includes(c.id)) {
+        s.masteredIds.push(c.id);
+        addXP(10, `Thuộc thẻ "${c.term}"`);
+      } else {
+        showToast('Thẻ này bạn đã thuộc rồi!', '✅');
+      }
+      fcIndex++; renderFlashcards();
+    };
+    document.getElementById('btn-fc-speak').onclick = e => {
+      e.stopPropagation();
+      const list = getFilteredFlashcards();
+      if (list[fcIndex]) speakText(list[fcIndex].term, 'en-GB');
+    };
+    document.getElementById('btn-fc-dict').onclick = e => {
+      e.stopPropagation();
+      const list = getFilteredFlashcards();
+      if (list[fcIndex]) openDictWithWord(list[fcIndex].term.split(' ')[0]);
+    };
+
+    // Bulk paste vocab
+    document.getElementById('btn-bulk-vocab-add').onclick = () => {
+      const raw = document.getElementById('bulk-vocab-inp').value || '';
+      const count = ingestTextToVocab(raw, 'Tự nạp');
+      if (count > 0) {
+        document.getElementById('bulk-vocab-inp').value = '';
+        renderFlashcards(); renderQuizDeckOptions();
+        addXP(count * 5, `Đã nạp ${count} thẻ từ vựng mới`);
+      } else {
+        showToast('Hãy nhập theo dạng "Cụm từ: Nghĩa" mỗi dòng nhé!', '⚠️');
+      }
+    };
+
+    function ingestTextToVocab(text, topicName = 'Tài liệu') {
+      const s = getStu();
+      s.customCards = s.customCards || [];
+      const lines = text.split(/\r?\n/);
+      let added = 0;
+      const vocabRe = /^([A-Za-z][A-Za-z0-9\s\u2019'\-]{1,55})\s*[:\-\u2013\u2014]\s*(.{2,160})$/;
+      lines.forEach(line => {
+        const m = line.trim().match(vocabRe);
+        if (m) {
+          const term = m[1].trim();
+          const meaning = m[2].trim();
+          if (!s.customCards.some(c => c.term.toLowerCase() === term.toLowerCase())) {
+            s.customCards.unshift({ id: 'doc_fc_' + Date.now() + Math.random(), term, ipa: '', meaning, topic: topicName, band: 'Auto', example: '' });
+            added++;
+          }
+        }
+      });
+      if (added > 0) saveAppState();
+      return added;
+    }
+
+    function renderDocsList() {
+      const s = getStu();
+      const docs = s.docs || [];
+      document.getElementById('doc-count-pill').textContent = `${docs.length} tài liệu`;
+      const el = document.getElementById('docs-list');
+      if (!docs.length) {
+        el.innerHTML = `<div class="inset-box text-xs text-muted" style="text-align:center;">Chưa có tài liệu nào. Kéo thả file .PDF / .DOCX / .TXT vào đây để tự động đọc &amp; luyện Reading!</div>`;
+        return;
+      }
+      el.innerHTML = docs.map(d => `
+        <div class="inset-box between">
+          <div>
+            <strong class="text-sm">📄 ${escapeHtml(d.name)}</strong>
+            <div class="text-xs text-muted">${d.text.length} ký tự</div>
+          </div>
+          <div class="row" style="gap:5px;">
+            <button class="btn btn-primary btn-sm" data-open-doc="${d.id}">📖 Đọc &amp; Tra từ</button>
+            <button class="btn btn-ghost btn-sm" data-del-doc="${d.id}">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+      el.querySelectorAll('[data-open-doc]').forEach(btn => {
+        btn.onclick = () => {
+          activePassageId = btn.dataset.openDoc;
+          switchTab('exam');
+          document.querySelector('.exam-mode-btn[data-mode="reading"]').click();
+          renderReadingLab();
+          showToast('Đã mở tài liệu trong Reading Split-Screen!', '📖');
+        };
+      });
+      el.querySelectorAll('[data-del-doc]').forEach(btn => {
+        btn.onclick = () => {
+          s.docs = s.docs.filter(x => x.id !== btn.dataset.delDoc);
+          saveAppState(); renderDocsList(); renderReadingLab();
+        };
+      });
+    }
+
+    // Lazy script loader for PDF.js & Mammoth.js
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) { resolve(); return; }
+        const sc = document.createElement('script');
+        sc.src = src; sc.onload = resolve; sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function handleDroppedFile(file) {
+      if (!file) return;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const statusEl = document.getElementById('ingest-status');
+      const setStatus = msg => { if (statusEl) statusEl.textContent = msg; };
+
+      try {
+        if (['mp3', 'wav', 'ogg', 'm4a'].includes(ext)) {
+          loadAudioFile(file);
+          switchTab('exam');
+          document.querySelector('.exam-mode-btn[data-mode="listening"]').click();
+          return;
+        }
+        if (ext === 'json') {
+          const txt = await file.text();
+          importJsonData(txt);
+          return;
+        }
+
+        setStatus(`⏳ Đang đọc và phân tích "${file.name}"...`);
+        let extractedText = '';
+
+        if (ext === 'txt' || ext === 'csv') {
+          extractedText = await file.text();
+        } else if (ext === 'docx') {
+          await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+          const buf = await file.arrayBuffer();
+          const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+          extractedText = res.value || '';
+        } else if (ext === 'pdf') {
+          await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const buf = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          const parts = [];
+          for (let i = 1; i <= Math.min(pdf.numPages, 25); i++) {
+            const page = await pdf.getPage(i);
+            const tc = await page.getTextContent();
+            parts.push(tc.items.map(it => it.str).join(' '));
+          }
+          extractedText = parts.join('\n\n');
+        } else {
+          showToast('Định dạng file chưa hỗ trợ. Hãy dùng PDF, DOCX, TXT, CSV, JSON hoặc MP3/WAV.', '⚠️');
+          return;
+        }
+
+        if (!extractedText.trim()) {
+          setStatus('⚠️ File không có lớp chữ (có thể là PDF ảnh scan).');
+          showToast('Không đọc được chữ từ file này (PDF ảnh scan không tự OCR được).', '⚠️');
+          return;
+        }
+
+        const s = getStu();
+        s.docs = s.docs || [];
+        const newDocId = 'doc_' + Date.now();
+        s.docs.unshift({ id: newDocId, name: file.name, text: extractedText });
+        const vocabAdded = ingestTextToVocab(extractedText, file.name.slice(0, 18));
+        s.quests.push({ id: 'q_doc_' + Date.now(), text: `Đọc hiểu & tra từ tài liệu: ${file.name}`, xp: 30, done: false });
+        saveAppState();
+
+        renderDocsList();
+        renderReadingLab();
+        renderFlashcards();
+        renderQuizDeckOptions();
+        renderDashboard();
+
+        setStatus(`✅ Đã nạp "${file.name}" (${vocabAdded} Flashcard tự tách + lưu vào Reading Lab).`);
+        showToast(`Tự cập nhật xong "${file.name}" (+${vocabAdded} thẻ từ vựng)!`, '🚀');
+      } catch (err) {
+        console.error(err);
+        setStatus('❌ Lỗi khi đọc file. Hãy thử lại với file .txt hoặc .docx chuẩn.');
+        showToast('Có lỗi khi đọc file này!', '❌');
+      }
+    }
+
+    document.getElementById('vault-file-inp').onchange = e => {
+      if (e.target.files?.[0]) handleDroppedFile(e.target.files[0]);
+      e.target.value = '';
+    };
+
+    // Global Drag & Drop
+    let dragCounter = 0;
+    window.addEventListener('dragenter', e => {
+      e.preventDefault(); dragCounter++;
+      document.getElementById('global-drop-overlay').classList.remove('hidden');
+    });
+    window.addEventListener('dragover', e => e.preventDefault());
+    window.addEventListener('dragleave', e => {
+      e.preventDefault(); dragCounter--;
+      if (dragCounter <= 0) { dragCounter = 0; document.getElementById('global-drop-overlay').classList.add('hidden'); }
+    });
+    window.addEventListener('drop', e => {
+      e.preventDefault(); dragCounter = 0;
+      document.getElementById('global-drop-overlay').classList.add('hidden');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleDroppedFile(file);
+    });
+
+    // ---------- 12. QUICK IELTS DICTIONARY MODAL ----------
+    async function openDictWithWord(word) {
+      openModal('modal-dict');
+      const inp = document.getElementById('dict-search-inp');
+      inp.value = word;
+      await lookupDictionary(word);
+    }
+
+    async function lookupDictionary(rawWord) {
+      const w = (rawWord || '').trim().toLowerCase();
+      if (!w) return;
+      const box = document.getElementById('dict-result-box');
+      box.innerHTML = `<div class="text-sm text-muted">⏳ Đang tra từ "<strong>${escapeHtml(w)}</strong>"...</div>`;
+
+      const offline = OFFLINE_DICT[w];
+      let ipa = offline?.ipa || '';
+      let vi = offline?.vi || '';
+      let enDef = offline?.def || '';
+      let ex = offline?.ex || '';
+      let syns = offline?.syn || [];
+
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(w)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const first = data[0];
+          if (!ipa) ipa = first?.phonetic || first?.phonetics?.find(p => p.text)?.text || '';
+          const m0 = first?.meanings?.[0];
+          const d0 = m0?.definitions?.[0];
+          if (!enDef && d0?.definition) enDef = d0.definition;
+          if (!ex && d0?.example) ex = d0.example;
+          if (!syns.length && m0?.synonyms?.length) syns = m0.synonyms.slice(0, 5);
+        }
+      } catch (e) { /* offline mode works smoothly */ }
+
+      const camEn = `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w)}`;
+      const camVi = `https://dictionary.cambridge.org/dictionary/english-vietnamese/${encodeURIComponent(w)}`;
+
+      box.innerHTML = `
+        <div class="between">
+          <div>
+            <h3 style="font-size:22px; color:#fff;">${escapeHtml(w)}</h3>
+            <span class="text-sm" style="color:#67e8f9;">${escapeHtml(ipa || '/Tra phát âm bằng nút loa/')}</span>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button class="btn btn-ghost btn-sm" id="btn-dict-speak">🔊 UK</button>
+            <button class="btn btn-emerald btn-sm" id="btn-dict-save">+ Lưu Flashcard (+5 XP)</button>
+          </div>
+        </div>
+        ${vi ? `<div class="mt-2 font-bold" style="color:#6ee7b7; font-size:15px;">🇻🇳 ${escapeHtml(vi)}</div>` : ''}
+        ${enDef ? `<div class="mt-2 text-sm"><strong>🇬🇧 Definition:</strong> ${escapeHtml(enDef)}</div>` : `<div class="mt-2 text-sm text-muted">Không tìm thấy định nghĩa tự động — bấm link Cambridge bên dưới để tra chi tiết.</div>`}
+        ${ex ? `<div class="mt-2 text-xs text-muted" style="font-style:italic;">💬 Ví dụ: "${escapeHtml(ex)}"</div>` : ''}
+        ${syns.length ? `<div class="row mt-2" style="gap:6px;"><span class="text-xs text-muted">Đồng nghĩa:</span>${syns.map(s => `<button class="btn btn-ghost btn-sm dict-syn-btn" data-syn="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('')}</div>` : ''}
+        <div class="row mt-3" style="border-top:1px solid var(--border); padding-top:10px;">
+          <a href="${camEn}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">🔗 Cambridge Anh–Anh</a>
+          <a href="${camVi}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">🔗 Cambridge Anh–Việt</a>
+        </div>
+      `;
+
+      document.getElementById('btn-dict-speak').onclick = () => speakText(w, 'en-GB');
+      document.getElementById('btn-dict-save').onclick = () => {
+        const s = getStu();
+        s.customCards = s.customCards || [];
+        if (s.customCards.some(c => c.term.toLowerCase() === w)) {
+          showToast(`Từ "${w}" đã có trong kho Flashcards của bạn!`, '💡'); return;
+        }
+        s.customCards.unshift({
+          id: 'dict_' + Date.now(), term: w, ipa, meaning: vi || enDef || 'Đã lưu từ Từ Điển',
+          topic: 'Từ Điển', band: 'IELTS', example: ex
+        });
+        saveAppState();
+        renderFlashcards(); renderQuizDeckOptions();
+        addXP(5, `Đã lưu "${w}" vào Flashcards 3D`);
+      };
+      box.querySelectorAll('.dict-syn-btn').forEach(b => {
+        b.onclick = () => openDictWithWord(b.dataset.syn);
+      });
+    }
+
+    document.getElementById('btn-open-dict').onclick = () => {
+      openModal('modal-dict');
+      setTimeout(() => document.getElementById('dict-search-inp').focus(), 40);
+    };
+    document.getElementById('btn-dict-go').onclick = () => lookupDictionary(document.getElementById('dict-search-inp').value);
+    document.getElementById('dict-search-inp').addEventListener('keydown', e => {
+      if (e.key === 'Enter') lookupDictionary(e.target.value);
+    });
+
+    // ---------- 13. STUDENT PROFILE MANAGER & JSON EXPORT/IMPORT ----------
+    let editingStudentId = null;
+
+    function renderStudentManager() {
+      const startSel = document.getElementById('new-stu-start');
+      const aimSel = document.getElementById('new-stu-aim');
+      if (!startSel.options.length) populateBandSelect(startSel, 5.5, 4.0, 8.5);
+      if (!aimSel.options.length) populateBandSelect(aimSel, 7.0, 5.0, 9.0);
+
+      document.getElementById('stu-total-pill').textContent = `${appState.students.length} học sinh`;
+
+      const grpSel = document.getElementById('stu-group-filter');
+      const curGrp = grpSel.value || 'ALL';
+      const groups = Array.from(new Set(appState.students.map(x => (x.group || '').trim()).filter(Boolean)));
+      grpSel.innerHTML = `<option value="ALL">📚 Tất cả lớp (${appState.students.length})</option>` +
+        groups.map(g => `<option value="${escapeHtml(g)}" ${g === curGrp ? 'selected' : ''}>🏷️ ${escapeHtml(g)}</option>`).join('');
+
+      const q = (document.getElementById('stu-search-inp').value || '').trim().toLowerCase();
+      const activeId = appState.activeStudentId;
+      const filtered = appState.students.filter(st => {
+        const matchGrp = curGrp === 'ALL' || (st.group || '').trim() === curGrp;
+        const matchQ = !q || st.name.toLowerCase().includes(q) || (st.group || '').toLowerCase().includes(q);
+        return matchGrp && matchQ;
+      });
+
+      const listEl = document.getElementById('students-manager-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="inset-box text-xs text-muted" style="text-align:center;">Không tìm thấy học sinh phù hợp với từ khóa "${escapeHtml(q)}".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(st => {
+        const isEditing = editingStudentId === st.id;
+        return `
+        <div class="inset-box" style="${st.id === activeId ? 'border-color:#8b5cf6; background:rgba(139,92,246,0.12);' : ''}">
+          ${isEditing ? `
+            <div class="row" style="gap:8px;">
+              <input class="inp" style="flex:1; min-width:160px; padding:7px 10px;" id="edit-stu-name-${st.id}" value="${escapeHtml(st.name)}" placeholder="Tên học sinh *" />
+              <input class="inp" style="width:165px; padding:7px 10px;" id="edit-stu-grp-${st.id}" value="${escapeHtml(st.group || '')}" placeholder="Lớp / Nhóm" />
+              <button class="btn btn-emerald btn-sm" data-save-stu="${st.id}">💾 Lưu</button>
+              <button class="btn btn-ghost btn-sm" data-cancel-edit="1">Hủy</button>
+            </div>
+          ` : `
+            <div class="between">
+              <div>
+                <div class="row" style="gap:6px;">
+                  <strong>${escapeHtml(st.name)}</strong>
+                  ${st.group ? `<span class="pill pill-cyan">${escapeHtml(st.group)}</span>` : ''}
+                  ${st.id === activeId ? '<span class="pill pill-emerald">Đang chọn</span>' : ''}
+                </div>
+                <div class="text-xs text-muted mt-1">
+                  Band ${calcOverall(st.skills)} → Aim ${Number(st.aimBand).toFixed(1)} · ⚡ ${st.xp} XP · 🔥 ${st.streak} ngày · 🧠 ${(st.mistakes || []).length} lỗi
+                </div>
+              </div>
+              <div class="row" style="gap:5px;">
+                ${st.id !== activeId ? `<button class="btn btn-primary btn-sm" data-sel-stu="${st.id}">Chọn</button>` : ''}
+                <button class="btn btn-amber btn-sm" data-edit-stu="${st.id}" title="Đổi tên / sửa lớp">✏️ Đổi tên</button>
+                <button class="btn btn-ghost btn-sm" data-exp-stu="${st.id}" title="Xuất file riêng em này">⬇️</button>
+                ${appState.students.length > 1 ? `<button class="btn btn-ghost btn-sm" data-del-stu="${st.id}" title="Xóa hồ sơ">🗑️</button>` : ''}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-sel-stu]').forEach(btn => {
+        btn.onclick = () => {
+          appState.activeStudentId = btn.dataset.selStu;
+          saveAppState();
+          refreshAllViews();
+          closeModal('modal-students');
+          showToast(`Đã chuyển sang hồ sơ ${getStu().name}!`, '👤');
+        };
+      });
+      listEl.querySelectorAll('[data-edit-stu]').forEach(btn => {
+        btn.onclick = () => {
+          editingStudentId = btn.dataset.editStu;
+          renderStudentManager();
+          setTimeout(() => document.getElementById(`edit-stu-name-${editingStudentId}`)?.focus(), 30);
+        };
+      });
+      listEl.querySelectorAll('[data-cancel-edit]').forEach(btn => {
+        btn.onclick = () => { editingStudentId = null; renderStudentManager(); };
+      });
+      listEl.querySelectorAll('[data-save-stu]').forEach(btn => {
+        btn.onclick = () => {
+          const sid = btn.dataset.saveStu;
+          const st = appState.students.find(x => x.id === sid);
+          const nName = (document.getElementById(`edit-stu-name-${sid}`)?.value || '').trim();
+          const nGrp = (document.getElementById(`edit-stu-grp-${sid}`)?.value || '').trim();
+          if (!nName) { showToast('Tên học sinh không được để trống!', '⚠️'); return; }
+          if (st) {
+            st.name = nName; st.group = nGrp;
+            saveAppState(); editingStudentId = null;
+            renderStudentManager(); refreshAllViews();
+            showToast(`Đã cập nhật tên: "${st.name}"!`, '✏️');
+          }
+        };
+      });
+      listEl.querySelectorAll('[data-exp-stu]').forEach(btn => {
+        btn.onclick = () => {
+          const st = appState.students.find(x => x.id === btn.dataset.expStu);
+          if (!st) return;
+          const safeName = st.name.replace(/[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF]+/g, '_');
+          downloadJson({ type: 'single_student_v3', student: st }, `IELTS_ThayTuan_${safeName}.json`);
+          showToast(`Đã xuất file hồ sơ của ${st.name}!`, '⬇️');
+        };
+      });
+      listEl.querySelectorAll('[data-del-stu]').forEach(btn => {
+        btn.onclick = () => {
+          const target = appState.students.find(x => x.id === btn.dataset.delStu);
+          openConfirmModal('Xóa hồ sơ học sinh?', `Bạn có chắc muốn xóa toàn bộ dữ liệu của "${target?.name}" không?`, () => {
+            appState.students = appState.students.filter(x => x.id !== btn.dataset.delStu);
+            if (appState.activeStudentId === btn.dataset.delStu) appState.activeStudentId = appState.students[0].id;
+            saveAppState(); renderStudentManager(); refreshAllViews();
+            showToast('Đã xóa hồ sơ!', '🗑️');
+          });
+        };
+      });
+    }
+
+    document.getElementById('stu-search-inp').oninput = () => renderStudentManager();
+    document.getElementById('stu-group-filter').onchange = () => renderStudentManager();
+
+    document.getElementById('btn-toggle-bulk-stu').onclick = () => {
+      document.getElementById('single-stu-form').classList.toggle('hidden');
+      document.getElementById('bulk-stu-form').classList.toggle('hidden');
+    };
+    document.getElementById('btn-bulk-cancel-stu').onclick = () => {
+      document.getElementById('single-stu-form').classList.remove('hidden');
+      document.getElementById('bulk-stu-form').classList.add('hidden');
+    };
+    document.getElementById('btn-bulk-create-stu').onclick = () => {
+      const raw = document.getElementById('bulk-stu-txt').value || '';
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) { showToast('Hãy dán ít nhất 1 tên học sinh nhé!', '⚠️'); return; }
+      let added = 0;
+      lines.forEach(line => {
+        const parts = line.split('|').map(p => p.trim());
+        const name = parts[0];
+        if (!name) return;
+        const group = parts[1] || '';
+        const sb = parts[2] ? Number(parts[2]) : 5.5;
+        const ab = parts[3] ? Number(parts[3]) : Math.min(9.0, +(sb + 1.5).toFixed(1));
+        appState.students.push(createStudentProfile(name, sb, ab, '', group));
+        added++;
+      });
+      if (added > 0) {
+        appState.activeStudentId = appState.students[appState.students.length - 1].id;
+        saveAppState();
+        document.getElementById('bulk-stu-txt').value = '';
+        document.getElementById('single-stu-form').classList.remove('hidden');
+        document.getElementById('bulk-stu-form').classList.add('hidden');
+        renderStudentManager(); refreshAllViews();
+        showToast(`Đã tạo nhanh ${added} hồ sơ học sinh mới!`, '🎉');
+      }
+    };
+
+    document.getElementById('btn-manage-students').onclick = () => {
+      editingStudentId = null; renderStudentManager(); openModal('modal-students');
+    };
+    document.getElementById('hud-student-sel').onchange = e => {
+      appState.activeStudentId = e.target.value;
+      saveAppState(); refreshAllViews();
+      showToast(`Đang học bằng hồ sơ: ${getStu().name}`, '👤');
+    };
+    document.getElementById('btn-create-student').onclick = () => {
+      const name = document.getElementById('new-stu-name').value.trim();
+      const group = document.getElementById('new-stu-group').value.trim();
+      const sb = Number(document.getElementById('new-stu-start').value);
+      const ab = Number(document.getElementById('new-stu-aim').value);
+      if (!name) { showToast('Hãy nhập tên học sinh trước nhé!', '⚠️'); return; }
+      const newStu = createStudentProfile(name, sb, ab, '', group);
+      appState.students.push(newStu);
+      appState.activeStudentId = newStu.id;
+      saveAppState();
+      document.getElementById('new-stu-name').value = '';
+      document.getElementById('new-stu-group').value = '';
+      renderStudentManager(); refreshAllViews();
+      showToast(`Đã tạo hồ sơ riêng cho ${newStu.name} (Band ${sb} → Aim ${ab})!`, '🎉');
+    };
+
+    document.getElementById('btn-export-current').onclick = () => {
+      const st = getStu();
+      const safeName = st.name.replace(/[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF]+/g, '_');
+      downloadJson({ type: 'single_student_v3', student: st }, `IELTS_ThayTuan_${safeName}.json`);
+      showToast(`Đã xuất hồ sơ của ${st.name}!`, '⬇️');
+    };
+    document.getElementById('btn-export-all').onclick = () => {
+      downloadJson({ type: 'full_class_v3', state: appState }, `IELTS_ThayTuan_FullClass_${todayKey()}.json`);
+      showToast('Đã xuất toàn bộ danh sách lớp!', '📦');
+    };
+
+    function importJsonData(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        if (parsed.type === 'single_student_v3' && parsed.student) {
+          const idx = appState.students.findIndex(x => x.id === parsed.student.id);
+          if (idx >= 0) appState.students[idx] = parsed.student;
+          else appState.students.push(parsed.student);
+          appState.activeStudentId = parsed.student.id;
+          saveAppState(); refreshAllViews(); renderStudentManager();
+          showToast(`Đã nhập hồ sơ học sinh: ${parsed.student.name}!`, '✅');
+        } else if (parsed.type === 'full_class_v3' && parsed.state?.students?.length) {
+          appState = parsed.state;
+          saveAppState(); refreshAllViews(); renderStudentManager();
+          showToast(`Đã khôi phục toàn bộ lớp (${appState.students.length} học sinh)!`, '✅');
+        } else if (Array.isArray(parsed)) {
+          const s = getStu();
+          s.customCards = s.customCards || [];
+          parsed.forEach(c => { if (c.term && c.meaning) s.customCards.unshift({ id: 'imp_' + Date.now() + Math.random(), ...c }); });
+          saveAppState(); refreshAllViews();
+          showToast(`Đã nạp ${parsed.length} thẻ học từ file JSON!`, '🃏');
+        } else {
+          showToast('File JSON không đúng định dạng hồ sơ IELTS Thầy Tuấn.', '⚠️');
+        }
+      } catch (e) { showToast('File JSON bị lỗi cú pháp!', '❌'); }
+    }
+    document.getElementById('import-json-input').onchange = async e => {
+      const f = e.target.files?.[0];
+      if (f) importJsonData(await f.text());
+      e.target.value = '';
+    };
+
+    // ---------- 14. GLOBAL KEYBOARD SHORTCUTS ----------
+    document.addEventListener('keydown', e => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (!document.getElementById('modal-dict').classList.contains('hidden')) return;
+      if (!document.getElementById('modal-students').classList.contains('hidden')) return;
+
+      // Tab 6 Flashcards shortcuts
+      if (currentTab === 'vault') {
+        if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+        else if (e.key === 'ArrowRight') { fcIndex++; renderFlashcards(); }
+        else if (e.key === 'ArrowLeft') { fcIndex--; renderFlashcards(); }
+        else if (e.key === 'Enter') { document.getElementById('btn-fc-master').click(); }
+      }
+      // Tab 3 Quiz shortcuts
+      if (currentTab === 'arena' && quizState) {
+        if (['1', '2', '3', '4'].includes(e.key) && !quizState.answered) {
+          answerQuiz(Number(e.key) - 1);
+        } else if (e.key === 'Enter' && quizState.answered) {
+          quizState.idx++; renderQuizQuestion();
+        }
+      }
+    });
+
+    // ---------- 15. INITIALIZE ENTIRE APPLICATION ----------
+    function refreshAllViews() {
+      const s = getStu();
+      renderHUD();
+      renderDashboard();
+      renderReadingLab();
+      initListeningLab();
+      renderTraps('ALL');
+      renderQuizDeckOptions();
+      renderMistakeBank();
+      renderSpeakingTopic();
+      renderWritingPrompt();
+      document.getElementById('wrt-editor').value = s.writingDraft || '';
+      updateWritingWordCount();
+      renderFlashcards();
+      renderDocsList();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      refreshAllViews();
+      updatePomoUI();
+      updateExamTimerUI();
+    });
+  </script>
+</body>
+</html>
