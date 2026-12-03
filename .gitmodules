@@ -1,0 +1,4 @@
+[submodule "reference/system_prompts_leaks"]
+	path = reference/system_prompts_leaks
+	url = https://github.com/asgeirtj/system_prompts_leaks
+	shallow = true
