@@ -23,8 +23,8 @@ body { font-family: "Lexend", system-ui, sans-serif; color: var(--ink); -webkit-
 .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
 /* stage */
-#viewport { position: fixed; inset: 0; display: grid; place-items: center; }
-#deck { position: relative; width: 1920px; height: 1080px; transform-origin: center center; flex: none; }
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; transform: translate(-50%, -50%); }
 .slide { position: absolute; inset: 0; background: var(--bg); overflow: hidden; padding: 112px 128px 120px;
   opacity: 0; visibility: hidden; transition: opacity .55s var(--ease), visibility 0s linear .55s; }
 .slide.active { opacity: 1; visibility: visible; transition: opacity .55s var(--ease); z-index: 2; }
@@ -144,7 +144,9 @@ table.ba td:first-child { text-align: left; padding-left: 0; }
 
 /* chrome */
 #progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--olive-2); width: 0; transition: width .5s var(--ease); z-index: 10; }
-#ui { position: fixed; right: 20px; bottom: 16px; z-index: 10; display: flex; gap: 8px; align-items: center; font: 500 14px "Lexend", sans-serif; color: #C9CCBA; }
+#ui { position: fixed; right: 20px; bottom: 16px; z-index: 10; opacity: 0; transition: opacity .3s; }
+#ui.show, #ui:hover { opacity: 1; }
+#ui { display: flex; gap: 8px; align-items: center; font: 500 14px "Lexend", sans-serif; color: #C9CCBA; }
 #ui button { background: rgba(255,255,255,.08); color: #E5E7DA; border: 0; border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer; }
 #ui button:hover { background: rgba(255,255,255,.16); }
 #notes { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); width: min(1100px, 92vw); max-height: 40vh; overflow: auto; background: rgba(14,17,10,.94); color: #EDEDE3; border-radius: 18px; padding: 22px 26px; font: 400 17px/1.55 "Lexend", sans-serif; z-index: 11; display: none; white-space: pre-wrap; }
@@ -424,8 +426,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur = 0;
 const enterHooks = {}, leaveHooks = {};
 
-function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = `scale(${s})`; }
-addEventListener('resize', fit); fit();
+function fit() { const vp = document.getElementById('viewport'); const w = vp.clientWidth || innerWidth, h = vp.clientHeight || innerHeight; const s = Math.min(w / 1920, h / 1080); deck.style.transform = `translate(-50%, -50%) scale(${s})`; }
+addEventListener('resize', fit); new ResizeObserver(fit).observe(document.getElementById('viewport')); document.addEventListener('fullscreenchange', fit); fit();
 
 function go(n) {
   n = Math.max(0, Math.min(slides.length - 1, n));
@@ -451,6 +453,7 @@ document.getElementById('prev').onclick = () => go(cur - 1);
 document.getElementById('next').onclick = () => go(cur + 1);
 function toggleNotes() { document.getElementById('notes').classList.toggle('show'); }
 function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+let uiT; addEventListener('mousemove', () => { const u = document.getElementById('ui'); u.classList.add('show'); clearTimeout(uiT); uiT = setTimeout(() => u.classList.remove('show'), 2000); });
 document.getElementById('nbtn').onclick = toggleNotes; document.getElementById('fbtn').onclick = toggleFs;
 let tx = null;
 addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
