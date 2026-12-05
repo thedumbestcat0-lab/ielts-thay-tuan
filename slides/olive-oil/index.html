@@ -15,7 +15,7 @@
   --gold: #F0B21A; --gold-soft: #FFF1C9; --terra: #E2552B; --terra-soft: #FCE3D9; --blue: #2E6BE6;
   --r-lg: 36px; --r-md: 24px; --r-sm: 14px;
   --shadow: 0 1px 2px rgba(18,22,12,.06), 0 12px 32px -12px rgba(18,22,12,.18);
-  --ease: cubic-bezier(.2,.8,.2,1);
+  --ease: cubic-bezier(.16,1,.3,1); --ease-io: cubic-bezier(.65,0,.35,1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: #0E110A; overflow: hidden; }
@@ -26,8 +26,10 @@ body { font-family: "Lexend", system-ui, sans-serif; color: var(--ink); -webkit-
 #viewport { position: fixed; inset: 0; overflow: hidden; }
 #deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; transform: translate(-50%, -50%); }
 .slide { position: absolute; inset: 0; background: var(--bg); overflow: hidden; padding: 112px 128px 120px;
-  opacity: 0; visibility: hidden; transition: opacity .55s var(--ease), visibility 0s linear .55s; }
-.slide.active { opacity: 1; visibility: visible; transition: opacity .55s var(--ease); z-index: 2; }
+  opacity: 0; visibility: hidden; will-change: transform, opacity;
+  transition: opacity .7s var(--ease), transform .9s var(--ease), visibility 0s linear .9s; }
+.slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--ease), transform .9s var(--ease); z-index: 2; }
+.slide.no-trans { transition: none !important; }
 .slide.dark { background: #12160C; color: #F2F1E8; }
 
 /* type */
@@ -56,15 +58,16 @@ b, strong { font-weight: 600; }
 .i-gold { background: var(--gold-soft); color: #A06F00; } .i-blue { background: #E3ECFD; color: var(--blue); }
 
 /* entrance motion: elements with .rise animate when their slide is active */
-.rise { opacity: 0; transform: translateY(28px); }
-.slide.active .rise { animation: rise .8s var(--ease) both; animation-delay: calc(var(--d, 0) * 110ms + 150ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-.pop { opacity: 0; transform: scale(.92); }
-.slide.active .pop { animation: pop .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 110ms + 150ms); }
-@keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+.rise { opacity: 0; transform: translate3d(0, 36px, 0); }
+.slide.active .rise { animation: rise 1.1s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + 220ms); }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 36px, 0); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+.pop { opacity: 0; transform: scale(.94); }
+.slide.active .pop { animation: pop 1.2s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + 220ms); }
+@keyframes pop { from { opacity: 0; transform: scale(.94) translate3d(0, 20px, 0); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+.rise, .pop { will-change: transform, opacity; }
 
 /* hover micro-motion */
-.card.lift { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.card.lift { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .card.lift:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(18,22,12,.06), 0 22px 44px -16px rgba(18,22,12,.28); }
 
 /* ---------- 1 cover ---------- */
@@ -91,13 +94,15 @@ table.members .ph { color: #A3A893; }
 /* ---------- bars (background) ---------- */
 .bars { display: flex; align-items: flex-end; gap: 28px; height: 520px; padding-top: 60px; }
 .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-.bar .col { width: 100%; border-radius: 18px 18px 6px 6px; background: linear-gradient(180deg, var(--olive-2), var(--olive)); height: 0; transition: height 1.2s var(--ease); position: relative; }
+.bar .col { width: 100%; border-radius: 18px 18px 6px 6px; background: linear-gradient(180deg, var(--olive-2), var(--olive)); height: 0; transition: height 1.6s var(--ease); position: relative; }
 .bar.dry .col { background: linear-gradient(180deg, #F07B52, var(--terra)); }
-.bar .v { font-size: 28px; font-weight: 600; margin-bottom: 12px; opacity: 0; transition: opacity .5s ease .9s; }
+.bar .v { font-size: 28px; font-weight: 600; margin-bottom: 12px; opacity: 0; }
 .bar .k { font-size: 22px; color: var(--muted); margin-top: 16px; }
 .slide.active .bar .col { height: var(--h); }
 .slide.active .bar .v { opacity: 1; }
-.bar .col { transition-delay: calc(var(--i) * 90ms + 200ms); }
+.bar .col { transition-delay: calc(var(--i) * 80ms + 300ms); }
+.bar .v { transition: opacity .6s ease, transform .9s var(--ease); transform: translateY(12px); transition-delay: calc(var(--i) * 80ms + 1000ms); }
+.slide.active .bar .v { transform: none; }
 
 /* ---------- 3D chart ---------- */
 #chart3d { position: absolute; left: 60px; top: 250px; width: 1180px; height: 720px; }
@@ -153,7 +158,7 @@ table.ba td:first-child { text-align: left; padding-left: 0; }
 #notes.show { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .rise, .pop, .slide.active .rise, .slide.active .pop { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .bar .col { transition: none !important; } .wire .pulse { animation: none; }
+  .bar .col, .bar .v, .slide { transition: none !important; } .wire .pulse { animation: none; }
 }
 </style>
 </head>
@@ -433,9 +438,14 @@ function go(n) {
   n = Math.max(0, Math.min(slides.length - 1, n));
   const prev = slides[cur];
   if (prev && leaveHooks[prev.id]) leaveHooks[prev.id]();
-  slides.forEach(s => s.classList.remove('active'));
-  cur = n; const s = slides[n];
-  void s.offsetWidth; s.classList.add('active');
+  const dir = n >= cur ? 1 : -1, s = slides[n];
+  if (s !== prev && !reduce) {
+    s.classList.add('no-trans'); s.style.transform = `translate3d(${dir * 90}px,0,0) scale(.985)`; void s.offsetWidth; s.classList.remove('no-trans');
+    if (prev) prev.style.transform = `translate3d(${-dir * 90}px,0,0) scale(.985)`;
+  }
+  slides.forEach(x => { if (x !== s) x.classList.remove('active'); });
+  cur = n;
+  s.classList.remove('active'); void s.offsetWidth; s.style.transform = ''; s.classList.add('active');
   document.getElementById('count').textContent = `${n + 1} / ${slides.length}`;
   document.getElementById('progress').style.width = `${(n + 1) / slides.length * 100}%`;
   document.getElementById('notes').textContent = s.dataset.notes || '';
@@ -465,8 +475,8 @@ function countUp(el) {
   const to = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
   const fmt = v => (v < 0 ? '−' : pre) + Math.abs(v).toFixed(dec) + suf;
   if (reduce) { el.textContent = fmt(to); return; }
-  const t0 = performance.now() + 350, dur = 1300;
-  const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+  const t0 = performance.now() + 450, dur = 1800;
+  const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
   el.textContent = fmt(0); requestAnimationFrame(step);
 }
 
@@ -497,11 +507,11 @@ function countUp(el) {
   const loc = gl.getAttribLocation(p, 'position'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const uRes = gl.getUniformLocation(p, 'resolution'), uT = gl.getUniformLocation(p, 'time'), uP = gl.getUniformLocation(p, 'pointer');
   canvas.width = 1920; canvas.height = 1080; gl.viewport(0, 0, 1920, 1080); gl.uniform2f(uRes, 1920, 1080);
-  let mx = .7, tmx = .7, raf = 0; const t0 = performance.now();
+  let mx = .7, tmx = .7, raf = 0, last = 0; const t0 = performance.now();
   canvas.parentElement.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; });
-  const draw = now => { mx += (tmx - mx) * 0.04; gl.uniform1f(uT, reduce ? 4 : (now - t0) / 1000); gl.uniform2f(uP, mx, .5); gl.drawArrays(gl.TRIANGLES, 0, 6); raf = reduce ? 0 : requestAnimationFrame(draw); };
+  const draw = now => { const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; mx += (tmx - mx) * (1 - Math.exp(-dt * 2.5)); gl.uniform1f(uT, reduce ? 4 : (now - t0) / 1000); gl.uniform2f(uP, mx, .5); gl.drawArrays(gl.TRIANGLES, 0, 6); raf = reduce ? 0 : requestAnimationFrame(draw); };
   enterHooks.s1 = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  leaveHooks.s1 = () => { cancelAnimationFrame(raf); raf = 0; };
+  leaveHooks.s1 = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
 })();
 
 /* ---------- Q1: 3D chart with three.js ---------- */
@@ -510,12 +520,15 @@ const init3d = () => {
   const host = document.getElementById('chart3d');
   const W = 1180, H = 720;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio * 1.25, 2.5)); renderer.setSize(W, H, false);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xc9ccb8, 0.55));
-  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(4, 9, 7); scene.add(sun);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.95); sun.position.set(2.5, 12, 6); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 }); scene.add(sun);
 
   const seasons = ['2019/20','2020/21','2021/22','2022/23','2023/24','2024/25'];
   const prod = [1125.3, 1389.0, 1491.5, 665.8, 852.6, 1380.0];
@@ -526,6 +539,8 @@ const init3d = () => {
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(11, 4.2), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -0.4); group.add(floor);
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(11, 4.2), new THREE.ShadowMaterial({ opacity: 0.09 }));
+  shade.rotation.x = -Math.PI / 2; shade.position.set(0, 0.004, -0.4); shade.receiveShadow = true; group.add(shade);
   const grid = new THREE.GridHelper(11, 22, 0xd6d9c8, 0xe7e9dd); grid.position.set(0, 0.002, -0.4); grid.scale.z = 4.2 / 11; group.add(grid);
 
   function label(text, opts = {}) {
@@ -545,7 +560,7 @@ const init3d = () => {
     const h = hp(v);
     const geo = new THREE.BoxGeometry(0.82, 1, 0.82); geo.translate(0, 0.5, 0);
     const mat = new THREE.MeshStandardMaterial({ color: dry[i] ? 0xC8431C : 0x3F6A12, roughness: 0.55, metalness: 0.05 });
-    const m = new THREE.Mesh(geo, mat); m.position.set(x0 + i * gap, 0, 0.3); m.userData.h = h; m.scale.y = 0.001; group.add(m); bars.push(m);
+    const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.position.set(x0 + i * gap, 0, 0.3); m.userData.h = h; m.scale.y = 0.001; group.add(m); bars.push(m);
     const l = label(Math.round(v).toLocaleString('en-US'), { size: 26 }); l.position.set(x0 + i * gap, h + 0.32, 0.3); l.userData.h = h; group.add(l); bars.push(l);
     const k = label(seasons[i], { size: 22, weight: 400, color: '#5A604E' }); k.position.set(x0 + i * gap, -0.35, 1.0); group.add(k);
   });
@@ -553,39 +568,93 @@ const init3d = () => {
   const pts = price.map((v, i) => new THREE.Vector3(x0 + i * gap, hq(v) + 2.3, -1.6));
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.2);
   const tubeMat = new THREE.MeshStandardMaterial({ color: 0xE2552B, roughness: 0.35, emissive: 0x3a0f02 });
-  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.06, 12, false), tubeMat); group.add(tube);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.06, 16, false), tubeMat); tube.castShadow = true; group.add(tube);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), new THREE.MeshBasicMaterial({ color: 0xFFB08F }));
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 16), new THREE.MeshBasicMaterial({ color: 0xE2552B, transparent: true, opacity: 0.18, depthWrite: false }));
+  head.add(halo); head.visible = false; group.add(head);
   tube.geometry.setDrawRange(0, 0);
   const balls = [];
   pts.forEach((p, i) => {
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 16), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 }));
     const ring = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 16), tubeMat); b.add(ring); ring.position.z = 0.06;
-    b.position.copy(p); b.scale.setScalar(0.001); group.add(b); balls.push(b);
-    const l = label('$' + price[i].toLocaleString('en-US'), { size: 24, color: '#FFFFFF', bg: '#E2552B' }); l.position.set(p.x, p.y + 0.5, p.z); l.material.opacity = 0; group.add(l); balls.push(l);
+    b.castShadow = true; b.position.copy(p); b.scale.setScalar(0.001); b.userData.u = i / (pts.length - 1); group.add(b); balls.push(b);
+    const l = label('$' + price[i].toLocaleString('en-US'), { size: 24, color: '#FFFFFF', bg: '#E2552B' }); l.position.set(p.x, p.y + 0.5, p.z); l.userData.y = p.y + 0.5; l.userData.u = i / (pts.length - 1); l.material.opacity = 0; group.add(l); balls.push(l);
     // drop line to floor
     const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p.x, 0, p.z), p]);
     const dl = new THREE.Line(g, new THREE.LineDashedMaterial({ color: 0xE2552B, dashSize: 0.08, gapSize: 0.08, transparent: true, opacity: 0.35 })); dl.computeLineDistances(); group.add(dl);
   });
 
-  let raf = 0, tStart = 0, yaw = -0.38, tYaw = -0.38, pitch = 0.32, drag = null;
+  const damp = (a, b, rate, dt) => a + (b - a) * (1 - Math.exp(-rate * dt));
+  // camera state: spring-damped toward a target; drag adds velocity that decays (inertia)
+  const REST = { yaw: -0.38, pitch: 0.30, r: 15.5 };
+  const cam = { yaw: -1.05, pitch: 0.62, r: 21 }, vel = { yaw: 0, pitch: 0 };
+  let raf = 0, tStart = 0, last = 0, drag = null, lastDrag = 0, hoverX = 0, hoverY = 0, hx = 0, hy = 0, user = { yaw: 0, pitch: 0 };
   const canvas = renderer.domElement;
-  canvas.style.cursor = 'grab';
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
-  canvas.addEventListener('pointermove', e => { if (!drag) return; tYaw = drag.yaw + (e.clientX - drag.x) * 0.006; pitch = Math.max(0.05, Math.min(0.9, drag.pitch + (e.clientY - drag.y) * 0.004)); });
-  canvas.addEventListener('pointerup', () => { drag = null; canvas.style.cursor = 'grab'; });
-  const ease = k => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'none';
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, t: performance.now() }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; vel.yaw = vel.pitch = 0; });
+  canvas.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect(); hoverX = ((e.clientX - r.left) / r.width - 0.5); hoverY = ((e.clientY - r.top) / r.height - 0.5);
+    if (!drag) return;
+    const now = performance.now(), dtm = Math.max(1, now - drag.t);
+    const dy = (e.clientX - drag.x) * 0.0035, dp = (e.clientY - drag.y) * 0.0025;
+    user.yaw += dy; user.pitch += dp; const cl = (v, m) => Math.max(-m, Math.min(m, v)); vel.yaw = damp(vel.yaw, cl(dy / dtm * 1000, 2.2), 12, dtm / 1000); vel.pitch = damp(vel.pitch, cl(dp / dtm * 1000, 1.2), 12, dtm / 1000);
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+  });
+  const endDrag = () => { if (!drag) return; drag = null; lastDrag = performance.now(); canvas.style.cursor = 'grab'; };
+  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', () => { hoverX = hoverY = 0; });
+  const clamp01 = k => Math.min(1, Math.max(0, k));
+  const outCubic = k => 1 - Math.pow(1 - clamp01(k), 3);
+  const inOut = k => { k = clamp01(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  const outBack = k => { k = clamp01(k); const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+  const triCount = tube.geometry.index.count;
   function frame(now) {
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60); last = now;
     const t = (now - tStart) / 1000;
-    bars.forEach((o, i) => { const k = ease((t - 0.3 - Math.floor(i / 2) * 0.12) / 0.9); if (o.isMesh) o.scale.y = Math.max(0.001, o.userData.h * k); else { o.position.y = o.userData.h * k + 0.32; o.material.opacity = k; } });
-    const kl = ease((t - 1.0) / 1.4); tube.geometry.setDrawRange(0, Math.floor(kl * tube.geometry.index.count / 3) * 3);
-    balls.forEach((o, i) => { const k = ease((t - 1.1 - Math.floor(i / 2) * 0.22) / 0.5); if (o.isMesh) o.scale.setScalar(Math.max(0.001, k)); else o.material.opacity = k; });
-    if (!drag && !reduce) tYaw += Math.sin(t * 0.35) * 0.0009;
-    yaw += (tYaw - yaw) * 0.08;
-    const R = 15.5; camera.position.set(Math.sin(yaw) * R * Math.cos(pitch), 2.4 + Math.sin(pitch) * R * 0.55, Math.cos(yaw) * R * Math.cos(pitch));
+    // bars grow with a soft overshoot, one after another
+    for (let i = 0; i < bars.length; i += 2) {
+      const m = bars[i], l = bars[i + 1], k = outBack((t - 0.55 - (i / 2) * 0.11) / 1.1), h = m.userData.h;
+      m.scale.y = Math.max(0.001, h * k); l.position.y = h * k + 0.32; l.material.opacity = outCubic((t - 1.0 - (i / 2) * 0.11) / 0.6);
+    }
+    // price line draws behind a glowing head that travels along the curve
+    const kl = inOut((t - 1.3) / 2.0);
+    tube.geometry.setDrawRange(0, Math.floor(kl * triCount / 3) * 3);
+    head.visible = kl > 0.001 && kl < 0.999;
+    if (head.visible) { head.position.copy(curve.getPoint(kl)); const pulse = 1 + Math.sin(now / 120) * 0.12; head.scale.setScalar(pulse); }
+    for (let i = 0; i < balls.length; i += 2) {
+      const b = balls[i], l = balls[i + 1], u = b.userData.u;
+      const kb = outBack((kl - u + 0.02) / 0.12) * (kl >= u - 0.02 ? 1 : 0);
+      b.scale.setScalar(Math.max(0.001, kb));
+      const ka = outCubic((kl - u) / 0.15) * (kl >= u ? 1 : 0);
+      l.material.opacity = ka; l.position.y = l.userData.y - (1 - ka) * 0.25;
+    }
+    // camera: intro fly-in, idle drift, pointer parallax, drag with inertia that settles back
+    hx = damp(hx, hoverX, 3, dt); hy = damp(hy, hoverY, 3, dt);
+    if (!drag) {
+      user.yaw += vel.yaw * dt; user.pitch += vel.pitch * dt;
+      vel.yaw *= Math.exp(-3.2 * dt); vel.pitch *= Math.exp(-3.2 * dt);
+      if (performance.now() - lastDrag > 3500) { user.yaw = damp(user.yaw, 0, 0.8, dt); user.pitch = damp(user.pitch, 0, 0.8, dt); }
+    }
+    user.pitch = Math.max(-0.22, Math.min(0.5, user.pitch)); user.yaw = Math.max(-1.1, Math.min(1.1, user.yaw));
+    const idle = reduce ? 0 : Math.sin(t * 0.22) * 0.16;
+    const intro = inOut(t / 2.6);
+    const tgtYaw = REST.yaw + idle + hx * 0.18 + user.yaw;
+    const tgtPitch = REST.pitch + (reduce ? 0 : Math.sin(t * 0.17) * 0.03) + hy * 0.08 + user.pitch;
+    const tgtR = REST.r;
+    if (intro < 1) {
+      cam.yaw = -1.05 + (tgtYaw + 1.05) * intro; cam.pitch = 0.62 + (tgtPitch - 0.62) * intro; cam.r = 21 + (tgtR - 21) * intro;
+    } else {
+      cam.yaw = damp(cam.yaw, tgtYaw, 6, dt); cam.pitch = damp(cam.pitch, tgtPitch, 6, dt); cam.r = damp(cam.r, tgtR, 4, dt);
+    }
+    const R = cam.r;
+    camera.position.set(Math.sin(cam.yaw) * R * Math.cos(cam.pitch), 2.4 + Math.sin(cam.pitch) * R * 0.55, Math.cos(cam.yaw) * R * Math.cos(cam.pitch));
     camera.lookAt(0, 2.7, -0.4);
     renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
   }
-  enterHooks.s4 = () => { tStart = performance.now() + (reduce ? -10000 : 0); if (!raf) raf = requestAnimationFrame(frame); };
+  // compile shaders and upload textures now, so entering the slide does not stutter
+  camera.position.set(0, 6, 15); camera.lookAt(0, 2.7, -0.4); renderer.compile(scene, camera); renderer.render(scene, camera);
+  enterHooks.s4 = () => { tStart = performance.now() + (reduce ? -10000 : 0); last = 0; user = { yaw: 0, pitch: 0 }; vel.yaw = vel.pitch = 0; Object.assign(cam, { yaw: -1.05, pitch: 0.62, r: 21 }); if (!raf) raf = requestAnimationFrame(frame); };
   leaveHooks.s4 = () => { cancelAnimationFrame(raf); raf = 0; };
   if (cur === 3) enterHooks.s4();
 };
@@ -635,25 +704,26 @@ function setupSD(svg) {
     const dx = dxAt(k);
     setL(s1, Sbase[0][0] + dx0, Sbase[0][1], Sbase[1][0] + dx0, Sbase[1][1]);
     setL(s2, Sbase[0][0] + dx, Sbase[0][1], Sbase[1][0] + dx, Sbase[1][1]);
-    s2.style.opacity = k > 0.001 ? 1 : 0;
-    at(tS1, Sbase[1][0] + dx0 + 8, Sbase[1][1] + 6); at(tS2, Sbase[1][0] + dx + 8, Sbase[1][1] + 6); tS2.style.opacity = k > 0.05 ? 1 : 0;
+    const sm = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    s2.style.opacity = sm(0, 0.12, k); s1.style.opacity = 1 - 0.45 * sm(0.2, 1, k);
+    at(tS1, Sbase[1][0] + dx0 + 8, Sbase[1][1] + 6); at(tS2, Sbase[1][0] + dx + 8, Sbase[1][1] + 6); tS2.style.opacity = sm(0.05, 0.25, k);
     const [x1, y1] = inter(dx0), [x2, y2] = inter(dx);
     setL(gx1, O.x, y1, x1, y1); setL(gy1, x1, y1, x1, O.y);
     setL(gx2, O.x, y2, x2, y2); setL(gy2, x2, y2, x2, O.y);
-    [gx2, gy2, e2, tP2, tQ2, tE2].forEach(n => n.style.opacity = k > 0.05 ? 1 : 0);
+    [gx2, gy2, e2, tP2, tQ2, tE2].forEach(n => n.style.opacity = sm(0.05, 0.3, k));
     e1.setAttribute('cx', x1); e1.setAttribute('cy', y1); e2.setAttribute('cx', x2); e2.setAttribute('cy', y2);
     at(tP1, O.x - 12, y1 + 8); at(tP2, O.x - 12, y2 + 8); at(tQ1, x1, O.y + 36); at(tQ2, x2, O.y + 36);
     at(tE1, x1 + 16, y1 + (dir === 'left' ? 30 : -14)); at(tE2, x2 + 18, y2 + (dir === 'left' ? -12 : 32));
     const ay = 400, axA = Sbase[0][0] + dx0 + (Sbase[1][0] - Sbase[0][0]) * ((Sbase[0][1] - ay) / (Sbase[0][1] - Sbase[1][1]));
     const axB = axA + (dx - dx0);
-    setL(arrow, axA + (dir === 'left' ? -14 : 14), ay, axB + (dir === 'left' ? 24 : -24), ay); arrow.style.opacity = k > 0.25 ? 1 : 0;
+    setL(arrow, axA + (dir === 'left' ? -14 : 14), ay, axB + (dir === 'left' ? 24 : -24), ay); arrow.style.opacity = sm(0.12, 0.4, k) * (1 - 0.5 * sm(0.85, 1, k));
   }
   let raf = 0;
   function play() {
     cancelAnimationFrame(raf); render(0);
     if (reduce) { render(1); return; }
-    const t0 = performance.now() + 900;
-    const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / 1600)); render(1 - Math.pow(1 - k, 3) * (k < 1 ? 1 : 1)); if (k < 1) raf = requestAnimationFrame(step); };
+    const t0 = performance.now() + 1000;
+    const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / 2400)); render(k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2); if (k < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step);
   }
   render(0);
@@ -680,7 +750,9 @@ enterHooks.s5 = sdLeft; enterHooks.s7 = sdRight;
   el('circle', { cx, cy, r: 14, fill: '#12160C' }, svg);
   const set = v => needle.setAttribute('transform', `rotate(${v / 2 * 180} ${cx} ${cy})`);
   set(0);
-  enterHooks.s6 = () => { if (reduce) return set(0.30); const t0 = performance.now() + 500; const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / 1400)); const e = 1 - Math.pow(1 - k, 3); set(0.30 * e + Math.sin(k * Math.PI) * 0.06); if (k < 1) requestAnimationFrame(step); }; set(0); requestAnimationFrame(step); };
+  enterHooks.s6 = () => { if (reduce) return set(0.30); let x = 0, v = 0, lastT = 0; const t0 = performance.now() + 600; set(0);
+    const step = now => { if (now < t0) return requestAnimationFrame(step); const dt = Math.min(0.033, lastT ? (now - lastT) / 1000 : 0.016); lastT = now; const a = -90 * (x - 0.30) - 11 * v; v += a * dt; x += v * dt; set(x); if (Math.abs(x - 0.30) > 0.0005 || Math.abs(v) > 0.001) requestAnimationFrame(step); else set(0.30); };
+    requestAnimationFrame(step); };
 })();
 
 /* ---------- conclusion wires with travelling pulses ---------- */
