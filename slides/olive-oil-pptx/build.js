@@ -109,12 +109,19 @@ const WHITE = "FFFFFF", SOFTW = "E9F0DA";
 const rule = (slide, x, y, w, color, wt = 1) => slide.addShape(pres.shapes.LINE, { x, y, w, h: 0, line: { color, width: wt } });
 const serif = (t, o = {}) => ({ text: t, options: Object.assign({ fontFace: "Cambria", italic: true }, o) });
 
+// ---------- native 3D models ----------
+const M3 = __dirname + "/m3d/out/";
+const META = JSON.parse(fs.readFileSync(M3 + "meta.json", "utf8"));
+function model(slide, key, x, y, w, h, alt) {
+  slide.addImage({ path: M3 + key + ".png", x, y, w, h, objectName: "MODEL3D:" + key, altText: alt });
+}
+
 function defineLayouts() {
   const ph = (name, type, o) => ({ placeholder: { options: Object.assign({ name, type, margin: 0, color: C.background1, valign: "top", align: "left" }, o), text: "" } });
   const num = { x: 12.3, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "FFFFFF", align: "right" };
   pres.defineSlideMaster({ title: "Cover", background: { color: H.dk2 }, objects: [
     ph("kicker", "body", { x: 0.75, y: 0.7, w: 6, h: 0.3, fontSize: 12, bold: true, charSpacing: 4, color: C.accent3 }),
-    ph("title", "title", { x: 0.75, y: 1.2, w: 6.4, h: 3.2, fontSize: 60, bold: true }),
+    ph("title", "title", { x: 0.75, y: 1.2, w: 6.2, h: 3.2, fontSize: 60, bold: true }),
   ] });
   pres.defineSlideMaster({ title: "Text left", background: { color: H.dk2 }, slideNumber: { x: 0.75, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "FFFFFF" }, objects: [
     ph("kicker", "body", { x: 0.75, y: 0.65, w: 5.4, h: 0.3, fontSize: 12, bold: true, charSpacing: 4, color: C.accent3 }),
@@ -133,14 +140,16 @@ function defineLayouts() {
 async function build() {
   defineLayouts();
   const notes = NOTES;
-  const GREEN = "1E3311", BLUE = "123E8C", TERRA = "D94A22", GOLD = "F2B705";
-  const split = (t, k) => { const i = t.indexOf(k); return i < 0 ? [t, ""] : [t.slice(0, i).trim(), t.slice(i).trim()]; };
+  const GREEN = "1E3311", BLUE = "123E8C", TERRA = "D94A22", GOLD = "F2B705", SKY = "4FB3E0";
   const big = (s, t, o) => T(s, t, Object.assign({ bold: true, color: WHITE, fontFace: "Calibri" }, o));
+  const panel = (s, x, y, w, h, color) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color }, line: { type: "none" }, objectName: "!!panel" });
 
-  // ===== 1. Cover (full bleed) =====
+  // ===== 1. Cover =====
   pres.addSection({ title: "Opening" });
   let s = pres.addSlide({ masterName: "Cover", sectionTitle: "Opening" });
-  s.addImage({ data: jpg("m_cover.jpg"), x: 0, y: 0, w: W, h: HH, objectName: "!!scene", altText: "3D olive branch with olives and drops of olive oil" });
+  s.background = { color: GREEN };
+  panel(s, 7.6, 0, W - 7.6, HH, TERRA);
+  model(s, "branch", 5.2, 0.4, 8.1, 6.7, "3D olive branch with olives and drops of olive oil, gently swaying");
   s.addText("BA117IU · INTRODUCTION TO MICROECONOMICS", { placeholder: "kicker" });
   s.addText([{ text: "Why did the price of " }, serif("olive oil", { color: C.accent3 }), { text: " jump?" }], { placeholder: "title" });
   big(s, "+98%", { x: 0.75, y: 4.75, w: 3.0, h: 1.1, fontSize: 72, color: C.accent3, objectName: "!!stat" });
@@ -152,7 +161,8 @@ async function build() {
   // ===== 2. Members =====
   s = pres.addSlide({ masterName: "Text left", sectionTitle: "Opening" });
   s.background = { color: GREEN };
-  s.addImage({ data: jpg("m_olives.jpg"), x: W / 2, y: 0, w: W / 2, h: HH, objectName: "!!scene", altText: "3D pile of green and black olives on a gold background" });
+  panel(s, W / 2, 0, W / 2, HH, GOLD);
+  model(s, "olives", 6.9, 0.3, 6.2, 6.9, "3D pile of green and black olives, slowly turning");
   s.addText("TEAM 02 · CASE 9", { placeholder: "kicker" });
   s.addText([{ text: "Five of us, " }, serif("one case", { color: C.accent3 })], { placeholder: "title" });
   const mem = [["Hồ Thiên Tuấn", "BAEMIU26103"], ["Trần Diệp Khang", "BAMKIU26063"], ["Trần Mỹ Vân", "BABAMQ26020"], ["Mai Diệu Chi", "BABASY26006"], ["Phạm Băng Tâm", "BABASY26015"]];
@@ -167,25 +177,25 @@ async function build() {
 
   // ===== 3. Background =====
   pres.addSection({ title: "Background" });
-  const dRight = await edge("m_drought.jpg", "right");
   s = pres.addSlide({ masterName: "Text right", sectionTitle: "Background" });
-  s.background = { color: dRight };
-  s.addImage({ data: jpg("m_drought.jpg"), x: 0, y: 0, w: W / 2, h: HH, objectName: "!!scene", altText: "3D bars, Spain's olive oil production in thousand tonnes: 1,125; 1,389; 1,492; 666; 853; 1,380 from 2019/20 to 2024/25. 2022/23 and 2023/24 in yellow: drought years" });
+  s.background = { color: TERRA };
+  panel(s, 0, 0, 6.75, HH, SKY);
+  model(s, "drought", 0.2, 0.9, 6.3, 6.2, "3D bars growing one by one, Spain's olive oil production in thousand tonnes: 1,125; 1,389; 1,492; 666; 853; 1,380 from 2019/20 to 2024/25. 2022/23 and 2023/24 in yellow: drought years");
   s.addText("BACKGROUND", { placeholder: "kicker" });
   s.addText([{ text: "Two dry years " }, serif("halved", { color: "FFE08A" }), { text: " Spain’s harvest" }], { placeholder: "title" });
   big(s, "−55%", { x: 7.25, y: 3.05, w: 5.5, h: 1.6, fontSize: 110, objectName: "!!stat" });
   T(s, "1,491.5 → 665.8 thousand tonnes, 2021/22 to 2022/23. Yellow bars: the drought years.", { x: 7.25, y: 4.7, w: 5.3, h: 0.7, fontSize: 15, color: WHITE });
   rule(s, 7.25, 5.6, 5.4, "F7B39C");
   T(s, [{ text: "Spain makes more olive oil than any other country. ", options: { bold: true } }, { text: "Olive trees need rain at the right time to give a good crop." }], { x: 7.25, y: 5.75, w: 5.4, h: 0.9, fontSize: 14, color: WHITE });
-  T(s, "Production, thousand tonnes · Source: case pack (IOC; Olive Oil Times)", { x: 0.4, y: 7.08, w: 6, h: 0.25, fontSize: 9.5, color: "4A1505" });
+  T(s, "Production, thousand tonnes · Source: case pack (IOC; Olive Oil Times)", { x: 0.4, y: 7.08, w: 6, h: 0.25, fontSize: 9.5, color: "0B3550" });
   s.addNotes(notes[2]);
 
   // ===== 4. Q1 =====
   pres.addSection({ title: "Analysis" });
-  const cTop = await edge("m_combo.jpg", "top");
   s = pres.addSlide({ masterName: "Text top", sectionTitle: "Analysis" });
-  s.background = { color: cTop };
-  s.addImage({ data: jpg("m_combo.jpg"), x: 4.6, y: HH - 5.69, w: 8.733, h: 5.69, objectName: "!!scene", altText: "3D chart: green bars show Spain's production; a gold line above shows the world price: $2,628, $4,185, $4,470, $7,710, $8,860, $5,465 per tonne" });
+  s.background = { color: GREEN };
+  panel(s, 4.55, 1.95, W - 4.55, HH - 1.95, SKY);
+  model(s, "combo", 4.5, 1.85, 8.6, 5.5, "3D chart that builds up: green bars show Spain's production; a gold line above shows the world price: $2,628, $4,185, $4,470, $7,710, $8,860, $5,465 per tonne");
   s.addText("QUESTION 1 · PRICE AND QUANTITY", { placeholder: "kicker" });
   s.addText([{ text: "Less oil from Spain, a " }, serif("higher", { color: C.accent3 }), { text: " world price" }], { placeholder: "title" });
   T(s, [{ text: "■ ", options: { color: "6FAE2A" } }, { text: "Spain’s production (thousand t)", options: { breakLine: true } }, { text: "● ", options: { color: GOLD } }, { text: "World price (USD per tonne)" }], { x: 0.75, y: 2.0, w: 3.6, h: 0.65, fontSize: 12, color: SOFTW });
@@ -199,27 +209,25 @@ async function build() {
   T(s, "Sources: IOC; Olive Oil Times; IMF via FRED (POLVOILUSDM).", { x: 0.75, y: 7.05, w: 4, h: 0.25, fontSize: 9.5, color: "9DB07E" });
   s.addNotes(notes[3] + "\n2023/24: world output fell again and stocks were low, so the price still rose.");
 
-  // ===== 5–6. Q2 =====
-  const [q2a, q2b] = split(notes[4], "The equilibrium");
+  // ===== 5. Q2 =====
   const steps2 = [["Fewer olives", "Less oil at every price: supply shifts left, S₁ → S₂."], ["Demand stays put", "Tastes, incomes and buyers barely changed."], ["E₁ → E₂", "Price up, quantity down. A demand rise would push both up, so this was a supply shock."]];
-  for (const after of [false, true]) {
-    s = pres.addSlide({ masterName: "Text right", sectionTitle: "Analysis" });
-    s.background = { color: TERRA };
-    s.addImage({ data: jpg(after ? "m_sd2b.jpg" : "m_sd2a.jpg"), x: 0, y: 0, w: 6.95, h: HH, sizing: { type: "cover", w: 6.95, h: HH }, objectName: "!!scene", altText: after ? "3D supply and demand: supply shifts left from S1 to S2; equilibrium moves from E1 to E2, price up, quantity down" : "3D supply and demand diagram at the first equilibrium E1" });
-    s.addText("QUESTION 2 · DEMAND OR SUPPLY", { placeholder: "kicker" });
-    s.addText([{ text: "The drought moved " }, serif("supply", { color: "FFE08A" }), { text: ", not demand" }], { placeholder: "title" });
-    steps2.forEach((c, i) => {
-      const yy = 3.15 + i * 1.3, on = after || i < 2;
-      T(s, String(i + 1).padStart(2, "0"), { x: 8.0, y: yy, w: 0.7, h: 0.5, fontSize: 24, fontFace: "Cambria", italic: true, color: on ? "FFE08A" : "F0A38C" });
-      T(s, [{ text: c[0], options: { bold: true, fontSize: 19, breakLine: true } }, { text: c[1], options: { fontSize: 13.5 } }], { x: 8.75, y: yy + 0.02, w: 4.1, h: 1.15, color: on ? WHITE : "F0A38C", objectName: "!!step" + i });
-    });
-    s.addNotes(after ? q2b : q2a);
-  }
+  s = pres.addSlide({ masterName: "Text right", sectionTitle: "Analysis" });
+  s.background = { color: TERRA };
+  model(s, "sd2", 0.15, 0.4, 6.8, 6.7, "3D supply and demand diagram, animated: supply shifts left from S1 to S2; equilibrium moves from E1 to E2, price up, quantity down");
+  s.addText("QUESTION 2 · DEMAND OR SUPPLY", { placeholder: "kicker" });
+  s.addText([{ text: "The drought moved " }, serif("supply", { color: "FFE08A" }), { text: ", not demand" }], { placeholder: "title" });
+  steps2.forEach((c, i) => {
+    const yy = 3.15 + i * 1.3;
+    T(s, String(i + 1).padStart(2, "0"), { x: 8.0, y: yy, w: 0.7, h: 0.5, fontSize: 24, fontFace: "Cambria", italic: true, color: "FFE08A" });
+    T(s, [{ text: c[0], options: { bold: true, fontSize: 19, breakLine: true } }, { text: c[1], options: { fontSize: 13.5 } }], { x: 8.75, y: yy + 0.02, w: 4.1, h: 1.15, color: WHITE });
+  });
+  s.addNotes(notes[4]);
 
-  // ===== 7. Q3 =====
+  // ===== 6. Q3 =====
   s = pres.addSlide({ masterName: "Text left", sectionTitle: "Analysis" });
   s.background = { color: GREEN };
-  s.addImage({ data: jpg("m_gauge.jpg"), x: W / 2, y: 0, w: W / 2, h: HH, objectName: "!!scene", altText: "3D gauge: price elasticity of demand 0.30, in the inelastic zone below 1" });
+  panel(s, 6.65, 0, W - 6.65, HH, GOLD);
+  model(s, "gauge", 6.9, 0.8, 6.2, 6.0, "3D gauge, the needle swings down to 0.30: price elasticity of demand in the inelastic zone below 1");
   s.addText("QUESTION 3 · ELASTICITY", { placeholder: "kicker" });
   s.addText([{ text: "Buyers barely cut back, so the price " }, serif("soared", { color: C.accent3 })], { placeholder: "title" });
   big(s, "0.30", { x: 0.75, y: 2.85, w: 3.4, h: 1.4, fontSize: 96, color: C.accent3, objectName: "!!stat" });
@@ -234,34 +242,26 @@ async function build() {
   T(s, [{ text: "Why so little reaction? ", options: { bold: true, color: WHITE } }, { text: "Few substitutes in Mediterranean food, bought every week, a small share of the budget, and cooking habits change slowly." }], { x: 0.75, y: 6.0, w: 5.45, h: 0.85, fontSize: 13, color: SOFTW });
   s.addNotes(notes[5]);
 
-  // ===== 8–9. Q4 =====
-  const [q4a, q4b] = split(notes[6], "The world price");
-  for (const after of [false, true]) {
-    s = pres.addSlide({ masterName: "Text left", sectionTitle: "Analysis" });
-    s.background = { color: BLUE };
-    s.addImage({ data: jpg(after ? "m_sd4b.jpg" : "m_sd4a.jpg"), x: 6.55, y: 0, w: W - 6.55, h: HH, sizing: { type: "cover", w: W - 6.55, h: HH }, objectName: "!!scene", altText: after ? "3D supply and demand: supply shifts right from 2023/24 to 2024/25; price falls, quantity rises" : "3D supply and demand in 2023/24, before the rain returned" });
-    s.addText("QUESTION 4 · THE FALL IN 2024/25", { placeholder: "kicker" });
-    s.addText([{ text: "Rain came back, supply moved " }, serif("right", { color: "9CC2FF" })], { placeholder: "title" });
-    if (!after) {
-      big(s, "+62%", { x: 0.75, y: 3.05, w: 5, h: 1.5, fontSize: 100, objectName: "!!stat" });
-      T(s, "Spain’s production in 2024/25: 852.6 → 1,380 thousand tonnes. More oil at every price.", { x: 0.75, y: 4.65, w: 4.9, h: 0.9, fontSize: 16, color: "D6E4FF" });
-    } else {
-      [["Production", "852.6 → 1,380 k t", "+62%", "B8E07A"], ["World price", "$8,860 → $5,465 / t", "−38%", "FFB49A"], ["Farm price, extra virgin", "€8.99 → €3.93 / kg", "−56%", "FFB49A"]].forEach((r, i) => {
-        const yy = 3.05 + i * 0.95;
-        rule(s, 0.75, yy, 5.0, "35589F");
-        T(s, [{ text: r[0], options: { bold: true, breakLine: true, color: WHITE } }, { text: r[1] }], { x: 0.75, y: yy + 0.12, w: 3.2, h: 0.75, fontSize: 13.5, color: "D6E4FF" });
-        big(s, r[2], { x: 3.9, y: yy + 0.1, w: 1.85, h: 0.7, fontSize: 32, color: r[3], align: "right" });
-      });
-      T(s, [{ text: "But in supermarkets, prices came down " }, { text: "much more slowly.", options: { bold: true, color: GOLD } }], { x: 0.75, y: 6.0, w: 5.0, h: 0.8, fontSize: 17, color: WHITE });
-    }
-    s.addNotes(after ? q4b : q4a);
-  }
+  // ===== 7. Q4 =====
+  s = pres.addSlide({ masterName: "Text left", sectionTitle: "Analysis" });
+  s.background = { color: BLUE };
+  model(s, "sd4", 6.6, 0.4, 6.6, 6.7, "3D supply and demand, animated: supply shifts right from 2023/24 to 2024/25; price falls, quantity rises");
+  s.addText("QUESTION 4 · THE FALL IN 2024/25", { placeholder: "kicker" });
+  s.addText([{ text: "Rain came back, supply moved " }, serif("right", { color: "9CC2FF" })], { placeholder: "title" });
+  [["Production", "852.6 → 1,380 k t", "+62%", "B8E07A"], ["World price", "$8,860 → $5,465 / t", "−38%", "FFB49A"], ["Farm price, extra virgin", "€8.99 → €3.93 / kg", "−56%", "FFB49A"]].forEach((r, i) => {
+    const yy = 3.05 + i * 0.95;
+    rule(s, 0.75, yy, 5.0, "35589F");
+    T(s, [{ text: r[0], options: { bold: true, breakLine: true, color: WHITE } }, { text: r[1] }], { x: 0.75, y: yy + 0.12, w: 3.2, h: 0.75, fontSize: 13.5, color: "D6E4FF" });
+    big(s, r[2], { x: 3.9, y: yy + 0.1, w: 1.85, h: 0.7, fontSize: 32, color: r[3], align: "right" });
+  });
+  T(s, [{ text: "But in supermarkets, prices came down " }, { text: "much more slowly.", options: { bold: true, color: GOLD } }], { x: 0.75, y: 6.0, w: 5.0, h: 0.8, fontSize: 17, color: WHITE });
+  s.addNotes(notes[6]);
 
-  // ===== 10. Q5 =====
-  const fRight = await edge("m_farm.jpg", "right");
+  // ===== 8. Q5 =====
   s = pres.addSlide({ masterName: "Text right", sectionTitle: "Analysis" });
   s.background = { color: GREEN };
-  s.addImage({ data: jpg("m_farm.jpg"), x: 0, y: 0, w: W / 2, h: HH, objectName: "!!scene", altText: "3D bars: farm price of extra virgin olive oil €8.99 per kg in January 2024 and €3.93 in February 2025, down 56%" });
+  panel(s, 0, 0, 6.75, HH, SKY);
+  model(s, "farm", 0.2, 0.6, 6.3, 6.6, "3D bars: farm price of extra virgin olive oil €8.99 per kg in January 2024 falls to €3.93 in February 2025, down 56%");
   s.addText("QUESTION 5 · SHOP PRICES", { placeholder: "kicker" });
   s.addText([{ text: "Farm prices " }, serif("halved", { color: C.accent3 }), { text: ". Shops barely moved." }], { placeholder: "title" });
   big(s, "−€0.20", { x: 7.25, y: 2.95, w: 3.2, h: 0.95, fontSize: 54, color: "FFB49A", objectName: "!!stat" });
@@ -277,11 +277,12 @@ async function build() {
   T(s, [{ text: "Government: ", options: { bold: true } }, { text: "VAT on olive oil 0% (Jul–Sep 2024), then 2% (Oct–Dec 2024)" }], { x: 7.5, y: 6.35, w: 5.2, h: 0.7, fontSize: 12, color: "2A1E00", valign: "middle" });
   s.addNotes(notes[7]);
 
-  // ===== 11. Conclusion =====
+  // ===== 9. Conclusion =====
   pres.addSection({ title: "Close" });
   s = pres.addSlide({ masterName: "Text right", sectionTitle: "Close" });
-  s.addImage({ data: jpg("m_finale.jpg"), x: 0, y: 0, w: W, h: HH, objectName: "!!scene", altText: "3D olive branch and drops of oil" });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.85, y: 0.35, w: 6.2, h: 6.85, rectRadius: 0.3, fill: { color: "13220A", transparency: 18 }, line: { type: "none" } });
+  s.background = { color: GREEN };
+  panel(s, 0, 0, 6.75, HH, TERRA);
+  model(s, "branch", 0, 0.9, 6.8, 5.6, "3D olive branch and drops of oil, gently swaying");
   s.addText("CONCLUSION", { placeholder: "kicker" });
   s.addText([{ text: "A supply shock, made bigger by " }, serif("inelastic demand", { color: C.accent3 })], { placeholder: "title" });
   [["THE SPIKE · 2022–2024", "FFB49A", "Drought → supply shifts left → inelastic demand (0.30) → price nearly doubles, $4,470 → $8,860."], ["THE WAY BACK · 2024/25", "B8E07A", "Rain → supply shifts right → farm price −56% → shops lag behind: stocks, contracts, costs, market power."]].forEach((r, i) => {
@@ -293,9 +294,10 @@ async function build() {
   T(s, "Thank you. Questions welcome.", { x: 7.25, y: 6.45, w: 5.6, h: 0.45, fontSize: 20, fontFace: "Cambria", italic: true, color: C.accent3 });
   s.addNotes(notes[8]);
 
-  // ===== 12. References =====
+  // ===== 10. References =====
   s = pres.addSlide({ masterName: "Text top", sectionTitle: "Close" });
   s.background = { color: GREEN };
+  model(s, "drop", 11.1, 0.15, 1.9, 1.9, "3D drop of olive oil, slowly turning");
   s.addText("REFERENCES", { placeholder: "kicker" });
   s.addText("Sources", { placeholder: "title" });
   const refs = [
@@ -314,10 +316,11 @@ async function build() {
   });
   s.addNotes("(No need to present this slide. Keep it on screen during questions.)");
 
-  // ===== 13. Backup =====
+  // ===== 11. Backup =====
   pres.addSection({ title: "Backup" });
   s = pres.addSlide({ masterName: "Text top", sectionTitle: "Backup" });
   s.background = { color: GREEN };
+  model(s, "drop", 11.1, 0.15, 1.9, 1.9, "3D drop of olive oil, slowly turning");
   s.addText("BACKUP · ONLY IF SOMEONE ASKS", { placeholder: "kicker" });
   s.addText([{ text: "Who " }, serif("gained", { color: "B8E07A" }), { text: " and who " }, serif("lost", { color: "FFB49A" }), { text: "?" }], { placeholder: "title" });
   const bk = [
@@ -338,19 +341,99 @@ async function build() {
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
-  await addTransitions(OUT);
+  await post(OUT);
   console.log("wrote", OUT);
 }
 
-async function addTransitions(file) {
+// ---------- post-processing: transitions, 3D models, auto-play ----------
+const AM3D = "http://schemas.microsoft.com/office/drawing/2017/model3d";
+const MC = "http://schemas.openxmlformats.org/markup-compatibility/2006";
+const REL3D = "http://schemas.microsoft.com/office/2017/06/relationships/model3d";
+const A3A = "http://schemas.microsoft.com/office/drawing/2018/animation/model3d";
+const ONE = 1000000, EPM = 36000000;
+const LIGHTS = [
+  [[100000, 75000, 50000], 9765625, [21959998, 70920001, 16344003]],
+  [[40000, 60000, 95000], 12250000, [-37964106, 51130435, 57631972]],
+  [[86837, 72700, 100000], 3125000, [-37739122, 58056624, -34769649]],
+];
+const scrgb = ([r, g, b]) => `<a:scrgbClr r="${r}" g="${g}" b="${b}"/>`;
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function model3dXml({ id, name, descr, x, y, cx, cy, glbRId, posterRId, key }) {
+  const m = META[key], size = m.bounds.size, center = m.bounds.center;
+  const maxE = Math.max(...size);
+  const mpu = maxE >= 1 ? { n: ONE, d: Math.round(maxE * ONE) } : { n: Math.round(ONE / maxE), d: ONE };
+  const [dx, dy, dz] = center.map(c => Math.round(-c / maxE * EPM));
+  const camZ = Math.round(m.cameraZ * EPM);
+  const [ax, ay, az] = m.rot.map(d => Math.round(d * 60000));
+  const nm = `id="${id}" name="${esc(name)}" descr="${esc(descr)}"`;
+  const mdl =
+    `<am3d:model3d r:embed="${glbRId}">` +
+    `<am3d:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></am3d:spPr>` +
+    `<am3d:camera><am3d:pos x="0" y="0" z="${camZ}"/><am3d:up dx="0" dy="${EPM}" dz="0"/><am3d:lookAt x="0" y="0" z="0"/><am3d:perspective fov="2700000"/></am3d:camera>` +
+    `<am3d:trans><am3d:meterPerModelUnit n="${mpu.n}" d="${mpu.d}"/><am3d:preTrans dx="${dx}" dy="${dy}" dz="${dz}"/>` +
+    `<am3d:scale><am3d:sx n="${ONE}" d="${ONE}"/><am3d:sy n="${ONE}" d="${ONE}"/><am3d:sz n="${ONE}" d="${ONE}"/></am3d:scale>` +
+    `<am3d:rot ax="${ax}" ay="${ay}" az="${az}"/><am3d:postTrans dx="0" dy="0" dz="0"/></am3d:trans>` +
+    `<am3d:raster rName="Office3DRenderer" rVer="16.0.8326"><am3d:blip r:embed="${posterRId}"/></am3d:raster>` +
+    `<am3d:extLst><a:ext uri="{9A65AA19-BECB-4387-8358-8AD5134E1D82}"><a3danim:embedAnim xmlns:a3danim="${A3A}" animId="0"><a3danim:animPr length="${m.length}" count="${m.loop ? "indefinite" : "1"}"/></a3danim:embedAnim></a:ext>` +
+    `<a:ext uri="{E9DE012E-A134-456F-84FE-255F9AAD75C6}"><a3danim:posterFrame xmlns:a3danim="${A3A}" animId="0"/></a:ext></am3d:extLst>` +
+    `<am3d:objViewport viewportSz="${Math.max(cx, cy)}"/>` +
+    `<am3d:ambientLight><am3d:clr>${scrgb([50000, 50000, 50000])}</am3d:clr><am3d:illuminance n="500000" d="${ONE}"/></am3d:ambientLight>` +
+    LIGHTS.map(([c, i, p]) => `<am3d:ptLight rad="0"><am3d:clr>${scrgb(c)}</am3d:clr><am3d:intensity n="${i}" d="${ONE}"/><am3d:pos x="${p[0]}" y="${p[1]}" z="${p[2]}"/></am3d:ptLight>`).join("") +
+    `</am3d:model3d>`;
+  return `<mc:AlternateContent xmlns:mc="${MC}"><mc:Choice xmlns:am3d="${AM3D}" Requires="am3d">` +
+    `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr ${nm}/><p:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>` +
+    `<p:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></p:xfrm>` +
+    `<a:graphic><a:graphicData uri="${AM3D}">${mdl}</a:graphicData></a:graphic></p:graphicFrame></mc:Choice><mc:Fallback>` +
+    `<p:pic><p:nvPicPr><p:cNvPr ${nm}/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>` +
+    `<p:blipFill><a:blip r:embed="${posterRId}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>` +
+    `<p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>` +
+    `</mc:Fallback></mc:AlternateContent>`;
+}
+
+function timingXml(models) {
+  let id = 5;
+  const pars = models.map(({ spid, key }) => {
+    const m = META[key], a = id++, b = id++;
+    return `<p:par><p:cTn id="${a}" presetID="100" presetClass="emph" presetSubtype="1"${m.loop ? ' repeatCount="indefinite"' : ""} fill="hold" nodeType="withEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>` +
+      `<p:anim calcmode="lin" valueType="num"><p:cBhvr><p:cTn id="${b}" dur="${m.length}" fill="hold"/><p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl><p:attrNameLst><p:attrName>embedded1</p:attrName></p:attrNameLst></p:cBhvr>` +
+      `<p:tavLst><p:tav tm="0"><p:val><p:fltVal val="0"/></p:val></p:tav><p:tav tm="100000"><p:val><p:fltVal val="1"/></p:val></p:tav></p:tavLst></p:anim></p:childTnLst></p:cTn></p:par>`;
+  }).join("");
+  return `<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>` +
+    `<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>` +
+    `<p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>${pars}</p:childTnLst></p:cTn></p:par>` +
+    `</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>`;
+}
+
+async function post(file) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
+  const used = new Set();
   for (const n of Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n))) {
-    const num = +n.match(/(\d+)/)[1], dur = [6, 9].includes(num) ? 1600 : 1100;
     let x = await zip.file(n).async("string");
-    if (x.includes("<p:transition")) continue;
-    x = x.replace("</p:clrMapOvr>", `</p:clrMapOvr><mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"><mc:Choice xmlns:p159="http://schemas.microsoft.com/office/powerpoint/2015/09/main" Requires="p159"><p:transition xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" spd="slow" p14:dur="${dur}"><p159:morph option="byObject"/></p:transition></mc:Choice><mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>`);
-    zip.file(n, x);
+    const relN = n.replace("slides/", "slides/_rels/") + ".rels";
+    let rels = await zip.file(relN).async("string");
+    const models = [];
+    let k = 0;
+    x = x.replace(/<p:pic>(?:(?!<\/p:pic>)[\s\S])*?name="MODEL3D:(\w+)"[\s\S]*?<\/p:pic>/g, (pic, key) => {
+      const id = pic.match(/<p:cNvPr id="(\d+)"/)[1];
+      const descr = (pic.match(/descr="([^"]*)"/) || [, ""])[1].replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+      const posterRId = pic.match(/r:embed="(rId\d+)"/)[1];
+      const [, ox, oy] = pic.match(/<a:off x="(\d+)" y="(\d+)"\/>/);
+      const [, cx, cy] = pic.match(/<a:ext cx="(\d+)" cy="(\d+)"\/>/);
+      const glbRId = "rIdM3d" + (++k);
+      rels = rels.replace("</Relationships>", `<Relationship Id="${glbRId}" Type="${REL3D}" Target="../media/model3d_${key}.glb"/></Relationships>`);
+      used.add(key);
+      models.push({ spid: id, key });
+      return model3dXml({ id, name: "3D model " + key, descr, x: +ox, y: +oy, cx: +cx, cy: +cy, glbRId, posterRId, key });
+    });
+    const trans = `<mc:AlternateContent xmlns:mc="${MC}"><mc:Choice xmlns:p159="http://schemas.microsoft.com/office/powerpoint/2015/09/main" Requires="p159"><p:transition xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" spd="slow" p14:dur="1100"><p159:morph option="byObject"/></p:transition></mc:Choice><mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>`;
+    x = x.replace("</p:clrMapOvr>", "</p:clrMapOvr>" + trans + (models.length ? timingXml(models) : ""));
+    zip.file(n, x); zip.file(relN, rels);
   }
+  for (const key of used) zip.file(`ppt/media/model3d_${key}.glb`, fs.readFileSync(M3 + key + ".glb"));
+  let ct = await zip.file("[Content_Types].xml").async("string");
+  if (!ct.includes('Extension="glb"')) ct = ct.replace("<Default ", '<Default Extension="glb" ContentType="model/gltf.binary"/><Default ');
+  zip.file("[Content_Types].xml", ct);
   fs.writeFileSync(file, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
 }
 build().catch(e => { console.error(e); process.exit(1); });

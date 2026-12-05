@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+THREE.ColorManagement.legacyMode = false;
+
+const font = await new Promise(r => new FontLoader().load('/node_modules/three/examples/fonts/droid/droid_sans_bold.typeface.json', r));
+const std = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.32, metalness: 0.0 }, o));
+const MAT = {};
+const mat = (hex, o) => { const k = hex + JSON.stringify(o || {}); return MAT[k] || (MAT[k] = std(hex, o)); };
+let uid = 0; const nm = (o, p) => (o.name = p + '_' + (uid++), o);
+
+// ---------- 3D text ----------
+function text3d(str, size, color, o = {}) {
+  const g = new THREE.Group(); nm(g, o.name || 'txt');
+  const mk = (s, sz) => { const tg = new TextGeometry(s, { font, size: sz, height: sz * (o.depth ?? 0.22), curveSegments: 5, bevelEnabled: false }); tg.computeBoundingBox(); return tg; };
+  const main = mk(str, size); const w1 = main.boundingBox.max.x - main.boundingBox.min.x;
+  const m1 = new THREE.Mesh(main, mat(color)); nm(m1, 'glyph'); g.add(m1);
+  let w = w1;
+  if (o.sub) { const sg = mk(o.sub, size * 0.62); const m2 = new THREE.Mesh(sg, mat(color)); m2.position.set(w1 + size * 0.06, -size * 0.28, 0); nm(m2, 'glyph'); g.add(m2); w = w1 + size * 0.06 + (sg.boundingBox.max.x - sg.boundingBox.min.x); }
+  const ax = o.align === 'left' ? 0 : o.align === 'right' ? -w : -w / 2;
+  g.children.forEach(c => c.position.x += ax); g.children.forEach(c => c.position.y += -size / 2);
+  return g;
+}
+function pill(str, size, fg, bg) {
+  const g = new THREE.Group(); nm(g, 'pill');
+  const t = text3d(str, size, fg); t.position.z = 0.12; g.add(t);
+  const bb = new THREE.Box3().setFromObject(t); const w = bb.max.x - bb.min.x + size * 1.1, h = size * 1.9, r = h / 2;
+  const sh = new THREE.Shape(); sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - r, -h / 2); sh.absarc(w / 2 - r, 0, r, -Math.PI / 2, Math.PI / 2); sh.lineTo(-w / 2 + r, h / 2); sh.absarc(-w / 2 + r, 0, r, Math.PI / 2, Math.PI * 1.5);
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3, curveSegments: 24 }), mat(bg)); nm(m, 'pillbg'); g.add(m);
+  return g;
+}
+// ---------- primitives ----------
+function tube(a, b, r, m, name = 'tube') {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
+  const g = new THREE.Group(); nm(g, name);
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 32, 1), m); nm(c, 'cyl');
+  c.position.copy(A).add(B).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); g.add(c);
+  [A, B].forEach(p => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), m); nm(s, 'cap'); s.position.copy(p); g.add(s); });
+  return g;
+}
+function arrowTube(a, b, r, m) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), n = B.clone().sub(A).normalize(), hl = r * 5, end = B.clone().sub(n.clone().multiplyScalar(hl));
+  const g = tube(a, end.toArray(), r, m, 'arrow');
+  const c = new THREE.Mesh(new THREE.ConeGeometry(r * 2.6, hl, 32), m); nm(c, 'cone'); c.position.copy(end).add(n.clone().multiplyScalar(hl / 2)); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); g.add(c);
+  return g;
+}
+function roundedBar(w, h, d, r, m) { // base at y=0 so scale.y grows it from the ground
+  const sh = new THREE.Shape(), x = w / 2, z = d / 2;
+  sh.moveTo(-x + r, -z); sh.lineTo(x - r, -z); sh.quadraticCurveTo(x, -z, x, -z + r); sh.lineTo(x, z - r); sh.quadraticCurveTo(x, z, x - r, z); sh.lineTo(-x + r, z); sh.quadraticCurveTo(-x, z, -x, z - r); sh.lineTo(-x, -z + r); sh.quadraticCurveTo(-x, -z, -x + r, -z);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(h - 0.16, 0.01), bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 5, curveSegments: 12 });
+  g.rotateX(-Math.PI / 2); g.translate(0, 0.08, 0);
+  const mesh = new THREE.Mesh(g, m); nm(mesh, 'bar'); return mesh;
+}
+function plate(w, h, d, color) {
+  const r = 0.4, sh = new THREE.Shape();
+  sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - r, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); sh.lineTo(w / 2, h / 2 - r); sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 4, curveSegments: 12 }), mat(color, { roughness: 0.6 })); nm(m, 'plate'); return m;
+}
+function olive(color, s = 1) { const g = new THREE.SphereGeometry(0.5, 48, 32); g.scale(1, 1.28, 1); const m = new THREE.Mesh(g, mat(color, { roughness: 0.18 })); nm(m, 'olive'); m.scale.setScalar(s); return m; }
+function leaf(len = 2.4, wid = 0.55, color = 0x4e7a1c) {
+  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(len * 0.25, wid, len * 0.7, wid * 0.8, len, 0); sh.bezierCurveTo(len * 0.7, -wid * 0.8, len * 0.25, -wid, 0, 0);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 2, curveSegments: 20 });
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, p.getZ(i) + 0.18 * Math.sin(Math.PI * x / len) - 0.25 * y * y); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, mat(color, { roughness: 0.45, side: THREE.DoubleSide })); nm(m, 'leaf'); return m;
+}
+function oilDrop(s = 1) {
+  const pts = []; for (let i = 0; i <= 60; i++) { const t = Math.PI * i / 60; pts.push(new THREE.Vector2(Math.max(0.0001, Math.sin(t) * Math.pow(Math.sin(t / 2), 1.6)), 1.25 * Math.cos(t))); }
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), mat(0xe39a00, { roughness: 0.08, metalness: 0.15 })); nm(m, 'drop'); m.scale.setScalar(s); return m;
+}
+function branch() {
+  const grp = new THREE.Group(); nm(grp, 'branch');
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-5, -1.6, 0), new THREE.Vector3(-2.5, -0.4, 0.4), new THREE.Vector3(0, 0.6, 0), new THREE.Vector3(2.6, 1.6, -0.4), new THREE.Vector3(5, 2.2, 0)]);
+  const stem = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, 0.08, 12), mat(0x5b4a2a, { roughness: 0.7 })); nm(stem, 'stem'); grp.add(stem);
+  const greens = [0x3f7a12, 0x6aa72a, 0x2f5e0c, 0x86bf3a];
+  for (let i = 0; i < 22; i++) { const t = Math.min(0.04 + i * 0.043, 0.99), p = curve.getPointAt(t), tan = curve.getTangentAt(t); const L = leaf(1.7 + (i % 3) * 0.35, 0.42, greens[i % 4]); const side = i % 2 ? 1 : -1; L.position.copy(p); L.rotation.set(0.9 * side + 0.3 * Math.sin(i), 0.35 * Math.cos(i * 1.7), Math.atan2(tan.y, tan.x) + side * (0.75 + 0.15 * Math.sin(i * 2.1))); grp.add(L); }
+  const oc = [0x6e9f2a, 0x8ab53c, 0x2f3a12, 0x3b2340, 0x5a7d1e, 0x2a1f30, 0x7aa634];
+  [[0.28, -0.55, 0.5], [0.31, -0.2, 0.9], [0.52, -0.6, 0.3], [0.56, -0.15, 0.75], [0.6, -0.5, 1.0], [0.8, -0.55, 0.4], [0.84, -0.2, 0.85]].forEach(([t, dy, dz], i) => { const p = curve.getPointAt(t), o = olive(oc[i], 0.95 + 0.12 * (i % 2)); o.position.set(p.x, p.y + dy - 0.35, p.z + dz - 0.4); o.rotation.z = 0.3 * (i % 2 ? 1 : -1); grp.add(o); });
+  return grp;
+}
+
+// ---------- animation helpers ----------
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOutBack = t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+function samples(t0, t1, n, f, easeF = ease) { const ts = [], vs = []; for (let i = 0; i <= n; i++) { const u = i / n; ts.push(t0 + (t1 - t0) * u); vs.push(...f(easeF(u))); } return [ts, vs]; }
+function vtrack(obj, prop, keys, interp) { const ts = [], vs = []; keys.forEach(([t, v]) => { ts.push(t); vs.push(...v); }); return new THREE.VectorKeyframeTrack(obj.name + '.' + prop, ts, vs, interp); }
+function growTrack(obj, t0, t1, end, finalScale = [1, 1, 1]) { // scale.y 0→1 with overshoot, holding till end
+  const [ts, vs] = samples(t0, t1, 14, u => [finalScale[0], Math.max(0.001, u) * finalScale[1], finalScale[2]], easeOutBack);
+  ts.unshift(0); vs.unshift(finalScale[0], 0.001, finalScale[2]); ts.push(end); vs.push(...finalScale);
+  return new THREE.VectorKeyframeTrack(obj.name + '.scale', ts, vs);
+}
+function popTrack(obj, t, end) { return new THREE.VectorKeyframeTrack(obj.name + '.scale', [0, t - 0.001, t + 0.25, t + 0.4, end], [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 1.15, 1.15, 1.15, 1, 1, 1, 1, 1, 1]); }
+function showAt(obj, t, end, show = true) { const a = show ? 0.001 : 1, b = show ? 1 : 0.001; return new THREE.VectorKeyframeTrack(obj.name + '.scale', [0, t, t + 0.001, end], [a, a, a, a, a, a, b, b, b, b, b, b], THREE.InterpolateDiscrete); }
+function spinTrack(obj, axis, len, n = 16, phase = 0) { const ts = [], vs = []; for (let i = 0; i <= n; i++) { const q = new THREE.Quaternion().setFromAxisAngle(axis, phase + i / n * Math.PI * 2); ts.push(i / n * len); vs.push(q.x, q.y, q.z, q.w); } return new THREE.QuaternionKeyframeTrack(obj.name + '.quaternion', ts, vs); }
+function swayTrack(obj, len, ampX, ampY, ampZ, base) { const ts = [], vs = []; for (let i = 0; i <= 24; i++) { const u = i / 24, a = Math.sin(u * Math.PI * 2); const e = new THREE.Euler(base.x + ampX * a, base.y + ampY * Math.sin(u * Math.PI * 2 + 1), base.z + ampZ * a); const q = new THREE.Quaternion().setFromEuler(e); ts.push(u * len); vs.push(q.x, q.y, q.z, q.w); } return new THREE.QuaternionKeyframeTrack(obj.name + '.quaternion', ts, vs); }
+function bobTrack(obj, len, amp, phase) { const ts = [], vs = []; for (let i = 0; i <= 24; i++) { const u = i / 24; ts.push(u * len); vs.push(obj.position.x, obj.position.y + amp * Math.sin(u * Math.PI * 2 + phase), obj.position.z); } return new THREE.VectorKeyframeTrack(obj.name + '.position', ts, vs); }
+
+// ---------- supply & demand board ----------
+function sdBoard(kind) {
+  const root = new THREE.Group(); nm(root, 'sd');
+  const ink = mat(0x1b2210), Z = 0.35;
+  const D = [[0.8, 6.3], [9.2, 0.9]], S = dx => [[2.6 + dx, 0.6], [9.6 + dx, 6.4]];
+  const inter = (a, b) => { const [[x1, y1], [x2, y2]] = a, [[x3, y3], [x4, y4]] = b; const d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4); const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d; return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)]; };
+  const left = kind === 'q2'; const dx0 = left ? 0 : -2.0, dx1 = left ? -2.0 : 0;
+  const pl = plate(13.2, 10.2, 0.35, 0xffffff); pl.position.set(4.9, 3.3, -0.55); root.add(pl);
+  root.add(arrowTube([0, 0, Z], [0, 7.5, Z], 0.07, ink)); root.add(arrowTube([0, 0, Z], [10.7, 0, Z], 0.07, ink));
+  const lab = (t, x, y, sz, color, o = {}) => { const g = text3d(t, sz, color, o); g.position.set(x, y, Z); root.add(g); return g; };
+  lab('Price', 0.35, 7.6, 0.42, 0x3a4030, { align: 'left' }); lab('Quantity', 10.7, -0.62, 0.42, 0x3a4030, { align: 'right' });
+  root.add(tube([D[0][0], D[0][1], Z], [D[1][0], D[1][1], Z], 0.2, mat(0x2e6be6, { roughness: 0.25 }), 'demand'));
+  lab('D', D[1][0] + 0.35, D[1][1] - 0.5, 0.62, 0x1f4fb8);
+  // ghost (old) supply, revealed when the curve moves away
+  const g0 = S(dx0); const ghost = tube([g0[0][0], g0[0][1], Z - 0.12], [g0[1][0], g0[1][1], Z - 0.12], 0.12, mat(0xb9bdaa, { roughness: 0.5 }), 'ghost'); root.add(ghost);
+  const ghostLab = lab('S', g0[1][0] + 0.25, g0[1][1] + 0.4, 0.5, 0x8a9078, { align: 'left', sub: left ? '1' : '23/24' });
+  // moving supply curve with its labels
+  const sGroup = new THREE.Group(); nm(sGroup, 'supply'); root.add(sGroup);
+  const s0 = S(dx0); sGroup.add(tube([s0[0][0], s0[0][1], Z], [s0[1][0], s0[1][1], Z], 0.2, mat(0xe4572e, { roughness: 0.25 }), 'scurve'));
+  const sl1 = text3d('S', 0.62, 0xb5381a, { align: 'left', sub: left ? '1' : '23/24' }); sl1.position.set(s0[1][0] + 0.25, s0[1][1] + 0.45, Z); sGroup.add(sl1);
+  const sl2 = text3d('S', 0.62, 0xb5381a, { align: 'left', sub: left ? '2' : '24/25' }); sl2.position.copy(sl1.position); sGroup.add(sl2);
+  // equilibrium, guides and axis labels
+  const e0 = inter(D, S(dx0)), e1 = inter(D, S(dx1));
+  const ball = new THREE.Group(); nm(ball, 'eq'); root.add(ball); ball.position.set(e0[0], e0[1], Z + 0.15);
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 24), mat(0x12160c, { roughness: 0.15, metalness: 0.3 })); nm(sp, 'eqball'); ball.add(sp);
+  const el1 = text3d('E', 0.55, 0x12160c, { align: 'left', sub: '1' }); el1.position.set(0.6, 0.15, 0); ball.add(el1);
+  const el2 = text3d('E', 0.55, 0x12160c, { align: 'left', sub: '2' }); el2.position.copy(el1.position); ball.add(el2);
+  const gm = mat(0x8a9078, { roughness: 0.5 });
+  const hg = new THREE.Group(); nm(hg, 'hguide'); root.add(hg); hg.position.set(0, e0[1], Z - 0.05);
+  const hm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 12), gm); nm(hm, 'hline'); hm.rotation.z = Math.PI / 2; hm.position.x = 0.5; hg.add(hm); hg.scale.set(e0[0], 1, 1);
+  const vg = new THREE.Group(); nm(vg, 'vguide'); root.add(vg); vg.position.set(e0[0], 0, Z - 0.05);
+  const vm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 12), gm); nm(vm, 'vline'); vm.position.y = 0.5; vg.add(vm); vg.scale.set(1, e0[1], 1);
+  const pLab = new THREE.Group(); nm(pLab, 'plab'); root.add(pLab); pLab.position.set(-0.35, e0[1], Z);
+  const p1 = text3d('P', 0.5, 0x12160c, { align: 'right', sub: '1' }); p1.position.x = -0.25; pLab.add(p1); const p2 = text3d('P', 0.5, 0x12160c, { align: 'right', sub: '2' }); p2.position.x = -0.25; pLab.add(p2);
+  const qLab = new THREE.Group(); nm(qLab, 'qlab'); root.add(qLab); qLab.position.set(e0[0], -0.65, Z);
+  const q1 = text3d('Q', 0.5, 0x12160c, { sub: '1' }); qLab.add(q1); const q2 = text3d('Q', 0.5, 0x12160c, { sub: '2' }); qLab.add(q2);
+  // shift arrow appears during the move
+  const yy = 4.7, xAt = L => L[0][0] + (L[1][0] - L[0][0]) * (yy - L[0][1]) / (L[1][1] - L[0][1]);
+  const xa = xAt(S(dx0)), xb = xAt(S(dx1)), dir = Math.sign(xb - xa);
+  const arr = arrowTube([xa + 0.4 * dir, yy, Z + 0.3], [xb - 0.4 * dir, yy, Z + 0.3], 0.09, mat(0xe4572e)); root.add(arr);
+  // timeline: hold 1.2s, shift 1.2→3.4s, hold to 4.4s
+  const T0 = 1.2, T1 = 3.4, END = 4.4, n = 20;
+  const tracks = [];
+  { const [ts, vs] = samples(T0, T1, n, u => [(dx1 - dx0) * u, 0, 0]); ts.unshift(0); vs.unshift(0, 0, 0); ts.push(END); vs.push(dx1 - dx0, 0, 0); tracks.push(new THREE.VectorKeyframeTrack(sGroup.name + '.position', ts, vs)); }
+  { const f = u => { const x = e0[0] + (e1[0] - e0[0]) * u, y = e0[1] + (e1[1] - e0[1]) * u; return [x, y]; };
+    const mk = (obj, fn) => { const [ts, vs] = samples(T0, T1, n, u => fn(f(u))); ts.unshift(0); vs.unshift(...fn(f(0))); ts.push(END); vs.push(...fn(f(1))); tracks.push(new THREE.VectorKeyframeTrack(obj.name + '.' + (fn.prop || 'position'), ts, vs)); };
+    mk(ball, ([x, y]) => [x, y, Z + 0.15]);
+    mk(pLab, ([x, y]) => [-0.35, y, Z]); mk(qLab, ([x, y]) => [x, -0.65, Z]);
+    mk(vg, ([x, y]) => [x, 0, Z - 0.05]); const vs_ = ([x, y]) => [1, y, 1]; vs_.prop = 'scale'; mk(vg, vs_);
+    mk(hg, ([x, y]) => [0, y, Z - 0.05]); const hs_ = ([x, y]) => [x, 1, 1]; hs_.prop = 'scale'; mk(hg, hs_); }
+  tracks.push(showAt(sl1, T0 + 0.3, END, false), showAt(sl2, T0 + 0.3, END, true), showAt(el1, T1, END, false), showAt(el2, T1, END, true));
+  tracks.push(showAt(p1, T1, END, false), showAt(p2, T1, END, true), showAt(q1, T1, END, false), showAt(q2, T1, END, true));
+  tracks.push(showAt(ghostLab, T0 + 0.6, END, true), showAt(ghost, T0 + 0.2, END, true));
+  tracks.push(new THREE.VectorKeyframeTrack(arr.name + '.scale', [0, T0 + 0.3, T0 + 0.6, T1, T1 + 0.3, END], [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]));
+  // initial (rest) pose = start of the animation
+  [sl2, el2, p2, q2, ghostLab, ghost, arr].forEach(o => o.scale.setScalar(0.001));
+  return { root, clip: new THREE.AnimationClip('shift', END, tracks), loop: false };
+}
+
+// ---------- scenes ----------
+const MODELS = {
+  branch() {
+    const root = new THREE.Group(); nm(root, 'scene');
+    const b = branch(); b.rotation.set(0.25, -0.35, 0.05); root.add(b);
+    const d1 = oilDrop(1.1); d1.position.set(1.5, -2.6, 2.0); root.add(d1);
+    const d2 = oilDrop(0.55); d2.position.set(3.1, -3.0, 1.6); root.add(d2);
+    const o1 = olive(0x6e9f2a, 1.0); o1.position.set(-0.6, -3.4, 2.4); o1.rotation.z = 1.3; root.add(o1);
+    const L = 6;
+    return { root, loop: true, clip: new THREE.AnimationClip('sway', L, [swayTrack(b, L, 0.05, 0.1, 0.04, b.rotation), bobTrack(d1, L, 0.22, 0), bobTrack(d2, L, 0.16, 1.7), spinTrack(d1, new THREE.Vector3(0, 1, 0), L)]) };
+  },
+  olives() {
+    const root = new THREE.Group(); nm(root, 'scene'); const pile = new THREE.Group(); nm(pile, 'pile'); root.add(pile);
+    const cols = [0x6e9f2a, 0x8ab53c, 0x2f3a12, 0x3b2340, 0x5a7d1e, 0x4e7a1c, 0x2a1f30];
+    for (let i = 0; i < 24; i++) { const o = olive(cols[i % cols.length], 1.05 + 0.25 * Math.sin(i * 3.3)); const a = i * 2.39996, r = 0.6 * Math.sqrt(i); o.position.set(Math.cos(a) * r, 0.62 + (i > 13 ? 0.55 : 0) + (i > 20 ? 0.5 : 0), Math.sin(a) * r * 0.85); o.rotation.set(Math.sin(i) * 1.4, i, Math.cos(i * 2) * 1.5); pile.add(o); }
+    for (let i = 0; i < 7; i++) { const L = leaf(2.6, 0.6, [0x3f7a12, 0x6aa72a, 0x2f5e0c][i % 3]); const a = i * 0.9; L.position.set(Math.cos(a) * 2.7, 0.1 + 0.04 * i, Math.sin(a) * 2.1); L.rotation.set(-1.45, 0, a + 2.2); pile.add(L); }
+    const d = oilDrop(0.9); d.position.set(2.7, 1.2, 1.7); pile.add(d);
+    return { root, loop: true, clip: new THREE.AnimationClip('turn', 14, [spinTrack(pile, new THREE.Vector3(0, 1, 0), 14, 24)]) };
+  },
+  drought() {
+    const root = new THREE.Group(); nm(root, 'scene'); const tracks = [];
+    const prod = [1125, 1389, 1492, 666, 853, 1380], lab = ['19/20', '20/21', '21/22', '22/23', '23/24', '24/25'];
+    const cols = [0x5e9a22, 0x5e9a22, 0x5e9a22, 0xf2c230, 0xf2c230, 0x3f7a12];
+    const base = new THREE.Mesh(new THREE.BoxGeometry(12.4, 0.3, 2.6), mat(0xfff3e8, { roughness: 0.6 })); nm(base, 'base'); base.position.y = -0.15; root.add(base);
+    prod.forEach((v, i) => {
+      const h = v / 1492 * 7.0, x = (i - 2.5) * 2.0;
+      const b = roundedBar(1.35, h, 1.35, 0.24, mat(cols[i])); b.position.set(x, 0, 0); root.add(b); tracks.push(growTrack(b, 0.2 + i * 0.25, 1.4 + i * 0.25, 3.6));
+      const t = text3d(v.toLocaleString('en-US'), 0.55, i === 3 || i === 4 ? 0xa1330f : 0x1b2210); t.position.set(x, h + 0.55, 0.2); root.add(t); tracks.push(popTrack(t, 1.3 + i * 0.25, 3.6)); t.scale.setScalar(0.001);
+      const s = text3d(lab[i], 0.42, 0x4a1505); s.position.set(x, -0.15, 1.35); s.rotation.x = -0.5; root.add(s);
+      b.scale.y = 0.001;
+    });
+    return { root, loop: false, clip: new THREE.AnimationClip('grow', 3.6, tracks) };
+  },
+  combo() {
+    const root = new THREE.Group(); nm(root, 'scene'); const tracks = [];
+    const prod = [1125, 1389, 1492, 666, 853, 1380], price = [2628, 4185, 4470, 7710, 8860, 5465], lab = ['2019/20', '2020/21', '2021/22', '2022/23', '2023/24', '2024/25'];
+    const base = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.3, 2.8), mat(0x2f4a18, { roughness: 0.7 })); nm(base, 'base'); base.position.y = -0.15; root.add(base);
+    const pts = [];
+    prod.forEach((v, i) => {
+      const h = v / 1492 * 4.2, x = (i - 2.5) * 2.55;
+      const b = roundedBar(1.55, h, 1.55, 0.26, mat(i === 3 || i === 4 ? 0x9cc94a : 0x5e9a22)); b.position.x = x; root.add(b); tracks.push(growTrack(b, 0.2 + i * 0.18, 1.3 + i * 0.18, 4.2)); b.scale.y = 0.001;
+      const t = text3d(v.toLocaleString('en-US'), 0.42, 0xffffff); t.position.set(x, h + 0.45, 0.3); root.add(t); tracks.push(popTrack(t, 1.2 + i * 0.18, 4.2)); t.scale.setScalar(0.001);
+      const s = text3d(lab[i], 0.38, 0xc9d6ae); s.position.set(x, -0.15, 1.45); s.rotation.x = -0.5; root.add(s);
+      pts.push(new THREE.Vector3(x, 5.2 + price[i] / 8860 * 4.2, -0.6));
+    });
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.3);
+    const tb = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.13, 16), mat(0xf2b705, { roughness: 0.2, metalness: 0.2 })); nm(tb, 'priceline'); root.add(tb);
+    tracks.push(new THREE.VectorKeyframeTrack(tb.name + '.scale', [0, 1.6, 2.4, 4.2], [0.001, 1, 1, 0.001, 1, 1, 1, 1, 1, 1, 1, 1]));
+    tb.geometry.translate(-pts[0].x, 0, 0); tb.position.x = pts[0].x; tb.scale.x = 0.001;
+    pts.forEach((p, i) => { const g = new THREE.Group(); nm(g, 'pricept'); g.position.copy(p); root.add(g);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 16), mat(0xfff1c9, { roughness: 0.15 })); nm(b, 'ball'); g.add(b);
+      const pl = pill('$' + price[i].toLocaleString('en-US'), 0.36, 0x17300b, 0xf2b705); pl.position.set(0, 0.85, 0.2); g.add(pl);
+      tracks.push(popTrack(g, 1.6 + i * 0.16, 4.2)); g.scale.setScalar(0.001); });
+    return { root, loop: false, clip: new THREE.AnimationClip('grow', 4.2, tracks) };
+  },
+  sd2() { return sdBoard('q2'); },
+  sd4() { return sdBoard('q4'); },
+  gauge() {
+    const root = new THREE.Group(); nm(root, 'scene'); const R = 4, t = 0.7;
+    const seg = (a0, a1, c) => { const m = new THREE.Mesh(new THREE.TorusGeometry(R, t, 32, 120, a1 - a0), mat(c, { roughness: 0.3 })); nm(m, 'arc'); m.rotation.z = a0; root.add(m); };
+    seg(Math.PI / 2 + 0.02, Math.PI, 0xe4572e); seg(0, Math.PI / 2 - 0.02, 0xfff8e6);
+    [[Math.PI, '0'], [Math.PI / 2, '1'], [0, '2']].forEach(([a, tx]) => { const L = text3d(tx, 0.8, 0x4a3300); L.position.set(Math.cos(a) * (R + 1.5), Math.sin(a) * (R + 1.5), 0); root.add(L); });
+    const L1 = text3d('INELASTIC', 0.5, 0x8a2a0e); L1.position.set(-3.9, 5.3, 0); root.add(L1);
+    const L2 = text3d('ELASTIC', 0.5, 0x6b5a2a); L2.position.set(3.9, 5.3, 0); root.add(L2);
+    const ink = mat(0x12160c, { roughness: 0.18, metalness: 0.35 });
+    const nd = new THREE.Group(); nm(nd, 'needle'); nd.position.z = 0.8; root.add(nd);
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.22, R * 0.9, 24), ink); nm(sh, 'shaft'); sh.position.y = R * 0.45; nd.add(sh);
+    const tp = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.55, 24), ink); nm(tp, 'tip'); tp.position.y = R * 0.9 + 0.22; nd.add(tp);
+    const hub = new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 16), ink); nm(hub, 'hub'); hub.position.z = 0.8; root.add(hub);
+    const angOf = v => Math.PI - v / 2 * Math.PI - Math.PI / 2; // rotation.z of the needle (points up at 0)
+    const keys = [[0, 1.0], [0.8, 1.0], [1.6, 0.18], [2.0, 0.38], [2.35, 0.26], [2.65, 0.32], [2.9, 0.30], [3.6, 0.30]];
+    const ts = [], vs = []; keys.forEach(([tt, v]) => { const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), angOf(v)); ts.push(tt); vs.push(q.x, q.y, q.z, q.w); });
+    nd.rotation.z = angOf(1.0);
+    return { root, loop: false, clip: new THREE.AnimationClip('swing', 3.6, [new THREE.QuaternionKeyframeTrack(nd.name + '.quaternion', ts, vs)]) };
+  },
+  farm() {
+    const root = new THREE.Group(); nm(root, 'scene'); const tracks = [];
+    const base = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.3, 3.0), mat(0xfff3e8, { roughness: 0.6 })); nm(base, 'base'); base.position.y = -0.15; root.add(base);
+    const a = roundedBar(2.2, 8.99 * 0.72, 2.2, 0.35, mat(0x5e9a22)); a.position.x = -1.7; root.add(a); tracks.push(growTrack(a, 0.2, 1.3, 4.0)); a.scale.y = 0.001;
+    const b = roundedBar(2.2, 3.93 * 0.72, 2.2, 0.35, mat(0xf2c230)); b.position.x = 1.7; root.add(b); tracks.push(growTrack(b, 1.5, 2.5, 4.0)); b.scale.y = 0.001;
+    const ta = text3d('€8.99', 0.8, 0x1b2210); ta.position.set(-1.7, 8.99 * 0.72 + 0.7, 0.4); root.add(ta); tracks.push(popTrack(ta, 1.2, 4.0)); ta.scale.setScalar(0.001);
+    const tb = text3d('€3.93', 0.8, 0x1b2210); tb.position.set(1.7, 3.93 * 0.72 + 0.7, 0.4); root.add(tb); tracks.push(popTrack(tb, 2.4, 4.0)); tb.scale.setScalar(0.001);
+    const pl = pill('−56%', 0.75, 0xffffff, 0xd94a22); pl.position.set(1.7, 5.4, 0.6); root.add(pl); tracks.push(popTrack(pl, 2.9, 4.0)); pl.scale.setScalar(0.001);
+    [['Jan 2024', -1.7], ['Feb 2025', 1.7]].forEach(([s, x]) => { const t = text3d(s, 0.5, 0x4a1505); t.position.set(x, -0.15, 1.6); t.rotation.x = -0.5; root.add(t); });
+    return { root, loop: false, clip: new THREE.AnimationClip('grow', 4.0, tracks) };
+  },
+  drop() {
+    const root = new THREE.Group(); nm(root, 'scene'); const g = new THREE.Group(); nm(g, 'dropgrp'); root.add(g);
+    const d = oilDrop(2.0); d.position.y = 0.4; g.add(d);
+    [[-1.9, -1.55, 0.6, 0x6e9f2a, 1.15], [1.95, -1.6, 0.2, 0x2f3a12, 1.05], [0.9, -1.9, 1.6, 0x8ab53c, 0.8]].forEach(([x, y, z, c, s]) => { const o = olive(c, s); o.position.set(x, y, z); o.rotation.z = x > 0 ? -0.6 : 0.5; g.add(o); });
+    return { root, loop: true, clip: new THREE.AnimationClip('turn', 10, [spinTrack(g, new THREE.Vector3(0, 1, 0), 10, 20)]) };
+  },
+};
+
+// ---------- export + poster (PowerPoint-like framing) ----------
+window.makeModel = async (key, aspect, rotDeg) => {
+  uid = 0;
+  const { root, clip, loop } = MODELS[key]();
+  const scene = new THREE.Scene(); scene.add(root); root.updateMatrixWorld(true);
+  // bounds at the END of the animation (the pose people see longest)
+  const mixer = new THREE.AnimationMixer(root); const act = mixer.clipAction(clip); act.play(); mixer.setTime(loop ? 0 : clip.duration - 0.0001); root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  // poster
+  const W = 1600, H = Math.round(W / aspect);
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputEncoding = THREE.sRGBEncoding; r.setClearColor(0, 0);
+  const ps = new THREE.Scene(); const holder = new THREE.Group(); ps.add(holder);
+  const maxE = Math.max(size.x, size.y, size.z), radius = Math.hypot(size.x / 2, size.y / 2, size.z / 2) / maxE;
+  const inner = new THREE.Group(); inner.add(root); root.position.sub(center); inner.scale.setScalar(1 / maxE);
+  holder.add(inner); holder.rotation.set(THREE.MathUtils.degToRad(rotDeg[0]), THREE.MathUtils.degToRad(rotDeg[1]), THREE.MathUtils.degToRad(rotDeg[2]));
+  ps.add(new THREE.AmbientLight(0xffffff, 0.55)); const l1 = new THREE.DirectionalLight(0xfff0dd, 1.4); l1.position.set(0.6, 2, 1.6); ps.add(l1); const l2 = new THREE.DirectionalLight(0xcfe0ff, 0.6); l2.position.set(-1.6, 1.4, 1.6); ps.add(l2);
+  const fov = 45, tanH = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+  const corners = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push(new THREE.Vector3(x * size.x / 2 / maxE, y * size.y / 2 / maxE, z * size.z / 2 / maxE).applyEuler(holder.rotation));
+  const fits = z => corners.every(p => { const d = z - p.z; return d > 0.05 && Math.abs(p.y / (d * tanH)) <= 0.88 && Math.abs(p.x / (d * tanH * aspect)) <= 0.88; });
+  let lo = radius * 0.5, hi = radius / Math.sin(THREE.MathUtils.degToRad(fov / 2)) * 1.5; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
+  const camZ = hi;
+  const cam = new THREE.PerspectiveCamera(fov, aspect, 0.01, 100); cam.position.set(0, 0, camZ);
+  r.render(ps, cam);
+  const poster = r.domElement.toDataURL('image/png');
+  // reset for export: rest pose (animation start), model's own coordinates
+  inner.remove(root); root.position.add(center); mixer.setTime(0); mixer.stopAllAction(); mixer.uncacheRoot(root);
+  const ex = new THREE.Scene(); ex.add(root);
+  const glb = await new Promise((res, rej) => new GLTFExporter().parse(ex, res, rej, { binary: true, animations: [clip] }));
+  const b64 = btoa(Array.from(new Uint8Array(glb), c => String.fromCharCode(c)).join(''));
+  return { glb: b64, poster, bounds: { size: size.toArray(), center: center.toArray() }, length: Math.round(clip.duration * 1000), loop, cameraZ: camZ };
+};
+window.READY = true;
+</script></body></html>
