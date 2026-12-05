@@ -284,5 +284,62 @@ window.makeModel = async (key, aspect, rotDeg) => {
   const b64 = btoa(Array.from(new Uint8Array(glb), c => String.fromCharCode(c)).join(''));
   return { glb: b64, poster, bounds: { size: size.toArray(), center: center.toArray() }, length: Math.round(clip.duration * 1000), loop, cameraZ: camZ };
 };
+// ---------- skinned export: PowerPoint plays only skeletal animation ----------
+window.makeSkinned = async (key, aspect, rotDeg) => {
+  uid = 0;
+  const { root, clip, loop } = MODELS[key]();
+  const animNames = new Set(clip.tracks.map(t => t.name.split('.')[0]));
+  const mixer = new THREE.AnimationMixer(root); mixer.clipAction(clip).play();
+  mixer.setTime(loop ? 0 : clip.duration - 0.0001);
+  const holder = new THREE.Group(); holder.name = 'holder';
+  holder.rotation.set(...rotDeg.map(d => THREE.MathUtils.degToRad(d))); holder.add(root); holder.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(holder);
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  // bones: animated nodes and all their ancestors
+  const boneSet = new Set([root]);
+  root.traverse(o => { if (animNames.has(o.name)) { let p = o; while (p && p !== holder) { boneSet.add(p); p = p.parent; } } });
+  const top = new THREE.Bone(); top.name = 'holder_bone'; top.quaternion.copy(holder.quaternion);
+  const boneOf = new Map(); let n = 0;
+  const mk = (o, pb) => {
+    if (boneSet.has(o)) { const b = new THREE.Bone(); b.name = o.name || ('bone_' + (n++)); b.position.copy(o.position); b.quaternion.copy(o.quaternion); b.scale.copy(o.scale); pb.add(b); boneOf.set(o, b); pb = b; }
+    for (const c of o.children) mk(c, pb);
+  };
+  mk(root, top);
+  const ex = new THREE.Scene(); ex.add(top); ex.updateMatrixWorld(true);
+  const bones = [top, ...boneOf.values()];
+  const skeleton = new THREE.Skeleton(bones);
+  // rename originals so names resolve to bones only
+  root.traverse(o => { if (o.name) o.name = o.name + '__src'; });
+  let m = 0;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    let p = o; while (p && !boneOf.has(p)) p = p.parent;
+    const bi = p ? bones.indexOf(boneOf.get(p)) : 0;
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
+    const vc = g.attributes.position.count;
+    const si = new Uint16Array(vc * 4), sw = new Float32Array(vc * 4);
+    for (let i = 0; i < vc; i++) { si[i * 4] = bi; sw[i * 4] = 1; }
+    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+    const sm = new THREE.SkinnedMesh(g, o.material); sm.name = 'mesh_' + (m++); sm.frustumCulled = false;
+    ex.add(sm); sm.updateMatrixWorld(true); sm.bind(skeleton, new THREE.Matrix4());
+  });
+  // poster from the export scene itself
+  const W = 1600, H = Math.round(W / aspect), maxE = Math.max(size.x, size.y, size.z);
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputEncoding = THREE.sRGBEncoding; r.setClearColor(0, 0);
+  const fov = 45, tanH = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+  const corners = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push(new THREE.Vector3(x * size.x / 2 / maxE, y * size.y / 2 / maxE, z * size.z / 2 / maxE));
+  const fits = z => corners.every(q => { const d = z - q.z; return d > 0.05 && Math.abs(q.y / (d * tanH)) <= 0.88 && Math.abs(q.x / (d * tanH * aspect)) <= 0.88; });
+  let lo = 0.3, hi = 6; for (let i = 0; i < 40; i++) { const md = (lo + hi) / 2; if (fits(md)) hi = md; else lo = md; }
+  const camZ = hi;
+  const lights = [new THREE.AmbientLight(0xffffff, 0.55)]; const l1 = new THREE.DirectionalLight(0xfff0dd, 1.4); l1.position.set(0.6, 2, 1.6); const l2 = new THREE.DirectionalLight(0xcfe0ff, 0.6); l2.position.set(-1.6, 1.4, 1.6); lights.push(l1, l2);
+  lights.forEach(l => ex.add(l));
+  const cam = new THREE.PerspectiveCamera(fov, aspect, 0.01 * maxE, 100 * maxE); cam.position.set(center.x, center.y, center.z + camZ * maxE); cam.lookAt(center);
+  r.render(ex, cam);
+  const poster = r.domElement.toDataURL('image/png');
+  lights.forEach(l => ex.remove(l));
+  const glb = await new Promise((res, rej) => new GLTFExporter().parse(ex, res, rej, { binary: true, animations: [clip] }));
+  const b64 = btoa(Array.from(new Uint8Array(glb), c => String.fromCharCode(c)).join(''));
+  return { glb: b64, poster, bounds: { size: size.toArray(), center: center.toArray() }, length: Math.round(clip.duration * 1000), loop, cameraZ: camZ, bones: bones.length };
+};
 window.READY = true;
 </script></body></html>

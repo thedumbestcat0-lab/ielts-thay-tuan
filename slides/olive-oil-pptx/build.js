@@ -110,7 +110,7 @@ const rule = (slide, x, y, w, color, wt = 1) => slide.addShape(pres.shapes.LINE,
 const serif = (t, o = {}) => ({ text: t, options: Object.assign({ fontFace: "Cambria", italic: true }, o) });
 
 // ---------- native 3D models ----------
-const M3 = __dirname + "/m3d/out/";
+const M3 = __dirname + "/m3d/out2/";
 const META = JSON.parse(fs.readFileSync(M3 + "meta.json", "utf8"));
 function model(slide, key, x, y, w, h, alt) {
   slide.addImage({ path: M3 + key + ".png", x, y, w, h, objectName: "MODEL3D:" + key, altText: alt });

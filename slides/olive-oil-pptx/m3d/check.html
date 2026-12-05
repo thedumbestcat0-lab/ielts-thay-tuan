@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0"><script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+THREE.ColorManagement.legacyMode = false;
+window.shot = async (key, fracs) => {
+  const g = await new GLTFLoader().loadAsync('/m3d/out2/' + key + '.glb');
+  const sc = g.scene; const s = new THREE.Scene(); s.add(sc); s.add(new THREE.AmbientLight(0xffffff, .6)); const l = new THREE.DirectionalLight(0xffffff, 1.2); l.position.set(1, 2, 2); s.add(l);
+  const meta = await (await fetch('/m3d/out2/meta.json')).json(); const m = meta[key];
+  const c = new THREE.Vector3(...m.bounds.center), maxE = Math.max(...m.bounds.size);
+  const cam = new THREE.PerspectiveCamera(45, 1, .01, 1000); cam.position.set(c.x, c.y, c.z + m.cameraZ * maxE); cam.lookAt(c);
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(300, 300); r.outputEncoding = THREE.sRGBEncoding; r.setClearColor(0x88aa66);
+  sc.traverse(o => o.frustumCulled = false);
+  const mixer = new THREE.AnimationMixer(sc); const clip = g.animations[0]; mixer.clipAction(clip).play();
+  const out = [];
+  for (const f of fracs) { mixer.setTime(f * clip.duration * 0.9999); r.render(s, cam); out.push(r.domElement.toDataURL('image/png')); }
+  return { out, tracks: clip.tracks.length, skins: g.parser.json.skins.length };
+};
+window.READY = true;
+</script></body></html>
